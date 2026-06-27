@@ -18,7 +18,7 @@
         <link rel="prev" href="index.html">
       
       
-        <link rel="next" href="contextos-de-execucao-do-vbscript.html">
+        <link rel="next" href="os-contextos-de-execucao-do-vbscript.html">
       
       
         
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -340,14 +342,14 @@
   
   
     <li class="md-nav__item">
-      <a href="contextos-de-execucao-do-vbscript.html" class="md-nav__link">
+      <a href="os-contextos-de-execucao-do-vbscript.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Contextos de execução do VBSCRIPT
+    2. Os contextos de execução do VBSCRIPT
   
 
     
@@ -367,14 +369,14 @@
   
   
     <li class="md-nav__item">
-      <a href="nocoes-basicas-de-programacao-em-vbscript.html" class="md-nav__link">
+      <a href="nocoes-basicas-de-programacao-vbscript.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Noções básicas de programação em VBScript
+    3. Noções básicas de programação VBSCRIPT
   
 
     
@@ -394,14 +396,14 @@
   
   
     <li class="md-nav__item">
-      <a href="tratamento-de-erros.html" class="md-nav__link">
+      <a href="gestao-de-erros.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. Tratamento de erros
+    4. Gestão de erros
   
 
     
@@ -421,14 +423,14 @@
   
   
     <li class="md-nav__item">
-      <a href="funcoes-e-procedimentos.html" class="md-nav__link">
+      <a href="as-funcoes-e-procedimentos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. Funções e procedimentos
+    5. As funções e procedimentos
   
 
     
@@ -448,14 +450,14 @@
   
   
     <li class="md-nav__item">
-      <a href="ficheiros-de-texto.html" class="md-nav__link">
+      <a href="os-ficheiros-de-texto.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. Ficheiros de texto
+    6. Os ficheiros de texto
   
 
     
@@ -486,17 +488,17 @@
 
 
 <h1 id="1-introducao">1. <span style="color: #365f91">Introdução</span></h1>
-<p>O PDF deste documento está disponível |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQAqh95bvhWbSZqK4Xe2XUc8AUSArqLWM2l0mPmisicQlEc?e=6S5mYz">AQUI</a>|.</p>
-<p>O objetivo deste documento é fornecer os conceitos básicos da linguagem VBScript, bem como exemplos da sua utilização em vários campos. O VBScript é uma linguagem de script para Windows. Pode ser executado em vários ambientes, tais como</p>
+<p>O código PDF deste documento está disponível |<a href="https://1drv.ms/b/c/f53a919f43d27eb5/IQAqh95bvhWbSZqK4Xe2XUc8AUSArqLWM2l0mPmisicQlEc?e=gsn1J2">AQUI</a>|.</p>
+<p>Este documento tem como objetivo fornecer os fundamentos da linguagem VBScript, bem como exemplos de utilização em diferentes domínios. O VBScript é uma linguagem de script no Windows. Pode funcionar em diferentes ambientes, tais como</p>
 <ul>
-<li><em>Windows Scripting Host</em> para utilização direta no Windows, nomeadamente para escrever scripts de administração de sistemas</li>
-<li><em>Internet Explorer</em>. É então utilizado em páginas HTML, às quais acrescenta um nível de interatividade que não pode ser alcançado apenas com HTML.</li>
-<li><em>Internet Information Server</em> (IIS), o servidor web da Microsoft no NT/2000, e o seu equivalente, <em>o Personal Web Server</em> (PWS), no Win9x. Neste caso, o VBScript é utilizado para programação web do lado do servidor, uma tecnologia designada pela Microsoft como ASP (<em>Active Server Pages</em>).</li>
+<li><em>o Windows Scripting Host</em> para utilização direta no Windows, nomeadamente para escrever scripts de administração do sistema</li>
+<li>o <em>Internet Explorer</em>. Nesse caso, é utilizado em páginas HTML, às quais confere uma certa interatividade impossível de alcançar apenas com a linguagem HTML.</li>
+<li><em>Internet Information Server</em> (IIS), o servidor Web da Microsoft no NT/2000, e o seu equivalente, <em>o Personal Web Server</em> (PWS), no Win9x. Neste caso, o VBScript é utilizado para a programação do lado do servidor Web, tecnologia denominada ASP (<em>Active Server Pages</em>) pela Microsoft.</li>
 </ul>
-<p>Além disso, uma vez que o VBScript é uma linguagem derivada do Visual Basic para Windows, pode servir como uma introdução a esta linguagem — uma das mais utilizadas no ambiente Windows —, bem como à versão de <em>aplicações</em> do VB, conhecida como <strong>VBA</strong> (Visual Basic for Applications). O VBA é utilizado, por exemplo, em toda a suíte Microsoft Office, particularmente no Excel. Assim, o VBScript serve como porta de entrada para o desenvolvimento numa vasta gama de aplicações Windows.</p>
-<p>O VBScript não é uma linguagem orientada para objetos, embora possua algumas características orientadas para objetos. O conceito de herança, por exemplo, não existe. No entanto, pode utilizar os objetos disponibilizados pelo contentor no qual é executado, bem como, de forma mais geral, os componentes ActiveX disponíveis na máquina Windows. É este aspeto que confere ao VBScript o seu poder; uma linguagem que é intrinsecamente bastante limitada, mas que, graças aos objetos que lhe são disponibilizados, pode rivalizar com linguagens de script inicialmente mais ricas, como o Perl, o JavaScript e o Python. É uma linguagem simples de aprender e utilizar, e que abre caminho para a utilização do Visual Basic para Windows, do qual deriva diretamente.</p>
-<p><strong>Este documento não é um curso sobre algoritmos</strong>. Presume-se que a arte da programação já seja dominada. É necessária uma leitura ativa. A melhor forma de utilizar este documento é provavelmente testar os exemplos aqui fornecidos na sua própria máquina. O contêiner WSH é normalmente incluído como padrão no sistema Windows. A versão mais recente está disponível gratuitamente no site da Microsoft (http://www.microsoft.com). Para encontrar o URL exato para baixar o WSH, pode pesquisar as palavras-chave «Windows Scripting» usando um motor de busca na web. Entre os resultados, deverá encontrar o URL de download do WSH.</p>
-<p>Serge Tahé, janeiro de 2002</p>
+<p>Além disso, sendo o VBSCRIPT uma linguagem derivada do Visual Basic para Windows, pode servir de introdução a esta linguagem, que é uma das mais difundidas no ambiente Windows, bem como à versão <em>Application</em> do VB, denominada <strong>VBA</strong> (Visual Basic para Aplicações). O VBA é utilizado, por exemplo, em toda a suíte Office da Microsoft, nomeadamente no Excel. Assim, o VBSCRIPT constitui uma porta de entrada para o desenvolvimento num vasto domínio de aplicações Windows.</p>
+<p>O VBScript não é uma linguagem orientada para objetos, embora apresente algumas características dessa natureza. O conceito de herança, por exemplo, não existe. No entanto, pode utilizar os objetos disponibilizados pelo contentor no qual é executado, bem como, de forma mais geral, os componentes ActiveX disponíveis no sistema Windows. É este aspeto que confere o seu poder ao VBScript, uma linguagem que, intrinsecamente, é bastante limitada, mas que, graças aos objetos que tem à sua disposição, consegue rivalizar com linguagens de script inicialmente mais ricas, como o Perl, o JavaScript e o Python. É uma linguagem simples de aprender e de utilizar, que abre caminho à utilização do Visual Basic para Windows, do qual deriva diretamente.</p>
+<p><strong>Este documento não é um curso de algoritmos</strong>. Presume-se que a arte da programação já seja dominada. É necessária uma leitura ativa. A melhor forma de utilizar este documento é, provavelmente, testar na própria máquina os exemplos aqui apresentados. O contêiner WSH é normalmente fornecido de série com o sistema Windows. A versão mais recente está disponível gratuitamente no site da Microsoft (http://www.microsoft.com). Para encontrar o URL exato que permite o download do WSH, pode-se pesquisar as palavras-chave «Windows Scripting» num motor de busca na Web. Entre os resultados, deverá encontrar o URL para descarregar o WSH.</p>
+<p><strong>Serge Tahé</strong>, janeiro de 2002</p>
 
 
 

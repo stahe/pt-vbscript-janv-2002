@@ -12,10 +12,10 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/pt-vbscript-janv-2002/ficheiros-de-texto.html">
+        <link rel="canonical" href="https://stahe.github.io/pt-vbscript-janv-2002/os-ficheiros-de-texto.html">
       
       
-        <link rel="prev" href="funcoes-e-procedimentos.html">
+        <link rel="prev" href="as-funcoes-e-procedimentos.html">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>6. Ficheiros de texto - Introdução ao VBScript</title>
+        <title>6. Os ficheiros de texto - Introdução ao VBScript</title>
       
     
     
@@ -54,6 +54,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -90,7 +92,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#6-ficheiros-de-texto" class="md-skip">
+        <a href="#6-os-ficheiros-de-texto" class="md-skip">
           Skip to content
         </a>
       
@@ -126,7 +128,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              6. Ficheiros de texto
+              6. Os ficheiros de texto
             
           </span>
         </div>
@@ -328,14 +330,14 @@
   
   
     <li class="md-nav__item">
-      <a href="contextos-de-execucao-do-vbscript.html" class="md-nav__link">
+      <a href="os-contextos-de-execucao-do-vbscript.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Contextos de execução do VBSCRIPT
+    2. Os contextos de execução do VBSCRIPT
   
 
     
@@ -355,14 +357,14 @@
   
   
     <li class="md-nav__item">
-      <a href="nocoes-basicas-de-programacao-em-vbscript.html" class="md-nav__link">
+      <a href="nocoes-basicas-de-programacao-vbscript.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Noções básicas de programação em VBScript
+    3. Noções básicas de programação VBSCRIPT
   
 
     
@@ -382,14 +384,14 @@
   
   
     <li class="md-nav__item">
-      <a href="tratamento-de-erros.html" class="md-nav__link">
+      <a href="gestao-de-erros.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. Tratamento de erros
+    4. Gestão de erros
   
 
     
@@ -409,14 +411,14 @@
   
   
     <li class="md-nav__item">
-      <a href="funcoes-e-procedimentos.html" class="md-nav__link">
+      <a href="as-funcoes-e-procedimentos.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. Funções e procedimentos
+    5. As funções e procedimentos
   
 
     
@@ -452,7 +454,7 @@
   <span class="md-ellipsis">
     
   
-    6. Ficheiros de texto
+    6. Os ficheiros de texto
   
 
     
@@ -463,14 +465,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="ficheiros-de-texto.html" class="md-nav__link md-nav__link--active">
+      <a href="os-ficheiros-de-texto.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. Ficheiros de texto
+    6. Os ficheiros de texto
   
 
     
@@ -553,14 +555,14 @@
 
 
 
-<p><a id="refheading1880532734444"></a>
-<a id="toc535044826"></a></p>
-<h1 id="6-ficheiros-de-texto">6. <span style="color: #365f91">Ficheiros de texto</span></h1>
+<p><span id="refheading1880532734444" name="refheading1880532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044826" name="toc535044826" class="odt-bookmark-anchor"></span></p>
+<h1 id="6-os-ficheiros-de-texto">6. <span style="color: #365f91">Os ficheiros de texto</span></h1>
 <p>Um ficheiro de texto é um ficheiro que contém linhas de texto. Vamos analisar a criação e a utilização desses ficheiros através de exemplos.</p>
-<p><a id="refheading1880732734444"></a>
-<a id="toc535044827"></a></p>
+<p><span id="refheading1880732734444" name="refheading1880732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044827" name="toc535044827" class="odt-bookmark-anchor"></span></p>
 <h2 id="61-criacao-e-utilizacao">6.1. <span style="color: #4f81bd">Criação e utilização</span></h2>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000002060000017953659E14.png" width="518" height="377" style="display:inline-block; margin:4px;width:13.705cm;height:9.975cm;" class="odt-zoomable" data-zoom-src="images/10000000000002060000017953659E14.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002060000017953659E14.png" width="518" height="377" style="display:inline-block; margin:4px;width:13.705cm;height:9.975cm;" class="odt-zoomable" data-zoom-src="images/10000000000002060000017953659E14.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
@@ -574,38 +576,38 @@
 <a id="__codelineno-0-2" name="__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3"></a>C:\&gt;dir
 <a id="__codelineno-0-4" name="__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5"></a>FIC1     VBS           352  01/07/02   7:07 fic1.vbs
-<a id="__codelineno-0-6" name="__codelineno-0-6"></a>TESTFILE TXT            25  01/07/02   7:07 testfile.txt
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>FIC1     VBS           352  07/01/02   7:07 fic1.vbs
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>TESTFILE TXT            25  07/01/02   7:07 testfile.txt
 <a id="__codelineno-0-7" name="__codelineno-0-7"></a>
 <a id="__codelineno-0-8" name="__codelineno-0-8"></a>C:\&gt;more testfile.txt
 <a id="__codelineno-0-9" name="__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10"></a>Este é outro teste.
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>Ceci est un autre test.
 </code></pre></div></td></tr></table></div>
 </div></td></tr></table>
 
 <p>Comentários</p>
 <ul>
-  <li>A linha 7 cria um objeto de ficheiro do tipo &quot;<i>Scripting.FileSystemObject</i>&quot; utilizando a função<i> CreateObject(&quot;Scripting.FileSystemObject&quot;)</i>. Esse objeto permite o acesso a qualquer ficheiro no sistema, não apenas a ficheiros de texto.
+  <li>A linha 7 cria um objeto de ficheiro do tipo «<i>Scripting.FileSystemObject</i>» através da função <i>CreateObject(&quot;Scripting.FileSystemObject&quot;)</i>. Esse objeto permite o acesso a qualquer ficheiro do sistema, e não apenas a ficheiros de texto.
   </li>
-  <li>A linha 9 cria um objeto &quot;<i>TextStream</i>&quot;. A criação deste objeto está associada à criação do ficheiro<i> testfile.txt</i>. Este ficheiro não é designado por um caminho absoluto, como <i>c:\dir1\dir2\....\testfile.txt, </i>mas por um caminho relativo <i>testfile.txt</i>. Será então criado no diretório a partir do qual o comando para executar o ficheiro é lançado.
+  <li>A linha 9 cria um objeto «<i>TextStream</i>». A criação deste objeto está associada à criação do ficheiro <i>testfile.txt</i>. Este ficheiro não é designado por um nome absoluto do tipo <i>c:\dir1\dir2\....\testfile.txt, </i>mas sim por um nome relativo, <i>testfile.txt</i>. Será, portanto, criado no diretório a partir do qual será executado o comando para abrir o ficheiro.
   </li>
-  <li>O sistema de ficheiros do Windows não reconhece conceitos como ficheiros de texto ou ficheiros não textuais. Reconhece apenas ficheiros. Cabe, portanto, ao programa que utiliza este ficheiro determinar se deve tratá-lo como um ficheiro de texto ou não.
+  <li>O sistema de ficheiros do Windows não reconhece conceitos como «ficheiro de texto» ou «ficheiro não textual». Reconhece apenas ficheiros. Cabe, portanto, ao programa que utiliza esse ficheiro determinar se o vai tratar como um ficheiro de texto ou não.
   </li>
-  <li>A linha 9 cria um objeto, daí o uso do comando <i>SET </i>para atribuição. A criação de um objeto de ficheiro de texto envolve a criação de dois objetos:
+  <li>A linha 9 cria um objeto a partir do qual o comando <i>set </i>é utilizado para a atribuição. A criação de um objeto de ficheiro de texto passa pela criação de dois objetos:
     <ul>
-      <li>a criação de um <i>Scripting.FileSystemObject </i>(linha 7)
+      <li>a criação de um objeto <i>Scripting.FileSystemObject </i>(linha 7)
       </li>
-      <li>seguida da criação de um objeto &quot;<i>TextStream</i>&quot; (ficheiro de texto) utilizando o método <i>OpenTextFile </i>do <i>Scripting.FileSystemObject, </i>que aceita vários parâmetros:
+      <li>e, em seguida, a criação de um objeto «<i>TextStream</i>» (ficheiro de texto) através do método <i>OpenTextFile </i>do objeto <i>Scripting.FileSystemObject, </i>que aceita vários parâmetros:
         <ul>
-          <li>o nome do ficheiro a ser tratado (obrigatório)
+          <li>o nome do ficheiro a tratar (obrigatório)
           </li>
-          <li>o modo de acesso ao ficheiro. Trata-se de um número inteiro com três valores possíveis:
+          <li>o modo de utilização do ficheiro. Trata-se de um número inteiro com 3 valores possíveis:
             <ul>
-              <li>1: modo de leitura
+              <li>1: utilização do ficheiro em modo de leitura
               </li>
-              <li>2: modo de escrita. Se o ficheiro ainda não existir e se o terceiro parâmetro estiver presente e tiver o valor true, é criado; caso contrário, não é. Se já existir, é sobrescrito.
+              <li>2: utilização do ficheiro em modo de escrita. Se o ficheiro ainda não existir e se o terceiro parâmetro estiver presente e tiver o valor «true», o ficheiro é criado; caso contrário, não é criado. Se já existir, é sobrescrito.
               </li>
-              <li>8: modo de adição, ou seja, escrever no final do ficheiro. Se o ficheiro ainda não existir e o terceiro parâmetro estiver presente e definido como true, ele é criado; caso contrário, não é.
+              <li>8: utilização do ficheiro em modo de adição, c.a.d. Escrita no final do ficheiro. Se o ficheiro ainda não existir e se o terceiro parâmetro estiver presente e tiver o valor «true», o ficheiro é criado; caso contrário, não é criado.
               </li>
             </ul>
           </li>
@@ -613,88 +615,88 @@
       </li>
     </ul>
   </li>
-  <li>A linha 11 escreve uma linha de texto utilizando o método <i>WriteLine </i>do objeto TextStream criado.
+  <li>A linha 11 escreve uma linha de texto com o método <i>WriteLine </i>do objeto TextStream criado.
   </li>
-  <li>A linha 13 «fecha» o ficheiro. Já não é possível escrever ou ler a partir dele.
+  <li>A linha 13 «fecha» o ficheiro. A partir daí, já não é possível escrever nem ler nele.
   </li>
-  <li>A linha 16 cria um novo objeto «<i>TextStream</i>» para utilizar o mesmo ficheiro de antes, mas desta vez no modo «append». As linhas que serão escritas serão acrescentadas às linhas existentes.
+  <li>A linha 16 cria um novo objeto «<i>TextStream</i>» para utilizar o mesmo ficheiro que anteriormente, mas desta vez no modo «adição». As linhas que forem escritas serão inseridas a seguir às linhas existentes.
   </li>
-  <li>A linha 18 escreve duas novas linhas, observando que a constante vbCRLF é o marcador de fim de linha para ficheiros de texto.
+  <li>A linha 18 escreve duas novas linhas, sabendo que a constante vbCRLF é o marcador de fim de linha dos ficheiros de texto.
   </li>
-  <li>A linha 20 fecha o ficheiro novamente
+  <li>A linha 20 fecha novamente o ficheiro
   </li>
-  <li>A linha 23 reabre-o no modo «read»: vamos ler o conteúdo do ficheiro. 
+  <li>a linha 23 reabre-o no modo «leitura»: vamos ler o conteúdo do ficheiro. 
   </li>
-  <li>A linha 27 lê uma linha de texto utilizando o método <i>ReadLine </i>do objeto <i>TextStream</i>. Quando o ficheiro é &quot;aberto&quot; pela primeira vez, o cursor é posicionado na primeira linha de texto. Assim que esta linha for lida pelo método <i>ReadLine</i>, o cursor move-se para a segunda linha. Assim, o método <i>ReadLine </i>não só lê a linha atual, como também &quot;avança&quot; automaticamente para a linha seguinte.
+  <li>A linha 27 lê uma linha de texto com o método <i>ReadLine </i>do objeto <i>TextStream</i>. Quando o ficheiro acaba de ser «aberto», ficamos posicionados na primeira linha de texto do mesmo. Quando esta for lida pelo método <i>ReadLine</i>, ficamos posicionados na segunda linha. Assim, o método <i>Readline </i>não só lê a linha atual, como também «avança» automaticamente para a linha seguinte.
   </li>
-  <li>Para ler todas as linhas de texto, o método <i>ReadLine </i>deve ser aplicado repetidamente num ciclo. Este ciclo (linha 26) termina quando o atributo <i>AtEndOfStream </i>do objeto <i>TextStream </i>é definido como <i>true</i>. Isto significa que não há mais linhas para ler no ficheiro.
+  <li>Para processar todas as linhas de texto, o método <i>ReadLine </i>deve ser aplicado repetidamente num ciclo. Este ciclo (linha 26) termina quando o atributo <i>AtEndOfStream </i>do objeto <i>TextStream </i>assume o valor <i>true</i>. Isso significa, então, que já não há mais linhas para ler no ficheiro.
   </li>
 </ul>
 
-<p><a id="refheading1880932734444"></a>
-<a id="toc535044828"></a></p>
+<p><span id="refheading1880932734444" name="refheading1880932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044828" name="toc535044828" class="odt-bookmark-anchor"></span></p>
 <h2 id="62-casos-de-erro">6.2. <span style="color: #4f81bd">Casos de erro</span></h2>
-<p>Existem dois casos de erro comuns:</p>
+<p>Existem dois casos de erro frequentes:</p>
 <ul>
-  <li>abrir um ficheiro para leitura que não existe
+  <li>abertura para leitura de um ficheiro que não existe
   </li>
-  <li>abrir um ficheiro inexistente para gravação ou para acrescentar dados, com o terceiro parâmetro definido como false na chamada ao método <i>OpenTextFile</i>.
+  <li>Abertura para escrita ou adição de um ficheiro que não existe, com o terceiro parâmetro definido como «false» na chamada ao método <i>OpenTextFile</i>.
   </li>
 </ul>
 
-<p>O programa a seguir mostra como detetar estes erros:</p>
-<p><strong>Programa</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">&#39; creating &amp; filling a text file</span>
+<p>O programa seguinte mostra como detetar estes erros:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">&#39; criação e preenchimento de um ficheiro de texto</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">Option</span><span class="w"> </span><span class="k">Explicit</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">objFichier</span><span class="p">,</span><span class="nv">MyFile</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kd">Const</span><span class="w"> </span><span class="no">ForReading</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ForWriting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">ForAppending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">codeErreur</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1">&#39; create a file object</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1">&#39; cria-se um objeto de ficheiro</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">Set</span><span class="w"> </span><span class="n">objFichier</span><span class="o">=</span><span class="nb">CreateObject</span><span class="p">(</span><span class="s2">&quot;Scripting.FileSystemObject&quot;</span><span class="p">)</span>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c1">&#39; open a text file that should exist in read-only mode</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c1">&#39; abre-se um ficheiro de texto que já deve existir, em modo de leitura</span>
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">On</span><span class="w"> </span><span class="k">Error</span><span class="w"> </span><span class="k">Resume</span><span class="w"> </span><span class="k">Next</span>
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">Set</span><span class="w"> </span><span class="n">MyFile</span><span class="o">=</span><span class="w"> </span><span class="n">objFichier</span><span class="p">.</span><span class="n">OpenTextFile</span><span class="p">(</span><span class="s2">&quot;abcd&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ForReading</span><span class="p">)</span>
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">codeErreur</span><span class="o">=</span><span class="nb">err</span><span class="p">.</span><span class="n">number</span>
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="k">On</span><span class="w"> </span><span class="k">Error</span><span class="w"> </span><span class="k">GoTo</span><span class="w"> </span><span class="mi">0</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="k">If</span><span class="w"> </span><span class="n">codeErreur</span><span class="o">&lt;&gt;</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="c1">&#39; file does not exist</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="k">If</span><span class="w"> </span><span class="n">codeErreur</span><span class="o">&lt;&gt;</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span><span class="w">  </span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="c1">&#39; o ficheiro não existe</span>
 <a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;Le fichier [abcd] n&#39;existe pas&quot;</span>
 <a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="k">Else</span>
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="c1">&#39; close the text file</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="c1">&#39; fecha-se o ficheiro de texto  </span>
 <a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">    </span><span class="n">MyFile</span><span class="p">.</span><span class="n">Close</span>
 <a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="k">End</span><span class="w"> </span><span class="k">If</span>
 <a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
 <a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
-<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="c1">&#39; open a text file that must be writable</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="c1">&#39; abre-se um ficheiro de texto que já deve existir, em modo de escrita</span>
 <a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="k">On</span><span class="w"> </span><span class="k">Error</span><span class="w"> </span><span class="k">Resume</span><span class="w"> </span><span class="k">Next</span>
 <a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="k">Set</span><span class="w"> </span><span class="n">MyFile</span><span class="o">=</span><span class="w"> </span><span class="n">objFichier</span><span class="p">.</span><span class="n">OpenTextFile</span><span class="p">(</span><span class="s2">&quot;abcd&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ForWriting</span><span class="p">,</span><span class="w"> </span><span class="no">False</span><span class="p">)</span>
 <a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="n">codeErreur</span><span class="o">=</span><span class="nb">err</span><span class="p">.</span><span class="n">number</span>
 <a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="k">On</span><span class="w"> </span><span class="k">Error</span><span class="w"> </span><span class="k">GoTo</span><span class="w"> </span><span class="mi">0</span>
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="k">If</span><span class="w"> </span><span class="n">codeErreur</span><span class="o">&lt;&gt;</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="k">If</span><span class="w"> </span><span class="n">codeErreur</span><span class="o">&lt;&gt;</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span><span class="w">  </span>
 <a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;Le fichier [abcd] n&#39;existe pas&quot;</span>
 <a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="k">Else</span>
-<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">    </span><span class="c1">&#39; close the text file</span>
+<a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">    </span><span class="c1">&#39; fecha-se o ficheiro de texto</span>
 <a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">    </span><span class="n">MyFile</span><span class="p">.</span><span class="n">Close</span>
 <a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="k">End</span><span class="w"> </span><span class="k">If</span>
 <a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>
-<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="c1">&#39; open a text file that should exist as an addition</span>
+<a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="c1">&#39; abre-se um ficheiro de texto que deve existir em modo de adição</span>
 <a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="k">On</span><span class="w"> </span><span class="k">Error</span><span class="w"> </span><span class="k">Resume</span><span class="w"> </span><span class="k">Next</span>
 <a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="k">Set</span><span class="w"> </span><span class="n">MyFile</span><span class="o">=</span><span class="w"> </span><span class="n">objFichier</span><span class="p">.</span><span class="n">OpenTextFile</span><span class="p">(</span><span class="s2">&quot;abcd&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ForAppending</span><span class="p">,</span><span class="w"> </span><span class="no">False</span><span class="p">)</span>
 <a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="n">codeErreur</span><span class="o">=</span><span class="nb">err</span><span class="p">.</span><span class="n">number</span>
 <a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="k">On</span><span class="w"> </span><span class="k">Error</span><span class="w"> </span><span class="k">GoTo</span><span class="w"> </span><span class="mi">0</span>
-<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="k">If</span><span class="w"> </span><span class="n">codeErreur</span><span class="o">&lt;&gt;</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="k">If</span><span class="w"> </span><span class="n">codeErreur</span><span class="o">&lt;&gt;</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span><span class="w">  </span>
 <a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;Le fichier [abcd] n&#39;existe pas&quot;</span>
 <a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="k">Else</span>
-<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="w">    </span><span class="c1">&#39; close the text file</span>
+<a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="w">    </span><span class="c1">&#39; fecha-se o ficheiro de texto</span>
 <a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a><span class="w">    </span><span class="n">MyFile</span><span class="p">.</span><span class="n">Close</span>
 <a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="k">End</span><span class="w"> </span><span class="k">If</span>
 <a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a>
-<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a><span class="c1">&#39; end</span>
+<a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a><span class="c1">&#39; fim</span>
 <a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="mi">0</span>
 </code></pre></div>
-<p><strong>Resultados</strong></p>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
@@ -721,55 +723,57 @@
 <a id="__codelineno-2-12" name="__codelineno-2-12"></a>Le fichier [abcd] n&#39;existe pas
 <a id="__codelineno-2-13" name="__codelineno-2-13"></a>Le fichier [abcd] n&#39;existe pas
 </code></pre></div></td></tr></table></div>
-<p><a id="refheading1881132734444"></a>
-<a id="toc535044829"></a></p>
+</div></td></tr></table>
+
+<p><span id="refheading1881132734444" name="refheading1881132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044829" name="toc535044829" class="odt-bookmark-anchor"></span></p>
 <h2 id="63-a-aplicacao-impots-com-um-ficheiro-de-texto">6.3. <span style="color: #4f81bd">A aplicação IMPOTS com um ficheiro de texto</span></h2>
-<p>Voltamos à aplicação de cálculo de impostos, partindo do princípio de que os dados necessários para calcular o imposto se encontram num ficheiro de texto denominado <em>data.txt</em>:</p>
+<p>Retomamos a aplicação de cálculo do imposto, partindo do princípio de que os dados necessários para o cálculo do imposto se encontram num ficheiro de texto denominado <em>data.txt</em>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>12620 13190 15640 24740 31810 39970 48360 55790 92970 127860 151250 172040 195000 0
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>0 0,05 0,1 0,15 0,2 0,25 0,3 0,35 0,4 0,45 0,5 0,55 0,6 0,65
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>0 631 1290,5 2072,5 3309,5 4900 6898,5 9316,5 12106 16754,5 23147,5 30710 39312 49062
 </code></pre></div>
-<p>As três linhas contêm, respetivamente, os dados das matrizes limit, coeffR e coeffN da aplicação. Graças ao design modular da nossa aplicação, as alterações são feitas principalmente no procedimento <strong>getData</strong>, responsável pela construção das três matrizes. O novo programa é o seguinte:</p>
-<p><strong>Programa</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">&#39; calculating a taxpayer&#39;s tax liability</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1">&#39; the program must be called with three parameters: married children salary</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1">&#39; married: character Y if married, N if unmarried</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1">&#39; children: number of children</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1">&#39; salary: annual salary without cents</span>
+<p>As três linhas contêm, respetivamente, os dados das tabelas de limites coeffR e coeffN da aplicação. Graças à modularização da nossa aplicação, as alterações ocorrem essencialmente no procedimento <strong>getData</strong>, responsável pela construção das três tabelas. O novo programa é o seguinte:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">&#39; cálculo do imposto de um contribuinte</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1">&#39; o programa deve ser chamado com três parâmetros: casado, filhos, salário</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1">&#39; casado: caractere O se casado, N se solteiro</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1">&#39; filhos: número de filhos</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1">&#39; salário: salário anual sem os cêntimos</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1">&#39; mandatory variable declaration</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1">&#39; declaração obrigatória das variáveis</span>
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">Option</span><span class="w"> </span><span class="k">Explicit</span>
 <a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">erreur</span>
 <a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="c1">&#39; retrieve arguments and check their validity</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="c1">&#39; recuperam-se os argumentos verificando a sua validade</span>
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">marie</span><span class="p">,</span><span class="w"> </span><span class="nv">enfants</span><span class="p">,</span><span class="w"> </span><span class="nv">salaire</span>
 <a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="n">erreur</span><span class="o">=</span><span class="n">getArguments</span><span class="p">(</span><span class="n">marie</span><span class="p">,</span><span class="n">enfants</span><span class="p">,</span><span class="n">salaire</span><span class="p">)</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="c1">&#39; mistake?</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="c1">&#39; erro?</span>
 <a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="k">If</span><span class="w"> </span><span class="n">erreur</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">&lt;&gt;</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span><span class="w"> </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="n">erreur</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="n">erreur</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="c1">&#39; retrieve the data needed to calculate taxes</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="c1">&#39; recuperam-se os dados necessários para o cálculo do imposto</span>
 <a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">limites</span><span class="p">,</span><span class="w"> </span><span class="nv">coeffR</span><span class="p">,</span><span class="w"> </span><span class="nv">coeffN</span>
 <a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="n">erreur</span><span class="o">=</span><span class="n">getData</span><span class="p">(</span><span class="n">limites</span><span class="p">,</span><span class="n">coeffR</span><span class="p">,</span><span class="n">coeffN</span><span class="p">)</span>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="c1">&#39; mistake?</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="c1">&#39; erro?</span>
 <a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="k">If</span><span class="w"> </span><span class="n">erreur</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">&lt;&gt;</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span><span class="w"> </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="n">erreur</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="mi">5</span>
 <a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="c1">&#39; the result is displayed</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="c1">&#39; exibe-se o resultado</span>
 <a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;impôt=&quot;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">calculerImpot</span><span class="p">(</span><span class="n">marie</span><span class="p">,</span><span class="n">enfants</span><span class="p">,</span><span class="n">salaire</span><span class="p">,</span><span class="n">limites</span><span class="p">,</span><span class="n">coeffR</span><span class="p">,</span><span class="n">coeffN</span><span class="p">)</span>
 <a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="c1">&#39; leave without error</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="c1">&#39; sai sem erros</span>
 <a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="mi">0</span>
 <a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>
-<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="c1">&#39; ------------ functions and procedures</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="c1">&#39; ------------ funções e procedimentos</span>
 <a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>
 <a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="c1">&#39; ----------- getArguments</span>
 <a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="kd">Function</span><span class="w"> </span><span class="nf">getArguments</span><span class="p">(</span><span class="k">byref</span><span class="w"> </span><span class="n">marie</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">enfants</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">salaire</span><span class="p">)</span>
-<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="w">    </span><span class="c1">&#39; must retrieve three values passed as arguments to the main program</span>
-<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="w">    </span><span class="c1">&#39; an argument is passed to the program without spaces in front and behind it</span>
-<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="w">    </span><span class="c1">&#39; use regular expressions to check data validity</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="w">    </span><span class="c1">&#39; deve recuperar três valores passados como argumentos ao programa principal</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="w">    </span><span class="c1">&#39; um argumento é transmitido ao programa sem espaços à frente nem atrás</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="w">    </span><span class="c1">&#39; serão utilizadas expressões regulares para verificar a validade dos dados</span>
 <a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>
-<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="w">    </span><span class="c1">&#39; returns an error array variant with 2 values</span>
-<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="w">    </span><span class="c1">&#39; error(0): error code, 0 if no error</span>
-<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a><span class="w">    </span><span class="c1">&#39; error(1): error message if error otherwise empty string</span>
+<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="w">    </span><span class="c1">&#39; retorna uma variante de tipo «tabela de erros» com 2 valores</span>
+<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="w">    </span><span class="c1">&#39; erro(0): código de erro, 0 se não houver erro</span>
+<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a><span class="w">    </span><span class="c1">&#39; erro(1): mensagem de erro, caso haja erro; caso contrário, a cadeia de caracteres fica vazia</span>
 <a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a>
 <a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">syntaxe</span>
 <a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a><span class="w">    </span><span class="n">syntaxe</span><span class="o">=</span><span class="w"> </span><span class="n">_</span>
@@ -778,95 +782,95 @@
 <a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a><span class="w">    </span><span class="s2">&quot;enfants : nombre d&#39;enfants (entier &gt;=0)&quot;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">_</span>
 <a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a><span class="w">    </span><span class="s2">&quot;salaire : salaire annuel sans les centimes (entier &gt;=0)&quot;</span>
 <a id="__codelineno-4-47" name="__codelineno-4-47" href="#__codelineno-4-47"></a>
-<a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a><span class="w">    </span><span class="c1">&#39; we check that there are 3 arguments</span>
+<a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a><span class="w">    </span><span class="c1">&#39; verifica-se se existem 3 argumentos</span>
 <a id="__codelineno-4-49" name="__codelineno-4-49" href="#__codelineno-4-49"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">nbArguments</span>
 <a id="__codelineno-4-50" name="__codelineno-4-50" href="#__codelineno-4-50"></a><span class="w">    </span><span class="n">nbArguments</span><span class="o">=</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">.</span><span class="n">count</span>
 <a id="__codelineno-4-51" name="__codelineno-4-51" href="#__codelineno-4-51"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">nbArguments</span><span class="o">&lt;&gt;</span><span class="mi">3</span><span class="w"> </span><span class="k">Then</span>
-<a id="__codelineno-4-52" name="__codelineno-4-52" href="#__codelineno-4-52"></a><span class="w">        </span><span class="c1">&#39; error msg</span>
+<a id="__codelineno-4-52" name="__codelineno-4-52" href="#__codelineno-4-52"></a><span class="w">        </span><span class="c1">&#39; mensagem de erro</span>
 <a id="__codelineno-4-53" name="__codelineno-4-53" href="#__codelineno-4-53"></a><span class="w">        </span><span class="n">getArguments</span><span class="o">=</span><span class="w"> </span><span class="nb">array</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">syntaxe</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;erreur : nombre d&#39;arguments incorrect&quot;</span><span class="p">)</span>
-<a id="__codelineno-4-54" name="__codelineno-4-54" href="#__codelineno-4-54"></a><span class="w">        </span><span class="c1">&#39; end</span>
+<a id="__codelineno-4-54" name="__codelineno-4-54" href="#__codelineno-4-54"></a><span class="w">        </span><span class="c1">&#39; fim</span>
 <a id="__codelineno-4-55" name="__codelineno-4-55" href="#__codelineno-4-55"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
 <a id="__codelineno-4-56" name="__codelineno-4-56" href="#__codelineno-4-56"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
 <a id="__codelineno-4-57" name="__codelineno-4-57" href="#__codelineno-4-57"></a>
 <a id="__codelineno-4-58" name="__codelineno-4-58" href="#__codelineno-4-58"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">modele</span><span class="p">,</span><span class="w"> </span><span class="nv">correspondances</span>
 <a id="__codelineno-4-59" name="__codelineno-4-59" href="#__codelineno-4-59"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">modele</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="nb">regexp</span>
 <a id="__codelineno-4-60" name="__codelineno-4-60" href="#__codelineno-4-60"></a>
-<a id="__codelineno-4-61" name="__codelineno-4-61" href="#__codelineno-4-61"></a><span class="w">    </span><span class="c1">&#39; marital status must be among the characters oOnN</span>
+<a id="__codelineno-4-61" name="__codelineno-4-61" href="#__codelineno-4-61"></a><span class="w">    </span><span class="c1">&#39; o estado civil deve estar entre os caracteres oOnN</span>
 <a id="__codelineno-4-62" name="__codelineno-4-62" href="#__codelineno-4-62"></a><span class="w">    </span><span class="n">modele</span><span class="p">.</span><span class="n">pattern</span><span class="o">=</span><span class="s2">&quot;^[oOnN]$&quot;</span>
 <a id="__codelineno-4-63" name="__codelineno-4-63" href="#__codelineno-4-63"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">correspondances</span><span class="o">=</span><span class="n">modele</span><span class="p">.</span><span class="k">execute</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
 <a id="__codelineno-4-64" name="__codelineno-4-64" href="#__codelineno-4-64"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">correspondances</span><span class="p">.</span><span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
-<a id="__codelineno-4-65" name="__codelineno-4-65" href="#__codelineno-4-65"></a><span class="w">        </span><span class="c1">&#39; error msg</span>
+<a id="__codelineno-4-65" name="__codelineno-4-65" href="#__codelineno-4-65"></a><span class="w">        </span><span class="c1">&#39; mensagem de erro</span>
 <a id="__codelineno-4-66" name="__codelineno-4-66" href="#__codelineno-4-66"></a><span class="w">        </span><span class="n">getArguments</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">syntaxe</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;erreur : argument marie incorrect&quot;</span><span class="p">)</span>
-<a id="__codelineno-4-67" name="__codelineno-4-67" href="#__codelineno-4-67"></a><span class="w">        </span><span class="c1">&#39; we leave</span>
+<a id="__codelineno-4-67" name="__codelineno-4-67" href="#__codelineno-4-67"></a><span class="w">        </span><span class="c1">&#39; sair</span>
 <a id="__codelineno-4-68" name="__codelineno-4-68" href="#__codelineno-4-68"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
 <a id="__codelineno-4-69" name="__codelineno-4-69" href="#__codelineno-4-69"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
-<a id="__codelineno-4-70" name="__codelineno-4-70" href="#__codelineno-4-70"></a><span class="w">    </span><span class="c1">&#39; the value</span>
+<a id="__codelineno-4-70" name="__codelineno-4-70" href="#__codelineno-4-70"></a><span class="w">    </span><span class="c1">&#39; recuperar o valor</span>
 <a id="__codelineno-4-71" name="__codelineno-4-71" href="#__codelineno-4-71"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="nb">lcase</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;o&quot;</span><span class="k">Then</span>
 <a id="__codelineno-4-72" name="__codelineno-4-72" href="#__codelineno-4-72"></a><span class="w">        </span><span class="n">marie</span><span class="o">=</span><span class="no">true</span>
 <a id="__codelineno-4-73" name="__codelineno-4-73" href="#__codelineno-4-73"></a><span class="w">    </span><span class="k">Else</span>
 <a id="__codelineno-4-74" name="__codelineno-4-74" href="#__codelineno-4-74"></a><span class="w">        </span><span class="n">marie</span><span class="o">=</span><span class="no">false</span>
 <a id="__codelineno-4-75" name="__codelineno-4-75" href="#__codelineno-4-75"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">If</span>
 <a id="__codelineno-4-76" name="__codelineno-4-76" href="#__codelineno-4-76"></a>
-<a id="__codelineno-4-77" name="__codelineno-4-77" href="#__codelineno-4-77"></a><span class="w">    </span><span class="c1">&#39; children must be an integer &gt;=0</span>
+<a id="__codelineno-4-77" name="__codelineno-4-77" href="#__codelineno-4-77"></a><span class="w">    </span><span class="c1">&#39; «filhos» deve ser um número inteiro &gt;=0</span>
 <a id="__codelineno-4-78" name="__codelineno-4-78" href="#__codelineno-4-78"></a><span class="w">    </span><span class="n">modele</span><span class="p">.</span><span class="n">pattern</span><span class="o">=</span><span class="s2">&quot;^\d{1,2}$&quot;</span>
 <a id="__codelineno-4-79" name="__codelineno-4-79" href="#__codelineno-4-79"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">correspondances</span><span class="o">=</span><span class="n">modele</span><span class="p">.</span><span class="k">execute</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 <a id="__codelineno-4-80" name="__codelineno-4-80" href="#__codelineno-4-80"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">correspondances</span><span class="p">.</span><span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
-<a id="__codelineno-4-81" name="__codelineno-4-81" href="#__codelineno-4-81"></a><span class="w">        </span><span class="c1">&#39; error</span>
+<a id="__codelineno-4-81" name="__codelineno-4-81" href="#__codelineno-4-81"></a><span class="w">        </span><span class="c1">&#39; erro</span>
 <a id="__codelineno-4-82" name="__codelineno-4-82" href="#__codelineno-4-82"></a><span class="w">        </span><span class="n">getArguments</span><span class="o">=</span><span class="w"> </span><span class="nb">array</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="n">syntaxe</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;erreur : argument enfants incorrect&quot;</span><span class="p">)</span>
-<a id="__codelineno-4-83" name="__codelineno-4-83" href="#__codelineno-4-83"></a><span class="w">        </span><span class="c1">&#39; we leave</span>
+<a id="__codelineno-4-83" name="__codelineno-4-83" href="#__codelineno-4-83"></a><span class="w">        </span><span class="c1">&#39; sair</span>
 <a id="__codelineno-4-84" name="__codelineno-4-84" href="#__codelineno-4-84"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
 <a id="__codelineno-4-85" name="__codelineno-4-85" href="#__codelineno-4-85"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
-<a id="__codelineno-4-86" name="__codelineno-4-86" href="#__codelineno-4-86"></a><span class="w">    </span><span class="c1">&#39; the value</span>
+<a id="__codelineno-4-86" name="__codelineno-4-86" href="#__codelineno-4-86"></a><span class="w">    </span><span class="c1">&#39; recuperar o valor</span>
 <a id="__codelineno-4-87" name="__codelineno-4-87" href="#__codelineno-4-87"></a><span class="w">    </span><span class="n">enfants</span><span class="o">=</span><span class="nb">cint</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 <a id="__codelineno-4-88" name="__codelineno-4-88" href="#__codelineno-4-88"></a>
-<a id="__codelineno-4-89" name="__codelineno-4-89" href="#__codelineno-4-89"></a><span class="w">    </span><span class="c1">&#39; salary must be an integer &gt;=0</span>
+<a id="__codelineno-4-89" name="__codelineno-4-89" href="#__codelineno-4-89"></a><span class="w">    </span><span class="c1">&#39; o salário deve ser um número inteiro &gt;=0</span>
 <a id="__codelineno-4-90" name="__codelineno-4-90" href="#__codelineno-4-90"></a><span class="w">    </span><span class="n">modele</span><span class="p">.</span><span class="n">pattern</span><span class="o">=</span><span class="s2">&quot;^\d{1,9}$&quot;</span>
 <a id="__codelineno-4-91" name="__codelineno-4-91" href="#__codelineno-4-91"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">correspondances</span><span class="o">=</span><span class="n">modele</span><span class="p">.</span><span class="k">execute</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
 <a id="__codelineno-4-92" name="__codelineno-4-92" href="#__codelineno-4-92"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">correspondances</span><span class="p">.</span><span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
-<a id="__codelineno-4-93" name="__codelineno-4-93" href="#__codelineno-4-93"></a><span class="w">        </span><span class="c1">&#39; error</span>
+<a id="__codelineno-4-93" name="__codelineno-4-93" href="#__codelineno-4-93"></a><span class="w">        </span><span class="c1">&#39; erro</span>
 <a id="__codelineno-4-94" name="__codelineno-4-94" href="#__codelineno-4-94"></a><span class="w">        </span><span class="n">getArguments</span><span class="o">=</span><span class="w"> </span><span class="nb">array</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="n">syntaxe</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;erreur : argument salaire incorrect&quot;</span><span class="p">)</span>
-<a id="__codelineno-4-95" name="__codelineno-4-95" href="#__codelineno-4-95"></a><span class="w">        </span><span class="c1">&#39; we leave</span>
+<a id="__codelineno-4-95" name="__codelineno-4-95" href="#__codelineno-4-95"></a><span class="w">        </span><span class="c1">&#39; sair</span>
 <a id="__codelineno-4-96" name="__codelineno-4-96" href="#__codelineno-4-96"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
 <a id="__codelineno-4-97" name="__codelineno-4-97" href="#__codelineno-4-97"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
-<a id="__codelineno-4-98" name="__codelineno-4-98" href="#__codelineno-4-98"></a><span class="w">    </span><span class="c1">&#39; the value</span>
+<a id="__codelineno-4-98" name="__codelineno-4-98" href="#__codelineno-4-98"></a><span class="w">    </span><span class="c1">&#39; recuperamos o valor</span>
 <a id="__codelineno-4-99" name="__codelineno-4-99" href="#__codelineno-4-99"></a><span class="w">    </span><span class="n">salaire</span><span class="o">=</span><span class="nb">clng</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
 <a id="__codelineno-4-100" name="__codelineno-4-100" href="#__codelineno-4-100"></a>
-<a id="__codelineno-4-101" name="__codelineno-4-101" href="#__codelineno-4-101"></a><span class="w">    </span><span class="c1">&#39; finished without error</span>
+<a id="__codelineno-4-101" name="__codelineno-4-101" href="#__codelineno-4-101"></a><span class="w">    </span><span class="c1">&#39; concluído sem erros</span>
 <a id="__codelineno-4-102" name="__codelineno-4-102" href="#__codelineno-4-102"></a><span class="w">    </span><span class="n">getArguments</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
 <a id="__codelineno-4-103" name="__codelineno-4-103" href="#__codelineno-4-103"></a><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
 <a id="__codelineno-4-104" name="__codelineno-4-104" href="#__codelineno-4-104"></a>
 <a id="__codelineno-4-105" name="__codelineno-4-105" href="#__codelineno-4-105"></a><span class="c1">&#39; ----------- getData</span>
 <a id="__codelineno-4-106" name="__codelineno-4-106" href="#__codelineno-4-106"></a><span class="kd">Function</span><span class="w"> </span><span class="nf">getData</span><span class="p">(</span><span class="k">byref</span><span class="w"> </span><span class="n">limites</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffR</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffN</span><span class="p">)</span>
-<a id="__codelineno-4-107" name="__codelineno-4-107" href="#__codelineno-4-107"></a><span class="w">    </span><span class="c1">&#39; the data of the three limit tables, coeffR, coeffN are in a text file</span>
-<a id="__codelineno-4-108" name="__codelineno-4-108" href="#__codelineno-4-108"></a><span class="w">    </span><span class="c1">&#39; called data.txt. Each array occupies a line in the form val1 val2 ... valn</span>
-<a id="__codelineno-4-109" name="__codelineno-4-109" href="#__codelineno-4-109"></a><span class="w">    </span><span class="c1">&#39; we find, in limit order, coeffR, coeffN</span>
+<a id="__codelineno-4-107" name="__codelineno-4-107" href="#__codelineno-4-107"></a><span class="w">    </span><span class="c1">&#39; os dados das três tabelas de limites, coeffR, coeffN, estão num ficheiro de texto</span>
+<a id="__codelineno-4-108" name="__codelineno-4-108" href="#__codelineno-4-108"></a><span class="w">    </span><span class="c1">&#39; denominado data.txt. Cada tabela ocupa uma linha na forma val1 val2 ... valn</span>
+<a id="__codelineno-4-109" name="__codelineno-4-109" href="#__codelineno-4-109"></a><span class="w">    </span><span class="c1">&#39; encontram-se, por ordem, os limites coeffR e coeffN</span>
 <a id="__codelineno-4-110" name="__codelineno-4-110" href="#__codelineno-4-110"></a>
-<a id="__codelineno-4-111" name="__codelineno-4-111" href="#__codelineno-4-111"></a><span class="w">    </span><span class="c1">&#39; renders a 2-element array error variant to handle possible errors</span>
-<a id="__codelineno-4-112" name="__codelineno-4-112" href="#__codelineno-4-112"></a><span class="w">    </span><span class="c1">&#39; error(0): 0 if no error, an integer &gt;0 otherwise</span>
-<a id="__codelineno-4-113" name="__codelineno-4-113" href="#__codelineno-4-113"></a><span class="w">    </span><span class="c1">&#39; error(1): error message if error</span>
+<a id="__codelineno-4-111" name="__codelineno-4-111" href="#__codelineno-4-111"></a><span class="w">    </span><span class="c1">&#39; retorna uma variante de erro com uma tabela de 2 elementos para gerir um eventual erro</span>
+<a id="__codelineno-4-112" name="__codelineno-4-112" href="#__codelineno-4-112"></a><span class="w">    </span><span class="c1">&#39; erro(0): 0 se não houver erro, um número inteiro &gt; 0 caso contrário</span>
+<a id="__codelineno-4-113" name="__codelineno-4-113" href="#__codelineno-4-113"></a><span class="w">    </span><span class="c1">&#39; erro(1): a mensagem de erro, caso haja erro</span>
 <a id="__codelineno-4-114" name="__codelineno-4-114" href="#__codelineno-4-114"></a>
 <a id="__codelineno-4-115" name="__codelineno-4-115" href="#__codelineno-4-115"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">objFichier</span><span class="p">,</span><span class="nv">MyFile</span><span class="p">,</span><span class="nv">codeErreur</span>
 <a id="__codelineno-4-116" name="__codelineno-4-116" href="#__codelineno-4-116"></a><span class="w">    </span><span class="kd">Const</span><span class="w"> </span><span class="no">ForReading</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">dataFileName</span><span class="o">=</span><span class="s2">&quot;data.txt&quot;</span>
 <a id="__codelineno-4-117" name="__codelineno-4-117" href="#__codelineno-4-117"></a>
-<a id="__codelineno-4-118" name="__codelineno-4-118" href="#__codelineno-4-118"></a><span class="w">    </span><span class="c1">&#39; create a file object</span>
+<a id="__codelineno-4-118" name="__codelineno-4-118" href="#__codelineno-4-118"></a><span class="w">    </span><span class="c1">&#39; cria-se um objeto de ficheiro</span>
 <a id="__codelineno-4-119" name="__codelineno-4-119" href="#__codelineno-4-119"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">objFichier</span><span class="o">=</span><span class="nb">CreateObject</span><span class="p">(</span><span class="s2">&quot;Scripting.FileSystemObject&quot;</span><span class="p">)</span>
-<a id="__codelineno-4-120" name="__codelineno-4-120" href="#__codelineno-4-120"></a><span class="w">    </span><span class="c1">&#39; open the data.txt file in read mode</span>
+<a id="__codelineno-4-120" name="__codelineno-4-120" href="#__codelineno-4-120"></a><span class="w">    </span><span class="c1">&#39; abre-se o ficheiro data.txt em modo de leitura</span>
 <a id="__codelineno-4-121" name="__codelineno-4-121" href="#__codelineno-4-121"></a><span class="w">    </span><span class="k">On</span><span class="w"> </span><span class="k">Error</span><span class="w"> </span><span class="k">Resume</span><span class="w"> </span><span class="k">Next</span>
 <a id="__codelineno-4-122" name="__codelineno-4-122" href="#__codelineno-4-122"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">MyFile</span><span class="o">=</span><span class="w"> </span><span class="n">objFichier</span><span class="p">.</span><span class="n">OpenTextFile</span><span class="p">(</span><span class="n">dataFileName</span><span class="p">,</span><span class="w"> </span><span class="n">ForReading</span><span class="p">)</span>
-<a id="__codelineno-4-123" name="__codelineno-4-123" href="#__codelineno-4-123"></a><span class="w">    </span><span class="c1">&#39; mistake?</span>
+<a id="__codelineno-4-123" name="__codelineno-4-123" href="#__codelineno-4-123"></a><span class="w">    </span><span class="c1">&#39; erro?</span>
 <a id="__codelineno-4-124" name="__codelineno-4-124" href="#__codelineno-4-124"></a><span class="w">    </span><span class="n">codeErreur</span><span class="o">=</span><span class="nb">err</span><span class="p">.</span><span class="n">number</span>
 <a id="__codelineno-4-125" name="__codelineno-4-125" href="#__codelineno-4-125"></a><span class="w">    </span><span class="k">On</span><span class="w"> </span><span class="k">Error</span><span class="w"> </span><span class="k">GoTo</span><span class="w"> </span><span class="mi">0</span>
 <a id="__codelineno-4-126" name="__codelineno-4-126" href="#__codelineno-4-126"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">codeErreur</span><span class="o">&lt;&gt;</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
-<a id="__codelineno-4-127" name="__codelineno-4-127" href="#__codelineno-4-127"></a><span class="w">        </span><span class="c1">&#39; there has been an error - it is noted</span>
+<a id="__codelineno-4-127" name="__codelineno-4-127" href="#__codelineno-4-127"></a><span class="w">        </span><span class="c1">&#39; ocorreu um erro — regista-se o erro</span>
 <a id="__codelineno-4-128" name="__codelineno-4-128" href="#__codelineno-4-128"></a><span class="w">        </span><span class="n">getData</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s2">&quot;Impossible d&#39;ouvrir le fichier des données [&quot;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dataFileName</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;] en lecture&quot;</span><span class="p">)</span>
-<a id="__codelineno-4-129" name="__codelineno-4-129" href="#__codelineno-4-129"></a><span class="w">        </span><span class="c1">&#39; we&#39;re back</span>
+<a id="__codelineno-4-129" name="__codelineno-4-129" href="#__codelineno-4-129"></a><span class="w">        </span><span class="c1">&#39; introduz-se</span>
 <a id="__codelineno-4-130" name="__codelineno-4-130" href="#__codelineno-4-130"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
 <a id="__codelineno-4-131" name="__codelineno-4-131" href="#__codelineno-4-131"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
 <a id="__codelineno-4-132" name="__codelineno-4-132" href="#__codelineno-4-132"></a>
-<a id="__codelineno-4-133" name="__codelineno-4-133" href="#__codelineno-4-133"></a><span class="w">    </span><span class="c1">&#39; we now assume that the content is correct and do no verification</span>
-<a id="__codelineno-4-134" name="__codelineno-4-134" href="#__codelineno-4-134"></a><span class="w">    </span><span class="c1">&#39; read the 3 lines</span>
+<a id="__codelineno-4-133" name="__codelineno-4-133" href="#__codelineno-4-133"></a><span class="w">    </span><span class="c1">&#39; partimos agora do princípio de que o conteúdo está correto e não fazemos qualquer verificação</span>
+<a id="__codelineno-4-134" name="__codelineno-4-134" href="#__codelineno-4-134"></a><span class="w">    </span><span class="c1">&#39; lemos as 3 linhas</span>
 <a id="__codelineno-4-135" name="__codelineno-4-135" href="#__codelineno-4-135"></a>
-<a id="__codelineno-4-136" name="__codelineno-4-136" href="#__codelineno-4-136"></a><span class="w">    </span><span class="c1">&#39; limits</span>
+<a id="__codelineno-4-136" name="__codelineno-4-136" href="#__codelineno-4-136"></a><span class="w">    </span><span class="c1">&#39; limites</span>
 <a id="__codelineno-4-137" name="__codelineno-4-137" href="#__codelineno-4-137"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">ligne</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span>
 <a id="__codelineno-4-138" name="__codelineno-4-138" href="#__codelineno-4-138"></a><span class="w">    </span><span class="n">ligne</span><span class="o">=</span><span class="n">MyFile</span><span class="p">.</span><span class="n">ReadLine</span>
 <a id="__codelineno-4-139" name="__codelineno-4-139" href="#__codelineno-4-139"></a><span class="w">    </span><span class="n">getDataFromLine</span><span class="w"> </span><span class="n">ligne</span><span class="p">,</span><span class="n">limites</span>
@@ -881,39 +885,39 @@
 <a id="__codelineno-4-148" name="__codelineno-4-148" href="#__codelineno-4-148"></a><span class="w">    </span><span class="n">coeffN</span><span class="o">=</span><span class="nb">split</span><span class="p">(</span><span class="n">ligne</span><span class="p">,</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
 <a id="__codelineno-4-149" name="__codelineno-4-149" href="#__codelineno-4-149"></a><span class="w">    </span><span class="n">getDataFromLine</span><span class="w"> </span><span class="n">ligne</span><span class="p">,</span><span class="n">coeffN</span>
 <a id="__codelineno-4-150" name="__codelineno-4-150" href="#__codelineno-4-150"></a>
-<a id="__codelineno-4-151" name="__codelineno-4-151" href="#__codelineno-4-151"></a><span class="w">    </span><span class="c1">&#39; close the file</span>
+<a id="__codelineno-4-151" name="__codelineno-4-151" href="#__codelineno-4-151"></a><span class="w">    </span><span class="c1">&#39; fecha-se o ficheiro</span>
 <a id="__codelineno-4-152" name="__codelineno-4-152" href="#__codelineno-4-152"></a><span class="w">    </span><span class="n">MyFile</span><span class="p">.</span><span class="n">close</span>
 <a id="__codelineno-4-153" name="__codelineno-4-153" href="#__codelineno-4-153"></a>
-<a id="__codelineno-4-154" name="__codelineno-4-154" href="#__codelineno-4-154"></a><span class="w">    </span><span class="c1">&#39; finished without error</span>
+<a id="__codelineno-4-154" name="__codelineno-4-154" href="#__codelineno-4-154"></a><span class="w">    </span><span class="c1">&#39; concluído sem erros</span>
 <a id="__codelineno-4-155" name="__codelineno-4-155" href="#__codelineno-4-155"></a><span class="w">    </span><span class="n">getData</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
 <a id="__codelineno-4-156" name="__codelineno-4-156" href="#__codelineno-4-156"></a><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
 <a id="__codelineno-4-157" name="__codelineno-4-157" href="#__codelineno-4-157"></a>
 <a id="__codelineno-4-158" name="__codelineno-4-158" href="#__codelineno-4-158"></a><span class="c1">&#39; ----------- getDataFromLine</span>
 <a id="__codelineno-4-159" name="__codelineno-4-159" href="#__codelineno-4-159"></a><span class="kd">Sub</span><span class="w"> </span><span class="nf">getDataFromLine</span><span class="p">(</span><span class="k">byref</span><span class="w"> </span><span class="n">ligne</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">tableau</span><span class="p">)</span>
-<a id="__codelineno-4-160" name="__codelineno-4-160" href="#__codelineno-4-160"></a><span class="w">    </span><span class="c1">&#39; places the numerical values contained in line</span>
-<a id="__codelineno-4-161" name="__codelineno-4-161" href="#__codelineno-4-161"></a><span class="w">    </span><span class="c1">&#39; these are separated by one or more spaces</span>
+<a id="__codelineno-4-160" name="__codelineno-4-160" href="#__codelineno-4-160"></a><span class="w">    </span><span class="c1">&#39; insere numa tabela os valores numéricos contidos na linha</span>
+<a id="__codelineno-4-161" name="__codelineno-4-161" href="#__codelineno-4-161"></a><span class="w">    </span><span class="c1">&#39; estas estão separadas por um ou mais espaços</span>
 <a id="__codelineno-4-162" name="__codelineno-4-162" href="#__codelineno-4-162"></a>
-<a id="__codelineno-4-163" name="__codelineno-4-163" href="#__codelineno-4-163"></a><span class="w">    </span><span class="c1">&#39; initially the table is empty</span>
+<a id="__codelineno-4-163" name="__codelineno-4-163" href="#__codelineno-4-163"></a><span class="w">    </span><span class="c1">&#39; inicialmente, a tabela está vazia</span>
 <a id="__codelineno-4-164" name="__codelineno-4-164" href="#__codelineno-4-164"></a><span class="w">    </span><span class="n">tableau</span><span class="o">=</span><span class="nb">array</span><span class="p">()</span>
-<a id="__codelineno-4-165" name="__codelineno-4-165" href="#__codelineno-4-165"></a><span class="w">    </span><span class="c1">&#39; we define a model for the</span>
+<a id="__codelineno-4-165" name="__codelineno-4-165" href="#__codelineno-4-165"></a><span class="w">    </span><span class="c1">&#39; define-se um modelo para a linha</span>
 <a id="__codelineno-4-166" name="__codelineno-4-166" href="#__codelineno-4-166"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">modele</span><span class="p">,</span><span class="w"> </span><span class="nv">correspondances</span>
 <a id="__codelineno-4-167" name="__codelineno-4-167" href="#__codelineno-4-167"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">modele</span><span class="o">=</span><span class="w"> </span><span class="k">New</span><span class="w"> </span><span class="nb">RegExP</span>
 <a id="__codelineno-4-168" name="__codelineno-4-168" href="#__codelineno-4-168"></a><span class="w">    </span><span class="k">With</span><span class="w"> </span><span class="n">modele</span>
-<a id="__codelineno-4-169" name="__codelineno-4-169" href="#__codelineno-4-169"></a><span class="w">        </span><span class="p">.</span><span class="n">pattern</span><span class="o">=</span><span class="s2">&quot;\d+,\d+|\d+&quot;</span><span class="w">    </span><span class="c1">&#39; 140.5 or 140</span>
-<a id="__codelineno-4-170" name="__codelineno-4-170" href="#__codelineno-4-170"></a><span class="w">        </span><span class="p">.</span><span class="k">global</span><span class="o">=</span><span class="no">true</span><span class="w">              </span><span class="c1">&#39; all values</span>
+<a id="__codelineno-4-169" name="__codelineno-4-169" href="#__codelineno-4-169"></a><span class="w">        </span><span class="p">.</span><span class="n">pattern</span><span class="o">=</span><span class="s2">&quot;\d+,\d+|\d+&quot;</span><span class="w">    </span><span class="c1">&#39; 140,5 ou 140</span>
+<a id="__codelineno-4-170" name="__codelineno-4-170" href="#__codelineno-4-170"></a><span class="w">        </span><span class="p">.</span><span class="k">global</span><span class="o">=</span><span class="no">true</span><span class="w">              </span><span class="c1">&#39; toutes les valeurs</span>
 <a id="__codelineno-4-171" name="__codelineno-4-171" href="#__codelineno-4-171"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">With</span>
 <a id="__codelineno-4-172" name="__codelineno-4-172" href="#__codelineno-4-172"></a>
-<a id="__codelineno-4-173" name="__codelineno-4-173" href="#__codelineno-4-173"></a><span class="w">    </span><span class="c1">&#39; we analyze the line</span>
+<a id="__codelineno-4-173" name="__codelineno-4-173" href="#__codelineno-4-173"></a><span class="w">    </span><span class="c1">&#39; analisa-se a linha</span>
 <a id="__codelineno-4-174" name="__codelineno-4-174" href="#__codelineno-4-174"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">correspondances</span><span class="o">=</span><span class="n">modele</span><span class="p">.</span><span class="k">execute</span><span class="p">(</span><span class="n">ligne</span><span class="p">)</span>
 <a id="__codelineno-4-175" name="__codelineno-4-175" href="#__codelineno-4-175"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">i</span>
 <a id="__codelineno-4-176" name="__codelineno-4-176" href="#__codelineno-4-176"></a><span class="w">    </span><span class="k">For</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="n">To</span><span class="w"> </span><span class="n">correspondances</span><span class="p">.</span><span class="n">count</span><span class="o">-</span><span class="mi">1</span>
-<a id="__codelineno-4-177" name="__codelineno-4-177" href="#__codelineno-4-177"></a><span class="w">        </span><span class="c1">&#39; resize the table</span>
+<a id="__codelineno-4-177" name="__codelineno-4-177" href="#__codelineno-4-177"></a><span class="w">        </span><span class="c1">&#39; redimensiona-se a tabela</span>
 <a id="__codelineno-4-178" name="__codelineno-4-178" href="#__codelineno-4-178"></a><span class="w">        </span><span class="k">ReDim</span><span class="w"> </span><span class="n">Preserve</span><span class="w"> </span><span class="n">tableau</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-<a id="__codelineno-4-179" name="__codelineno-4-179" href="#__codelineno-4-179"></a><span class="w">        </span><span class="c1">&#39; assign a value to the new element</span>
+<a id="__codelineno-4-179" name="__codelineno-4-179" href="#__codelineno-4-179"></a><span class="w">        </span><span class="c1">&#39; atribui-se um valor ao novo elemento</span>
 <a id="__codelineno-4-180" name="__codelineno-4-180" href="#__codelineno-4-180"></a><span class="w">        </span><span class="n">tableau</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">=</span><span class="nb">cdbl</span><span class="p">(</span><span class="n">correspondances</span><span class="p">(</span><span class="n">i</span><span class="p">).</span><span class="n">value</span><span class="p">)</span>
 <a id="__codelineno-4-181" name="__codelineno-4-181" href="#__codelineno-4-181"></a><span class="w">    </span><span class="k">Next</span>
 <a id="__codelineno-4-182" name="__codelineno-4-182" href="#__codelineno-4-182"></a>
-<a id="__codelineno-4-183" name="__codelineno-4-183" href="#__codelineno-4-183"></a><span class="w">    </span><span class="c1">&#39;end</span>
+<a id="__codelineno-4-183" name="__codelineno-4-183" href="#__codelineno-4-183"></a><span class="w">    </span><span class="c1">&#39;fim</span>
 <a id="__codelineno-4-184" name="__codelineno-4-184" href="#__codelineno-4-184"></a><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-4-185" name="__codelineno-4-185" href="#__codelineno-4-185"></a>
 <a id="__codelineno-4-186" name="__codelineno-4-186" href="#__codelineno-4-186"></a>
@@ -922,7 +926,7 @@
 <a id="__codelineno-4-189" name="__codelineno-4-189" href="#__codelineno-4-189"></a><span class="c1">&#39; ----------- calculerImpot</span>
 <a id="__codelineno-4-190" name="__codelineno-4-190" href="#__codelineno-4-190"></a><span class="kd">Function</span><span class="w"> </span><span class="nf">calculerImpot</span><span class="p">(</span><span class="k">byval</span><span class="w"> </span><span class="n">marie</span><span class="p">,</span><span class="k">ByVal</span><span class="w"> </span><span class="n">enfants</span><span class="p">,</span><span class="k">ByVal</span><span class="w"> </span><span class="n">salaire</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">limites</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffR</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffN</span><span class="p">)</span>
 <a id="__codelineno-4-191" name="__codelineno-4-191" href="#__codelineno-4-191"></a>
-<a id="__codelineno-4-192" name="__codelineno-4-192" href="#__codelineno-4-192"></a><span class="w">    </span><span class="c1">&#39; the number of shares is calculated</span>
+<a id="__codelineno-4-192" name="__codelineno-4-192" href="#__codelineno-4-192"></a><span class="w">    </span><span class="c1">&#39; calcula-se o número de quotas</span>
 <a id="__codelineno-4-193" name="__codelineno-4-193" href="#__codelineno-4-193"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">nbParts</span>
 <a id="__codelineno-4-194" name="__codelineno-4-194" href="#__codelineno-4-194"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">marie</span><span class="o">=</span><span class="no">true</span><span class="w"> </span><span class="k">Then</span>
 <a id="__codelineno-4-195" name="__codelineno-4-195" href="#__codelineno-4-195"></a><span class="w">        </span><span class="n">nbParts</span><span class="o">=</span><span class="p">(</span><span class="n">enfants</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">+</span><span class="mi">2</span>
@@ -931,12 +935,12 @@
 <a id="__codelineno-4-198" name="__codelineno-4-198" href="#__codelineno-4-198"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">If</span>
 <a id="__codelineno-4-199" name="__codelineno-4-199" href="#__codelineno-4-199"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">enfants</span><span class="o">&gt;=</span><span class="mi">3</span><span class="w"> </span><span class="k">Then</span><span class="w"> </span><span class="n">nbParts</span><span class="o">=</span><span class="n">nbParts</span><span class="o">+</span><span class="mf">0.5</span>
 <a id="__codelineno-4-200" name="__codelineno-4-200" href="#__codelineno-4-200"></a>
-<a id="__codelineno-4-201" name="__codelineno-4-201" href="#__codelineno-4-201"></a><span class="w">    </span><span class="c1">&#39; we calculate the family quotient and taxable income</span>
+<a id="__codelineno-4-201" name="__codelineno-4-201" href="#__codelineno-4-201"></a><span class="w">    </span><span class="c1">&#39; calcula-se o quociente familiar e o rendimento tributável</span>
 <a id="__codelineno-4-202" name="__codelineno-4-202" href="#__codelineno-4-202"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">revenu</span><span class="p">,</span><span class="w"> </span><span class="nv">qf</span>
 <a id="__codelineno-4-203" name="__codelineno-4-203" href="#__codelineno-4-203"></a><span class="w">    </span><span class="n">revenu</span><span class="o">=</span><span class="mf">0.72</span><span class="o">*</span><span class="n">salaire</span>
 <a id="__codelineno-4-204" name="__codelineno-4-204" href="#__codelineno-4-204"></a><span class="w">    </span><span class="n">qf</span><span class="o">=</span><span class="n">revenu</span><span class="o">/</span><span class="n">nbParts</span>
 <a id="__codelineno-4-205" name="__codelineno-4-205" href="#__codelineno-4-205"></a>
-<a id="__codelineno-4-206" name="__codelineno-4-206" href="#__codelineno-4-206"></a><span class="w">    </span><span class="c1">&#39; tax calculation</span>
+<a id="__codelineno-4-206" name="__codelineno-4-206" href="#__codelineno-4-206"></a><span class="w">    </span><span class="c1">&#39; calcula-se o imposto</span>
 <a id="__codelineno-4-207" name="__codelineno-4-207" href="#__codelineno-4-207"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">impot</span>
 <a id="__codelineno-4-208" name="__codelineno-4-208" href="#__codelineno-4-208"></a><span class="w">    </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span>
 <a id="__codelineno-4-209" name="__codelineno-4-209" href="#__codelineno-4-209"></a><span class="w">    </span><span class="k">Do</span><span class="w"> </span><span class="k">While</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="nb">ubound</span><span class="p">(</span><span class="n">limites</span><span class="p">)</span><span class="w"> </span><span class="ow">And</span><span class="w"> </span><span class="n">qf</span><span class="o">&gt;</span><span class="n">limites</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
@@ -945,13 +949,15 @@
 <a id="__codelineno-4-212" name="__codelineno-4-212" href="#__codelineno-4-212"></a><span class="w">    </span><span class="n">calculerImpot</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">revenu</span><span class="o">*</span><span class="n">coeffr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">-</span><span class="n">nbParts</span><span class="o">*</span><span class="n">coeffn</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
 <a id="__codelineno-4-213" name="__codelineno-4-213" href="#__codelineno-4-213"></a><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
 </code></pre></div>
+</div></td></tr></table>
+
 <p>Comentários:</p>
 <ul>
-  <li>No ficheiro de texto <b>data.txt</b>, os valores podem estar separados por um ou mais espaços, tornando impossível utilizar a função split para recuperar os valores da linha. Foi necessário utilizar uma expressão regular
+  <li>no ficheiro de texto <b>data.txt</b>, os valores podem estar separados por um ou mais espaços, o que torna impossível utilizar a função split para recuperar os valores da linha. Foi necessário recorrer a uma expressão regular
   </li>
-  <li>A função <b>getData </b>devolve, além das três matrizes de limites, coeffR e coeffN, um resultado que indica se ocorreu ou não um erro. Este resultado é uma matriz Variant de dois elementos. O primeiro elemento é um código de erro (0 se não houver erro), o segundo é a mensagem de erro, caso tenha ocorrido um erro.
+  <li>a função <b>getData </b>devolve, além das três tabelas de limites (coeffR, coeffN), um resultado que indica se ocorreu ou não um erro. Este resultado é uma variante de tabela com dois elementos. O primeiro elemento é um código de erro (0 se não houver erro), o segundo é a mensagem de erro, caso tenha ocorrido um erro.
   </li>
-  <li>A função <i>getData </i>não valida os valores encontrados no ficheiro data.txt. Num cenário real, deveria fazê-lo.
+  <li>A função <i>getData </i>não verifica a validade dos valores encontrados no ficheiro data.txt. Em condições reais, deveria fazê-lo.
   </li>
 </ul>
 

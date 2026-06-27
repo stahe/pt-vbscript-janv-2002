@@ -1,0 +1,1883 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introdução ao VBScript">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pt-vbscript-janv-2002/nocoes-basicas-de-programacao-vbscript.html">
+      
+      
+        <link rel="prev" href="os-contextos-de-execucao-do-vbscript.html">
+      
+      
+        <link rel="next" href="gestao-de-erros.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>3. Noções básicas de programação VBSCRIPT - Introdução ao VBScript</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introdução ao VBScript";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-nocoes-basicas-de-programacao-vbscript" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introdução ao VBScript" class="md-header__button md-logo" aria-label="Introdução ao VBScript" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introdução ao VBScript
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3. Noções básicas de programação VBSCRIPT
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Mudar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Mudar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pt-vbscript-janv-2002" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introdução ao VBScript" class="md-nav__button md-logo" aria-label="Introdução ao VBScript" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introdução ao VBScript
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pt-vbscript-janv-2002" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bem-vindos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="introducao.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introdução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="os-contextos-de-execucao-do-vbscript.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Os contextos de execução do VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Noções básicas de programação VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="nocoes-basicas-de-programacao-vbscript.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Noções básicas de programação VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31-exibir-informacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Exibir informações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-e-a-escrita-de-instrucoes-num-script-vbscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. E a escrita de instruções num script VBScript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-escrever-com-a-funcao-msgbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Escrever com a função msgBox
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-o-fornece-dados-utilizaveis-em-vbscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4. O fornece dados utilizáveis em VBScript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-o-os-subtipos-do-tipo-variant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5. O os subtipos do tipo variant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-c-onhecer-o-tipo-exato-dos-dados-contidos-num-variante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6. C onhecer o tipo exato dos dados contidos num variante
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#37-d-clarear-as-variaveis-utilizadas-pelo-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7. D clarear as variáveis utilizadas pelo script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#38-as-funcoes-de-conversao-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8. As funções de conversão do « »
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#39-o-e-os-dados-digitados-no-teclado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9. O e os dados digitados no teclado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310-s-nsir-dados-com-a-funcao-inputbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.10. S nsir dados com a função inputbox
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311-u-tilizar-objetos-estruturados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.11. U tilizar objetos estruturados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#312-atribuir-um-valor-a-uma-variavel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.12. Atribuir um valor a uma variável
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#313-e-avaliar-expressoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.13. É avaliar expressões
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#314-c-ontrolar-a-execucao-do-programa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.14. C ontrolar a execução do programa
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.14. C ontrolar a execução do programa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3141-e-xecutar-acoes-de-forma-condicional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.14.1. E xecutar ações de forma condicional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3142-e-xecutar-acoes-de-forma-repetida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.14.2. E xecutar ações de forma repetida
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3143-terminar-a-execucao-do-programa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.14.3. Terminar a execução do programa
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#315-ar-tabelas-de-dados-numa-variante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.15. ar tabelas de dados numa variante
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#316-as-variaveis-de-matriz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.16. as variáveis de matriz
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#317-l-as-funcoes-split-e-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.17. L as funções split e join
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#318-os-dicionarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.18. Os dicionários
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#319-ordenar-um-array-ou-um-dicionario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.19. Ordenar um array ou um dicionário
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#320-os-argumentos-de-um-programa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.20. Os argumentos de um programa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#321-uma-primeira-aplicacao-impots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.21. Uma primeira aplicação: IMPOTS
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gestao-de-erros.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Gestão de erros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="as-funcoes-e-procedimentos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. As funções e procedimentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="os-ficheiros-de-texto.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Os ficheiros de texto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading1872332734444" name="refheading1872332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044785" name="toc535044785" class="odt-bookmark-anchor"></span></p>
+<h1 id="3-nocoes-basicas-de-programacao-vbscript">3. <span style="color: #365f91">Noções básicas de programação VBSCRIPT</span></h1>
+<p>Depois de descrevermos os possíveis contextos de execução de um script VBScript, abordamos agora a própria linguagem. A partir daqui, partimos do seguinte pressuposto:</p>
+<ol>
+  <li>o contêiner do script é WSH
+  </li>
+  <li>o script está num ficheiro com a extensão .vbs
+  </li>
+</ol>
+
+<p>Para apresentar um conceito, procedemos geralmente da seguinte forma:</p>
+<ul>
+  <li>introduzimos o conceito, se necessário
+  </li>
+  <li>apresentamos um programa ilustrativo com os respetivos resultados
+  </li>
+  <li>comentamos os resultados e o programa, se necessário
+  </li>
+</ul>
+
+<p>Os contêineres VBScript não distinguem entre maiúsculas e minúsculas no texto do script. Assim, pode-se escrever indistintamente <em>wscript.echo «olá»</em> ou <em>WSCRIPT.ECHO «olá</em>».</p>
+<p>Os programas apresentados a seguir realizam muitas saídas no ecrã, pelo que iremos apresentar novamente os métodos de saída do objeto wscript.</p>
+<p><span id="refheading1872532734444" name="refheading1872532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044786" name="toc535044786" class="odt-bookmark-anchor"></span></p>
+<h2 id="31-exibir-informacoes">3.1. <span style="color: #4f81bd">Exibir informações</span></h2>
+<p>Já utilizámos o método <em>echo</em> do objeto <em>wscript,</em> mas este último possui outros métodos que permitem escrever no ecrã, como mostra o seguinte script:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000018500000062E235339D.png" width="389" height="98" style="display:inline-block; margin:4px;width:10.292cm;height:2.593cm;" class="odt-zoomable" data-zoom-src="images/100000000000018500000062E235339D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>un
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>deuxtrois
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>quatre
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>cinq
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p>É importante ter em conta os seguintes pontos:</p>
+<ul>
+  <li>Qualquer texto colocado após um apóstrofo é considerado um comentário do script e não é interpretado pelo WSH (linha 1).
+  </li>
+  <li> O método <i>echo </i>escreve os seus argumentos e passa para a linha seguinte, tal como o método writeLine (linhas 2 e 6)
+  </li>
+  <li>O método <i>write </i>escreve os seus argumentos e não passa para a linha seguinte (linha 3)
+  </li>
+  <li>Um marcador de fim de linha é representado pela sequência de dois caracteres de código ASCII 13 e 10. Assim, a linha 4 é representada pela expressão chr(13) &amp; chr(10), em que chr(i) é o carácter de código ASCII i e &amp; é o operador de concatenação de cadeias. Assim, «chat» &amp; «eau» resulta na cadeia «chateau».
+  </li>
+  <li>O marcador de fim de linha pode ser representado mais facilmente pela constante vbCRLF (linha 5)
+  </li>
+</ul>
+
+<p><span id="refheading1872732734444" name="refheading1872732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044787" name="toc535044787" class="odt-bookmark-anchor"></span></p>
+<h2 id="32-e-a-escrita-de-instrucoes-num-script-vbscript">3.2. <span style="color: #4f81bd">E <strong>a escrita de instruções num script VBScript</strong></span></h2>
+<p>Por predefinição, escreve-se uma instrução por linha. No entanto, é possível escrever várias instruções por linha, separando-as pelo caractere :, como em <em>inst1:inst2:inst3</em>. Se uma linha for demasiado longa, pode ser dividida em partes. Nesse caso, as diferentes partes da instrução devem terminar com os dois caracteres (espaço)_. Retomamos o exemplo anterior, reescrevendo as instruções de forma diferente:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000021D0000005123E5DAEC.png" width="541" height="81" style="display:inline-block; margin:4px;width:14.314cm;height:2.143cm;" class="odt-zoomable" data-zoom-src="images/100000000000021D0000005123E5DAEC.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>un
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>deuxtrois
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>quatre
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>cinq
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p><span id="refheading1872932734444" name="refheading1872932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044788" name="toc535044788" class="odt-bookmark-anchor"></span></p>
+<h2 id="33-escrever-com-a-funcao-msgbox">3.3. <span style="color: #4f81bd">Escrever com a função msgBox</span></h2>
+<p>Embora neste documento utilizemos quase exclusivamente o objeto <em>wscript</em> para escrever no ecrã, existe uma função mais sofisticada para apresentar informações numa janela. Trata-se da função <em>msgbox,</em> que é geralmente utilizada com três parâmetros:</p>
+<p><strong>msgbox mensagem, ícones+botões, título</strong></p>
+<ul>
+  <li>mensagem é o texto da mensagem a exibir
+  </li>
+  <li>ícones+botões (opcional) é, na verdade, um número que indica o tipo de ícone e os botões a colocar na janela da mensagem. Este número é, na maioria das vezes, a soma de dois números: o primeiro determina o ícone, o segundo os botões
+  </li>
+  <li>o título é o texto a colocar na barra de título da janela da mensagem
+  </li>
+</ul>
+
+<p>Os valores a utilizar para especificar o ícone e os botões da janela de exibição são os seguintes:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Constante</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Valor</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Descrição</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbOKOnly</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Apresenta apenas o botão <b>OK</b>.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbOKCancel</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Exibe os botões <b>OK </b>e <b>«Cancelar</b>».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbAbortRetryIgnore</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Exibe os botões <b>«Desistir»</b>, <b>«Tentar novamente» </b>e <b>«Ignorar</b>».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbYesNoCancel</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Exibe os botões <b>«Sim»</b>, <b>«Não» </b>e <b>«Cancelar</b>».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbYesNo</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   4</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Exibe os botões <b>«Sim» </b>e <b>«Não</b>».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbRetryCancel</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   5</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Exibe os botões <b>«Tentar novamente» </b>e <b>«Cancelar</b>».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbCritical</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">16</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Exibe o ícone «Mensagem crítica».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbQuestion</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">32</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Exibe o ícone «Pedido de aviso».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbExclamation</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">48</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Exibe o ícone «Mensagem de aviso».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbInformation</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">64</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Exibe o ícone de mensagem informativa.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDefaultButton1</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">O primeiro botão é o botão predefinido.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDefaultButton2</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"> 256</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">O segundo botão é o botão predefinido.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDefaultButton3</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"> 512</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">O terceiro botão é o botão predefinido.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDefaultButton4</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"> 768</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">O quarto botão é o botão predefinido.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbApplicationModal</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">   0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Aplicação modal; o utilizador deve responder à mensagem antes de continuar a trabalhar na aplicação atual.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbSystemModal</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">4096</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Sistema modal; todas as aplicações ficam suspensas até que o utilizador responda à mensagem.</div></td></tr></table>
+
+<p>Eis alguns exemplos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000024300000091EB465C82.png" width="579" height="145" style="display:inline-block; margin:4px;width:15.319cm;height:3.836cm;" class="odt-zoomable" data-zoom-src="images/100000000000024300000091EB465C82.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006A000000612496E7EB.png" width="106" height="97" style="display:inline-block; margin:4px;width:2.805cm;height:2.566cm;" class="odt-zoomable" data-zoom-src="images/100000000000006A000000612496E7EB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006800000063BFE0B9B0.png" width="104" height="99" style="display:inline-block; margin:4px;width:2.752cm;height:2.619cm;" class="odt-zoomable" data-zoom-src="images/100000000000006800000063BFE0B9B0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000084000000776EF25534.png" width="132" height="119" style="display:inline-block; margin:4px;width:3.493cm;height:3.149cm;" class="odt-zoomable" data-zoom-src="images/1000000000000084000000776EF25534.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000007E00000074CBC6883B.png" width="126" height="116" style="display:inline-block; margin:4px;width:3.334cm;height:3.069cm;" class="odt-zoomable" data-zoom-src="images/100000000000007E00000074CBC6883B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000007F00000075DA191345.png" width="127" height="117" style="display:inline-block; margin:4px;width:3.36cm;height:3.096cm;" class="odt-zoomable" data-zoom-src="images/100000000000007F00000075DA191345.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000007E00000075ADFEF8D7.png" width="126" height="117" style="display:inline-block; margin:4px;width:3.334cm;height:3.096cm;" class="odt-zoomable" data-zoom-src="images/100000000000007E00000075ADFEF8D7.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000C000000075BE989999.png" width="192" height="117" style="display:inline-block; margin:4px;width:5.08cm;height:3.096cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C000000075BE989999.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;" colspan="3"><img src="images/100000000000017C000000768584D2B0.png" width="380" height="118" style="display:inline-block; margin:4px;width:10.054cm;height:3.122cm;" class="odt-zoomable" data-zoom-src="images/100000000000017C000000768584D2B0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table></td></tr></table>
+
+<p>Em alguns casos, é apresentada uma janela de informação que também funciona como janela de introdução de dados. Se for feita uma pergunta, pretende-se, por exemplo, saber se o utilizador clicou no botão <em>oui</em> ou no botão <em>non</em>. A função <em>msgBox</em> devolve um resultado que, no programa anterior, não utilizámos. Este resultado é um número inteiro que representa o botão utilizado pelo utilizador para fechar a janela de visualização:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Constante</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Valor</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Botão selecionado</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbOK</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">OK</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbCancel</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Cancelar</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbAbort</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Desistência</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbRetry</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">4</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Tentar novamente</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbIgnore</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">5</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Ignorar</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbYes</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">6</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Sim</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbNo</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">7</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Não</div></td></tr></table>
+
+<p>O programa seguinte mostra a utilização do resultado da função msgBox. É apresentada 4 vezes uma janela com os botões «sim», «não» e «cancelar». Responde-se da seguinte forma:</p>
+<ol>
+  <li>clica-se em «Sim»
+  </li>
+  <li>clica-se em «Não»
+  </li>
+  <li>clica-se em «Cancelar»
+  </li>
+  <li>fecha-se a janela sem utilizar nenhum botão. O programa mostra que isto equivale a utilizar o botão «Cancelar».
+  </li>
+</ol>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002570000007692BD1954.png" width="599" height="118" style="display:inline-block; margin:4px;width:15.849cm;height:3.122cm;" class="odt-zoomable" data-zoom-src="images/10000000000002570000007692BD1954.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006B00000063EFCFCB32.png" width="107" height="99" style="display:inline-block; margin:4px;width:2.831cm;height:2.619cm;" class="odt-zoomable" data-zoom-src="images/100000000000006B00000063EFCFCB32.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000069000000632AA3981E.png" width="105" height="99" style="display:inline-block; margin:4px;width:2.778cm;height:2.619cm;" class="odt-zoomable" data-zoom-src="images/1000000000000069000000632AA3981E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006A000000636DA25B2B.png" width="106" height="99" style="display:inline-block; margin:4px;width:2.805cm;height:2.619cm;" class="odt-zoomable" data-zoom-src="images/100000000000006A000000636DA25B2B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006B000000658D6E56A8.png" width="107" height="101" style="display:inline-block; margin:4px;width:2.831cm;height:2.672cm;" class="odt-zoomable" data-zoom-src="images/100000000000006B000000658D6E56A8.png" /></td></tr></table></td></tr></table>
+
+<p><span id="refheading1873132734444" name="refheading1873132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044789" name="toc535044789" class="odt-bookmark-anchor"></span></p>
+<h2 id="34-o-fornece-dados-utilizaveis-em-vbscript">3.4. <span style="color: #4f81bd"><strong>O</strong> <strong>fornece dados utilizáveis em VBScript</strong></span></h2>
+<p>O VBscript reconhece apenas um tipo de dados: o <strong>variante</strong>. O valor de um «variant» pode ser um número (4, 10,2), uma cadeia de caracteres («olá»), um valor booleano (true/false), uma data (#01/01/2002#), o endereço de um objeto ou um conjunto de todos estes dados colocados numa estrutura denominada «matriz».</p>
+<p>Analisemos o seguinte programa e os seus resultados:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002600000023B1DFE3C70.png" width="604" height="568" style="display:inline-block; margin:4px;width:15.981cm;height:15.028cm;" class="odt-zoomable" data-zoom-src="images/10000000000002600000023B1DFE3C70.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>4
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>i=4
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>10,2
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>r1=10,2
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>0,014
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>r2=0,014
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>c1=bonjour
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>01/10/02
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>d1=01/10/02
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>10/01/02
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>d2=10/01/02
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>-1
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>b1=Vrai
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>0
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>b2=Faux
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>v=4
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>v=10,2
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>v=bonjour
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>v=01/10/02
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>v=Vrai
+</code></pre></div>
+</div></td></tr></table>
+
+<p><strong>Comentários:</strong></p>
+<ul>
+  <li>Algumas linguagens de programação (C, C++, Pascal, Java, C#, ...) exigem a declaração prévia de uma variável antes da sua utilização. Esta declaração consiste em indicar o nome da variável e o tipo de dados que esta pode conter (inteiro, real, cadeia de caracteres, data, booleano, ...). A declaração das variáveis permite várias coisas:
+    <ul>
+      <li>saber o espaço de memória necessário para a variável, uma vez que diferentes tipos de dados requerem diferentes espaços de memória
+      </li>
+      <li>verificar a coerência do programa. Assim, se <i>i </i>for um inteiro e <i>c </i>uma cadeia de caracteres, multiplicar <i>i </i>por <i>c </i>não faz qualquer sentido. Se o tipo das variáveis <i>i </i>e <i>c </i>tiver sido declarado pelo programador, o programa encarregado de analisar o código antes da sua execução pode sinalizar tal incoerência.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Tal como a maioria das linguagens de script com um único tipo de dados (Perl, Python, JavaScript, etc.), o VBScript permite não declarar as variáveis. Foi isso que aconteceu no exemplo acima.</p>
+<ul>
+  <li>Repare-se na sintaxe de diferentes valores
+    <ul>
+      <li>10,2 na linha 10 (ponto decimal e não vírgula). Note-se que, na visualização, é exibido o valor 10,2.
+      </li>
+      <li>1.4e-2 na linha 13 (notação científica). No ecrã, foi exibido o número 0,014
+      </li>
+      <li>[#01/10/2002#] (linha 26) para representar a data de 10 de janeiro de 2002. É, portanto, o formato #mm/dd/aaaa# que o VBScript utiliza para representar a data <i>jj </i>do mês <i>mm </i>do ano <i>aaaa</i>
+      </li>
+      <li>os valores booleanos true e false (verdadeiro/falso) nas linhas 31 e 34. Estes dois valores são representados, respetivamente, pelos números inteiros -1 e 0, tal como se pode ver na exibição das linhas 32 e 35. Quando um valor booleano é concatenado a uma cadeia de caracteres, estes valores tornam-se, respetivamente, as cadeias «Vrai» e «Faux», como mostram as linhas 33 e 36. Note-se, de passagem, que o operador de concatenação &amp; pode ser utilizado para concatenar outros elementos além de cadeias de caracteres.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<ul>
+  <li>Uma variável v que não tenha um tipo atribuído pode, sucessivamente, conter valores de diferentes tipos.
+  </li>
+</ul>
+
+<p><span id="refheading1873332734444" name="refheading1873332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044790" name="toc535044790" class="odt-bookmark-anchor"></span></p>
+<h2 id="35-o-os-subtipos-do-tipo-variant">3.5. <span style="color: #4f81bd"><strong>O</strong> <strong>os subtipos do tipo variant</strong></span></h2>
+<p>Eis o que diz a documentação oficial sobre os diferentes tipos de dados que um variant pode conter:</p>
+<p><em>Para além da simples distinção entre número e cadeia de caracteres, um</em> <strong><em>Variant</em></strong> <em>pode distinguir diferentes tipos de informação numérica. Por exemplo, certas informações numéricas representam uma data ou uma hora. Quando estas informações são utilizadas com outros dados de data ou hora, o resultado é sempre expresso sob a forma de uma data ou de uma hora. Existem também outros tipos de informação numérica, desde valores booleanos até grandes números de ponto flutuante. Estas diferentes categorias de informação que podem estar contidas num</em> <strong><em>Variant</em></strong> <em>são subtipos. Na maioria dos casos, basta colocar os seus dados num</em> <strong><em>Variant</em></strong> <em>e este comporta-se da forma mais adequada em função desses dados.</em></p>
+<p><em>A tabela seguinte apresenta os diferentes subtipos que podem estar contidos num</em> <strong><em>Variant</em></strong><em>.</em></p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Subtipo</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Descrição</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Empty</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">O <b>Variant </b>não está inicializado. O seu valor é igual a zero para as variáveis numéricas e a uma cadeia de comprimento nulo (&quot;&quot;) para as variáveis de cadeia.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Null</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">O <b>Variant </b>contém intencionalmente dados incorretos.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Boolean</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Contém <a href="../../../../../../st-2020/st-2020/cours/vbscript/vskeytrue.htm"><u><span style="color: #0563c1">True</span></u></a> (verdadeiro) ou <a href="../../../../../../st-2020/st-2020/cours/vbscript/vskeyfalse.htm"><u><span style="color: #0563c1">False</span></u></a> (falso).</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Byte</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Contém um número inteiro de 0 a 255.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Integer</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Contém um número inteiro de -32 768 a 32 767.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Moeda</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">-922 337 203 685 477,5808 a 922 337 203 685 477,5807.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Long</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Contém um número inteiro entre -2 147 483 648 e 2 147 483 647.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Single</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Contém um número de ponto flutuante de precisão simples de -3,402823E38 a -1,401298E-45 para os valores negativos; de 1,401298E-45 a 3,402823E38 para os valores positivos.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Duplo</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Contém um número de ponto flutuante com precisão dupla, de -1,79769313486232E308 a -4,94065645841247E-324 para os valores negativos; de 4,94065645841247E-324 a 1,79769313486232E308 para os valores positivos.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Data (Hora)</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Contém um número que representa uma data entre 1 de janeiro de 100 e 31 de dezembro de 9999.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>String</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Contém uma cadeia de comprimento variável, limitada a cerca de 2 mil milhões de caracteres.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Objeto</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Contém um objeto.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Error</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Contém um número de erro.</div></td></tr></table>
+
+<p><span id="refheading1873532734444" name="refheading1873532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044791" name="toc535044791" class="odt-bookmark-anchor"></span></p>
+<h2 id="36-c-onhecer-o-tipo-exato-dos-dados-contidos-num-variante">3.6. <span style="color: #4f81bd"><strong>C</strong> <strong>onhecer o tipo exato dos dados contidos num variante</strong></span></h2>
+<p>Uma variável do tipo «variant» pode conter dados de vários tipos. Por vezes, precisamos de saber a natureza exata desses dados. Se, num programa, escrevermos <em>produit=nombre1*nombre2</em>, partimos do princípio de que <em>nombre1</em> e <em>nombre2</em> são dois dados numéricos. Por vezes, não temos a certeza, pois esses valores podem provir de uma introdução pelo teclado, de um ficheiro ou de qualquer fonte externa. Temos, então, de verificar a natureza dos dados contidos em <em>nombre1</em> e <em>nombre2</em>. A função <em>typename(var)</em> permite-nos saber o tipo de dados contidos na variável <em>var</em>. Eis alguns exemplos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001D500000105A13C9E69.png" width="469" height="261" style="display:inline-block; margin:4px;width:12.409cm;height:6.906cm;" class="odt-zoomable" data-zoom-src="images/10000000000001D500000105A13C9E69.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>var=1,type=Integer
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>var=deux,type=String
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>var=Vrai,type=Boolean
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>var=4,5,type=Double
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>var=11/10/01,type=Date
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Outra função possível é <em>a vartype(var),</em> que devolve um número que representa o tipo dos dados contidos na variável <em>var</em>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Constante</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Valor</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Descrição</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbEmpty</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Vazio (não inicializado)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbNull</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Nulo (sem dados válidos)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbInteger</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Número inteiro</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbLong</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Inteiro longo</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbSingle</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">4</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Número de ponto flutuante de precisão simples</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDouble</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">5</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Número de ponto flutuante de dupla precisão</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbCurrency</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">6</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Monetário</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDate</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">7</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Data</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbString</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">8</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Canal</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbObject</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">9</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Objeto de automação</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbError</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">10</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Erro</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbBoolean</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">11</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Booleano</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbVariant</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">12</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Variante (utilizada apenas com tabelas de variantes)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbDataObject</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">13</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Objeto não Automation</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbByte</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">17</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Byte</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>vbArray</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">8192</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Tabela</div></td></tr></table>
+
+<p><strong>Nota:</strong> Estas constantes são especificadas por VBScript. Consequentemente, os nomes podem ser utilizados em qualquer parte do seu código em vez dos valores reais.</p>
+<p>As informações acima provêm da documentação de VBscript. Esta documentação está, por vezes, incorreta, provavelmente devido a cópias e colagens feitas a partir da documentação de VB. A função <em>vartype</em> do VBScript realiza apenas uma parte do que foi anunciado acima.</p>
+<p>O programa anterior, reescrito para <em>o vartype,</em> apresenta os seguintes resultados:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001E5000001072224CD0A.png" width="485" height="263" style="display:inline-block; margin:4px;width:12.832cm;height:6.959cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E5000001072224CD0A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>var=1,type=2
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>var=deux,type=8
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>var=Vrai,type=11
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>var=4,5,type=5
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>var=11/10/01,type=7
+</code></pre></div>
+</div></td></tr></table>
+
+<p><span id="refheading1873732734444" name="refheading1873732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044792" name="toc535044792" class="odt-bookmark-anchor"></span></p>
+<h2 id="37-d-clarear-as-variaveis-utilizadas-pelo-script">3.7. <span style="color: #4f81bd"><strong>D</strong> <strong>clarear as variáveis utilizadas pelo script</strong></span></h2>
+<p>Já referimos que não é obrigatório declarar as variáveis utilizadas pelo script. Neste caso, se escrevermos:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">1) somme=4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">2) somme=<span style="font-weight:bold">smme</span>+10</span></span>
+</code></pre></div>
+
+<p>Com um erro de digitação <em>«smme»</em> em vez de «somme» na instrução 2, o VBScript não indicará qualquer erro. Presumirá que <em>«smme»</em> é uma nova variável. Criá-la-á e, no contexto da instrução 2, utilizá-la-á, inicializando-a com o valor 0.</p>
+<p>Este tipo de erros pode ser muito difícil de detetar. Por isso, é aconselhável forçar a declaração das variáveis com a diretiva <strong>«option explicit»</strong> colocada no início do script. Depois, todas as variáveis devem ser declaradas com uma instrução <strong>«dim»</strong> antes da sua primeira utilização: </p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<span class="odt-code-line"><span class="odt-code-line-content">option explicit</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dim somme</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">1) somme=4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">2) somme=<span style="font-weight:bold">smme</span>+10</span></span>
+</code></pre></div>
+
+<p>Neste exemplo, o VBScript indicará que existe uma variável não declarada, <strong>tal como</strong> em 2), conforme ilustrado no exemplo seguinte:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000013100000070D6922D66.png" width="305" height="112" style="display:inline-block; margin:4px;width:8.07cm;height:2.963cm;" class="odt-zoomable" data-zoom-src="images/100000000000013100000070D6922D66.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">dim1</span><span class="p">.</span><span class="n">vbs</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">Erreur</span><span class="w"> </span><span class="n">d</span><span class="c1">&#39;exécution Microsoft</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w"> </span><span class="n">VBScript</span><span class="p">:</span><span class="w"> </span><span class="n">Variable</span><span class="w"> </span><span class="n">non</span><span class="w"> </span><span class="n">d</span><span class="err">éfinie: &#39;smme&#39;</span>
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Embora nos breves exemplos deste documento as variáveis, na maioria das vezes, não sejam declaradas, iremos obrigá-las a ser declaradas assim que escrevermos os primeiros scripts significativos. A diretiva <strong>Option explicit</strong> será então utilizada sistematicamente.</p>
+<p><span id="refheading1873932734444" name="refheading1873932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044793" name="toc535044793" class="odt-bookmark-anchor"></span></p>
+<h2 id="38-as-funcoes-de-conversao-do">3.8. <span style="color: #4f81bd"><strong>As funções de conversão do «</strong> <strong>»</strong></span></h2>
+<p>O VBScript transforma os dados das variantes em cadeias de caracteres, números, valores booleanos, etc., consoante o contexto. Na maioria das vezes, isto funciona bem, mas por vezes pode dar origem a algumas surpresas, como veremos mais adiante. Por isso, pode ser necessário «forçar» o tipo de dados da variante. O VBscript possui funções de conversão que transformam uma expressão em vários tipos de dados. Aqui estão algumas delas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Cint (expressão)</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">transforma a expressão num inteiro curto (integer)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Clng (expressão)</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">transforma a expressão num inteiro longo (long)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Cdbl (expressão)</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">converte a expressão num número real de precisão dupla (double)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Csng (expressão)</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">converte a expressão num número real simples (single)</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Ccur (expressão)</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">converte a expressão num valor monetário (currency)</div></td></tr></table>
+
+<p>Eis alguns exemplos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000028A00000248B842EA4D.png" width="604" height="543" style="display:inline-block; margin:4px;width:15.981cm;height:14.367cm;" class="odt-zoomable" data-zoom-src="images/100000000000028A00000248B842EA4D.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span>
+<span class="normal"><a href="#__codelineno-6-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>var=4,code type=8,nom type=String
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>var=4,code type=2,nom type=Integer
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>var=1000000,code type=8,nom type=String
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>var=1000000,code type=3,nom type=Long
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a>var=3,4e-5,code type=8,nom type=String
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>var=0,000034,code type=5,nom type=Double
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a>var=3,4e-5,code type=8,nom type=String
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a>var=0,000034,code type=4,nom type=Single
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a>var=1000,45,code type=8,nom type=String
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a>var=1000,45,code type=6,nom type=Currency
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a>var=14,code type=2,nom type=Integer
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a>var=14,code type=8,nom type=String
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a>var=1000,45,code type=5,nom type=Double
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a>var=1000,code type=2,nom type=Integer
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a>var=1000,75,code type=5,nom type=Double
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a>var=1001,code type=2,nom type=Integer
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p><span id="refheading1874132734444" name="refheading1874132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044794" name="toc535044794" class="odt-bookmark-anchor"></span></p>
+<h2 id="39-o-e-os-dados-digitados-no-teclado">3.9. <span style="color: #4f81bd"><strong>O</strong> <strong>e os dados digitados no teclado</strong></span></h2>
+<p>O objeto wscript permite que um script recupere dados introduzidos pelo teclado. O método <em>wscript.stdin.readLine</em> permite ler uma linha de texto introduzida pelo teclado e validada com a tecla «Enter». Esta linha lida pode ser atribuída a uma variável.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000013C0000004A7580C8B3.png" width="316" height="74" style="display:inline-block; margin:4px;width:8.361cm;height:1.958cm;" class="odt-zoomable" data-zoom-src="images/100000000000013C0000004A7580C8B3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">Tapez votre nom : <span style="font-style:italic">st</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Bonjour st</span></span>
+</code></pre></div></td></tr></table>
+
+<p>Comentários:</p>
+<ul>
+  <li>Na coluna dos resultados e na linha [Tapez votre nom : st], <i>st </i>é a linha introduzida pelo utilizador.
+  </li>
+</ul>
+
+<p>Mesmo que o texto digitado no teclado represente um número, é, ainda assim, considerado, antes de mais nada, como uma cadeia de caracteres, tal como mostra o exemplo abaixo:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001680000004C1B2D006F.png" width="360" height="76" style="display:inline-block; margin:4px;width:9.525cm;height:2.011cm;" class="odt-zoomable" data-zoom-src="images/10000000000001680000004C1B2D006F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
+<span class="normal"><a href="#__codelineno-7-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>Tapez un nombre : 14
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>nombre lu=14,type=String
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p>Se este número for utilizado numa operação aritmética, o VBscript converterá automaticamente a cadeia de caracteres num número, mas nem sempre. Vejamos o exemplo seguinte:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000188000000C40B47CABD.png" width="371" height="185" style="display:inline-block; margin:4px;width:9.816cm;height:4.895cm;" class="odt-zoomable" data-zoom-src="images/1000000000000188000000C40B47CABD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span>
+<span class="normal"><a href="#__codelineno-8-4">4</a></span>
+<span class="normal"><a href="#__codelineno-8-5">5</a></span>
+<span class="normal"><a href="#__codelineno-8-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>nombre1 : 3
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>nombre2 : 4
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a>3+4=34
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a>3-4=-1
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>3x4=12
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a>3/4=0,75
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p>Nos resultados, vemos que a linha 8 do script não decorreu como esperado, isto porque (infelizmente) no VBScript o operador + tem dois significados: adição de dois números ou concatenação de duas cadeias de caracteres (as duas cadeias são unidas uma à outra). Vimos anteriormente que os números digitados no teclado eram lidos como cadeias de caracteres e que o VBScript as transformava em números conforme necessário. Fê-lo corretamente para as operações -, *, /, que só podem envolver números, mas não para o operador +, que também pode envolver cadeias de caracteres. O programa partiu do princípio de que se pretendia efetuar uma concatenação de cadeias de caracteres.</p>
+<p>Uma solução simples para este problema consiste em converter as cadeias de caracteres em números logo que são lidas, tal como mostra a melhoria seguinte do programa anterior:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001E500000132E9912AA0.png" width="370" height="234" style="display:inline-block; margin:4px;width:9.79cm;height:6.191cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E500000132E9912AA0.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-9-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-9-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-9-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-9-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-9-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-9-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-9-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-9-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-9-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>nombre1 : 3
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>nombre1=3,type=String
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>nombre1=3,type=Long
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a>nombre2 : 4
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a>nombre2=4,type=String
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a>nombre2=4,type=Long
+<a id="__codelineno-9-7" name="__codelineno-9-7"></a>3+4=7
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a>3-4=-1
+<a id="__codelineno-9-9" name="__codelineno-9-9"></a>3x4=12
+<a id="__codelineno-9-10" name="__codelineno-9-10"></a>3/4=0,75
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p><span id="refheading1874332734444" name="refheading1874332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044795" name="toc535044795" class="odt-bookmark-anchor"></span></p>
+<h2 id="310-s-nsir-dados-com-a-funcao-inputbox">3.10. <span style="color: #4f81bd"><strong>S</strong> <strong>nsir dados com a função inputbox</strong></span></h2>
+<p>Pode ser necessário introduzir dados numa interface gráfica em vez de o fazer através do teclado. Nesse caso, utiliza-se a função <em>inputBox</em>. Esta função aceita vários parâmetros, dos quais apenas os dois primeiros são frequentemente utilizados:</p>
+<p><strong>resposta=inputBox(mensagem,título)</strong></p>
+<ul>
+  <li><b>mensagem</b>: a pergunta que faz ao utilizador
+  </li>
+  <li><b>título </b>(opcional): o título que atribui à janela de introdução de dados
+  </li>
+  <li><b>resposta</b>: o texto digitado pelo utilizador. Se este tiver fechado a janela sem responder, <b>a resposta </b>é a cadeia vazia.
+  </li>
+</ul>
+
+<p>Eis um exemplo em que se pede o nome e a idade de uma pessoa. Para o nome, introduzimos uma informação e clicamos em OK. Para a idade, também introduzimos uma informação, mas clicamos em Cancelar.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000015400000058BDB51C54.png" width="340" height="88" style="display:inline-block; margin:4px;width:8.996cm;height:2.328cm;" class="odt-zoomable" data-zoom-src="images/100000000000015400000058BDB51C54.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000016A00000097C484981F.png" width="362" height="151" style="display:inline-block; margin:4px;width:9.578cm;height:3.995cm;" class="odt-zoomable" data-zoom-src="images/100000000000016A00000097C484981F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000008500000063A2EA4688.png" width="133" height="99" style="display:inline-block; margin:4px;width:3.519cm;height:2.619cm;" class="odt-zoomable" data-zoom-src="images/100000000000008500000063A2EA4688.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001690000009815026986.png" width="361" height="152" style="display:inline-block; margin:4px;width:9.551cm;height:4.022cm;" class="odt-zoomable" data-zoom-src="images/10000000000001690000009815026986.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000006A000000648784CD3E.png" width="106" height="100" style="display:inline-block; margin:4px;width:2.805cm;height:2.646cm;" class="odt-zoomable" data-zoom-src="images/100000000000006A000000648784CD3E.png" /></td></tr></table></td></tr></table>
+
+<p><span id="refheading1874532734444" name="refheading1874532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044796" name="toc535044796" class="odt-bookmark-anchor"></span></p>
+<h2 id="311-u-tilizar-objetos-estruturados">3.11. <span style="color: #4f81bd"><strong>U</strong> <strong>tilizar objetos estruturados</strong></span></h2>
+<p>É possível criar, com VBScript, objetos com métodos e propriedades. Para não complicar as coisas, vamos apresentar aqui um objeto com propriedades, mas sem métodos. Consideremos uma pessoa. Ela tem muitas propriedades que a caracterizam: altura, peso, cor da pele, dos olhos, do cabelo, etc. Vamos ficar apenas com duas: o seu nome e a sua idade. Antes de podermos utilizar objetos, é necessário criar o molde que permitirá criá-los. No VBScript, isto faz-se através de uma <strong>classe</strong>. A classe <em>personne</em> poderia ser definida da seguinte forma:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<span class="odt-code-line"><span class="odt-code-line-content">class personne</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">    Dim</span><span style="color:#000000"> nom,age</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">End</span><span style="color:#000000"> class</span></span></span>
+</code></pre></div>
+
+<p>É a instrução [Dim nom,age] que define as duas propriedades da classe <em>personne</em>. Para criar exemplares (chamados de instâncias) da classe <em>personne</em>, escreve-se:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a>set personne1=new personne
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a>set personne2=new personne
+</code></pre></div></td></tr></table></div>
+<p>Porque não escrever </p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span>
+<span class="normal"><a href="#__codelineno-11-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>personne1=new personne
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a>personne2=new personne
+</code></pre></div></td></tr></table></div>
+<p>Porque uma variante não pode conter um objeto. Pode apenas conter o endereço do mesmo. Ao escrever <em>set pessoa1=new pessoa</em>, ocorre a seguinte sequência de eventos:</p>
+<ol>
+  <li>é criado um objeto <i>personne</i>. Isto significa que lhe é atribuída memória.
+  </li>
+  <li>o endereço desse objeto <i>personne </i>é atribuído à variável <i>personne1</i>
+  </li>
+</ol>
+
+<p>Temos então o seguinte esquema de memória para as variáveis <em>personne1</em> e <em>personne2</em>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000497000000F514788662.png" width="588" height="123" style="display:inline-block; margin:4px;width:15.545cm;height:3.242cm;" class="odt-zoomable" data-zoom-src="images/1000000000000497000000F514788662.png" /></td></tr></table>
+
+<p>Por conveniência, poder-se-á dizer que <em>personne1</em> é um objeto <em>personne</em>. Pode-se aceitar esta expressão, se tivermos em conta que <em>personne1</em> é, na verdade, o endereço de um objeto <em>personne</em> e não o próprio objeto <em>personne</em>.</p>
+<p>Dissemos que um objeto <em>personne</em> tinha duas propriedades: <em>nom</em> e <em>age</em>. Como explorar essas propriedades? Através da notação <em>objet.propriété,</em> tal como foi explicado um pouco mais acima. Assim,</p>
+<p><em>personne1.nom</em> designa o nome da pessoa 1 e <em>personne1.age</em> a sua idade. Eis um pequeno programa ilustrativo:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001780000009C61977378.png" width="376" height="156" style="display:inline-block; margin:4px;width:9.948cm;height:4.128cm;" class="odt-zoomable" data-zoom-src="images/10000000000001780000009C61977378.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>p1=(dupont,18)
+</code></pre></div>
+</div></td></tr></table>
+
+<p>O programa anterior poderia ser alterado da seguinte forma:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000113000000E1B892A957.png" width="275" height="225" style="display:inline-block; margin:4px;width:7.276cm;height:5.953cm;" class="odt-zoomable" data-zoom-src="images/1000000000000113000000E1B892A957.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>nom=dupont
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>age=18
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Utilizámos aqui a estrutura <em>«with ... end with»,</em> que permite «fatorizar» nomes de objetos em expressões. A estrutura <em>«with p1 ... end with»</em> das linhas 9a 12 e das linhas 15 a 18 permite utilizar posteriormente a sintaxe <em>.nom</em> em vez de <em>p1.nom</em> e <em>.age</em> em vez de <em>p1.age</em>. Isto permite simplificar a escrita das instruções em que o mesmo nome de objeto é utilizado repetidamente.</p>
+<p><span id="refheading1874732734444" name="refheading1874732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044797" name="toc535044797" class="odt-bookmark-anchor"></span></p>
+<h2 id="312-atribuir-um-valor-a-uma-variavel">3.12. <span style="color: #4f81bd">Atribuir um valor a uma variável</span></h2>
+<p>Existem duas instruções para atribuir um valor a uma variável:</p>
+<ol>
+  <li>variável=expressão
+  </li>
+  <li>definir variável=expressão
+  </li>
+</ol>
+
+<p>A forma 2 destina-se a expressões cujo resultado é uma referência a um objeto. Para todos os outros tipos de expressões, deve utilizar-se a forma 1. A diferença entre as duas formas é a seguinte:</p>
+<ul>
+  <li>na instrução <i>variable=expression</i>, a variável recebe um valor. Se v1 e v2 forem duas variáveis, escrever v1=v2 atribui o valor de v1 a v2. Assim, tem-se a duplicação de um valor em dois locais diferentes. Se, posteriormente, o valor de v2 for alterado, o de v1 não sofre qualquer alteração.
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000023B0000008421180CC7.png" width="286" height="66" style="display:inline-block; margin:4px;width:7.555cm;height:1.75cm;" class="odt-zoomable" data-zoom-src="images/100000000000023B0000008421180CC7.png" /></td></tr></table>
+
+<ul>
+  <li>Na instrução <i>«set variable=expression</i>», a variável recebe como valor o endereço de um objeto. Se v1 e v2 forem duas variáveis e se v2 for o endereço de um objeto obj2, escrever «set v1=v2» atribui o valor de v1 a v2, ou seja, o endereço do objeto obj2. Quando o script manipula posteriormente v1 e v2, não são os «valores» de v1 e v2 que são manipulados, mas sim os objetos «apontados» por v1 e v2, ou seja, o mesmo objeto neste caso. Diz-se que v1 e v2 são duas referências ao mesmo objeto e que manipular este último através de v1 ou v2 não faz qualquer diferença. Por outras palavras, alterar o objeto referenciado por v2 altera o objeto referenciado por v1.
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003B0000000E90473EECF.png" width="472" height="117" style="display:inline-block; margin:4px;width:12.488cm;height:3.083cm;" class="odt-zoomable" data-zoom-src="images/10000000000003B0000000E90473EECF.png" /></td></tr></table>
+
+<p>Eis um exemplo:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000020A000001614638114F.png" width="487" height="353" style="display:inline-block; margin:4px;width:12.878cm;height:9.34cm;" class="odt-zoomable" data-zoom-src="images/100000000000020A000001614638114F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-14-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-14-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-14-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-14-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-14-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-14-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-14-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-14-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-14-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a>i=4
+<a id="__codelineno-14-2" name="__codelineno-14-2"></a>j=4
+<a id="__codelineno-14-3" name="__codelineno-14-3"></a>i=4
+<a id="__codelineno-14-4" name="__codelineno-14-4"></a>j=5
+<a id="__codelineno-14-5" name="__codelineno-14-5"></a>p1.nom=dupont
+<a id="__codelineno-14-6" name="__codelineno-14-6"></a>p1.age=18
+<a id="__codelineno-14-7" name="__codelineno-14-7"></a>p1.nom=dupont
+<a id="__codelineno-14-8" name="__codelineno-14-8"></a>p1.age=19
+<a id="__codelineno-14-9" name="__codelineno-14-9"></a>p2.nom=dupont
+<a id="__codelineno-14-10" name="__codelineno-14-10"></a>p2.age=19
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p><span id="refheading1874932734444" name="refheading1874932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044798" name="toc535044798" class="odt-bookmark-anchor"></span></p>
+<h2 id="313-e-avaliar-expressoes">3.13. <span style="color: #4f81bd"><strong>É</strong> <strong>avaliar expressões</strong></span></h2>
+<p>Os principais operadores que permitem avaliar expressões são os seguintes:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Tipo de operadores</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Operadores</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Exemplo</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;" rowspan="4"><div style="margin:0 0 0.5em 0"><b>Aritméticos</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">+,-,*,/</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">mod</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">\</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">^</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;" rowspan="2"><div style="margin:0 0 0.5em 0"><b>Comparação</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&lt;, &lt;=</div><div style="margin:0 0 0.5em 0">&gt;, &gt;=</div><div style="margin:0 0 0.5em 0">=,&lt;&gt;</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><i>a&lt;&gt;b </i>é verdadeiro se a for diferente de b</div><div style="margin:0 0 0.5em 0"><i>a=b </i>é verdadeiro se a for igual a b</div><div style="margin:0 0 0.5em 0">a e b podem ser ambos números ou ambos cadeias de caracteres. Neste último caso, cadeia1&lt;cadeia2 se, na ordem alfabética, cadeia1 vier antes de cadeia2. Na comparação de cadeias, as maiúsculas vêm antes das minúsculas na ordem alfabética.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">is</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Lógica</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">and, or, not, xor</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Aqui, todos os operandos são booleanos.</div><div style="margin:0 0 0.5em 0"><i>bool1 or bool2 </i>é verdadeiro se bool1 ou bool2 for verdadeiro</div><div style="margin:0 0 0.5em 0"><i>bool1 and bool2 </i>é verdadeiro se bool1 e bool2 forem verdadeiros</div><div style="margin:0 0 0.5em 0"><i>not bool1 </i>é verdadeiro se bool1 for falso e vice-versa</div><div style="margin:0 0 0.5em 0"><i>bool1 xor bool2 </i>é verdadeiro se apenas um dos valores booleanos bool1 ou bool2 for verdadeiro</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Concatenação</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">&amp;, +</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"> Não é aconselhável utilizar o operador + para concatenar duas cadeias de caracteres, devido à possível confusão com a soma de dois números. Por isso, deve utilizar-se exclusivamente o operador &amp;.</div></td></tr></table>
+
+<p><span id="refheading1875132734444" name="refheading1875132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044799" name="toc535044799" class="odt-bookmark-anchor"></span></p>
+<h2 id="314-c-ontrolar-a-execucao-do-programa">3.14. <span style="color: #4f81bd"><strong>C</strong> <strong>ontrolar a execução do programa</strong></span></h2>
+<p><span id="refheading1875332734444" name="refheading1875332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044800" name="toc535044800" class="odt-bookmark-anchor"></span></p>
+<h3 id="3141-e-xecutar-acoes-de-forma-condicional">3.14.1. <span style="color: #4f81bd"><strong>E</strong> <strong>xecutar ações de forma condicional</strong></span></h3>
+<p>A instrução VBScript que permite realizar ações de acordo com o valor verdadeiro/falso de uma condição é a seguinte:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-bash">
+<span class="odt-code-line"><span class="odt-code-line-content">if expression then</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    action-vrai-1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic">    </span><span style="font-style:italic">action-vrai-2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ..</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">else</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    action-faux-1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    action-faux-2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">end if</span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">A expressão <i>expression </i>é avaliada em primeiro lugar. Esta expressão deve ter um valor booleano. Se tiver o valor verdadeiro, são executadas as ações do <i>then</i>; caso contrário, são executadas as do <i>else, </i>se este existir.</div></td></tr></table>
+
+<p>Segue-se um programa que apresenta diferentes variantes da estrutura «if-then-else»:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001B8000000DA659D3AAB.png" width="440" height="218" style="display:inline-block; margin:4px;width:11.642cm;height:5.768cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B8000000DA659D3AAB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span>
+<span class="normal"><a href="#__codelineno-15-2">2</a></span>
+<span class="normal"><a href="#__codelineno-15-3">3</a></span>
+<span class="normal"><a href="#__codelineno-15-4">4</a></span>
+<span class="normal"><a href="#__codelineno-15-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a>3 est plus grand que 0
+<a id="__codelineno-15-2" name="__codelineno-15-2"></a>3 est plus grand que 2
+<a id="__codelineno-15-3" name="__codelineno-15-3"></a>i=4
+<a id="__codelineno-15-4" name="__codelineno-15-4"></a>4 est plus petit que 10
+<a id="__codelineno-15-5" name="__codelineno-15-5"></a>i=3
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p>Comentários:</p>
+<ul>
+  <li>em VBScript, é possível escrever <i>instrução1:instrução2:... : instruçãon </i>em vez de escrever uma instrução por linha. Foi esta possibilidade que foi aproveitada na linha 10, por exemplo.
+  </li>
+</ul>
+
+<p><span id="refheading1875532734444" name="refheading1875532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044801" name="toc535044801" class="odt-bookmark-anchor"></span></p>
+<h3 id="3142-e-xecutar-acoes-de-forma-repetida">3.14.2. <span style="color: #4f81bd"><strong>E</strong> <strong>xecutar ações de forma repetida</strong></span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Ciclo com número conhecido de iterações</b></div><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">for</span><span class="w"> </span><span class="nv">i</span><span class="o">=</span>idébut<span class="w"> </span>to<span class="w"> </span>ifin<span class="w"> </span>step<span class="w"> </span>ipas
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span>actions
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>next
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><ol>
+  <li>A variável i é aqui designada por variável de ciclo. Pode ter qualquer nome
+  </li>
+  <li>i assume o valor idebut
+  </li>
+  <li>o valor de i é comparado com ifin. Se i &lt;= ifin, as ações situadas entre o for... next são executadas
+  </li>
+  <li>i é incrementado pelo valor de ipas (i = i + ipas)
+  </li>
+  <li>volta-se ao passo 3 anterior. Após um número finito de passos, o valor de i ultrapassará ifin. A execução do script prossegue com a instrução que se segue ao next
+  </li>
+  <li>se o incremento ipas for negativo, a condição da etapa 3 é alterada. As ações do for...next só são executadas se i &gt;= ifin.
+  </li>
+</ol>
+<div style="margin:0 0 0.5em 0">É possível sair de um ciclo «for» a qualquer momento com a instrução <b>«exit for</b>».</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Loop com número de iterações desconhecido</b></div><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">do</span><span class="w"> </span><span class="k">while</span><span class="w"> </span>condition
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span>actions
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>loop
+</code></pre></div>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><ol>
+  <li>A expressão condicional é avaliada. Se for verdadeira, as ações do while...loop são executadas
+  </li>
+  <li>as ações executadas podem ter alterado o valor da condição. Repete-se a etapa 1 anterior.
+  </li>
+  <li>Quando a expressão condicional se torna falsa, o ciclo termina
+  </li>
+</ol>
+<div style="margin:0 0 0.5em 0">É possível sair de um ciclo «do while» a qualquer momento com a instrução <b>«exit do</b>».</div></td></tr></table>
+
+<p>O programa abaixo ilustra estes pontos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002440000019C731E707D.png" width="580" height="412" style="display:inline-block; margin:4px;width:15.346cm;height:10.901cm;" class="odt-zoomable" data-zoom-src="images/10000000000002440000019C731E707D.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>i=0,tableau(i)=10,somme=10
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>i=1,tableau(i)=20,somme=30
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>i=2,tableau(i)=30,somme=60
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>i=3,tableau(i)=40,somme=100
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>i=0,tableau(i)=10,somme=10
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>i=1,tableau(i)=20,somme=30
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>i=2,tableau(i)=30,somme=60
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>i=1
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>i=2
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>i=3
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>i=4
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>i=5
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>i=6
+<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>i=7
+<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>i=8
+<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>i=9
+<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>i=10
+<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>i=11
+<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>i=1
+<a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>i=2
+<a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a>i=3
+<a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>i=4
+<a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a>i=5
+<a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>i=6
+</code></pre></div>
+</div></td></tr></table>
+
+<p><strong>Nota</strong>: Na fase de desenvolvimento de um programa, não é raro que um programa entre num «loop», c.a.d, e nunca termine. Geralmente, o programa executa um loop cuja condição de saída não pode ser verificada, como, por exemplo, no exemplo seguinte:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; loop infinito</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">i=0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">Do</span><span style="color:#000000"> </span><span style="color:#00007f">While</span><span style="color:#000000"> 1=1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  i=i+1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo i</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Loop</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; outra do mesmo tipo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">i=0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">Do</span><span style="color:#000000"> </span><span style="color:#00007f">While</span><span style="color:#000000"> true</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  i=i+1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo i</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Loop</span></span>
+</code></pre></div>
+
+<p>Se executarmos o programa anterior, o primeiro ciclo nunca terminará por si próprio. É possível forçar a sua interrupção digitando <strong>CTRL-C</strong> no teclado (mantendo premidas as teclas CTRL e C ao mesmo tempo).</p>
+<p><span id="refheading1875732734444" name="refheading1875732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044802" name="toc535044802" class="odt-bookmark-anchor"></span></p>
+<h3 id="3143-terminar-a-execucao-do-programa">3.14.3. <span style="color: #4f81bd">Terminar a execução do programa</span></h3>
+<p>A instrução <strong><em>wscript.quit n</em></strong> termina a execução do programa, devolvendo um código de erro igual a n. Em DOS, este código de erro pode ser verificado com a instrução if ERRORLEVEL n, que é verdadeira se o código de erro devolvido pelo último programa executado for &gt;=n. Consideremos o seguinte programa e os seus resultados:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001450000004D41CC124F.png" width="325" height="77" style="display:inline-block; margin:4px;width:8.599cm;height:2.037cm;" class="odt-zoomable" data-zoom-src="images/10000000000001450000004D41CC124F.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>début
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Imediatamente após a execução do programa, são emitidos os três comandos DOS seguintes:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1">1</a></span>
+<span class="normal"><a href="#__codelineno-20-2">2</a></span>
+<span class="normal"><a href="#__codelineno-20-3">3</a></span>
+<span class="normal"><a href="#__codelineno-20-4">4</a></span>
+<span class="normal"><a href="#__codelineno-20-5">5</a></span>
+<span class="normal"><a href="#__codelineno-20-6">6</a></span>
+<span class="normal"><a href="#__codelineno-20-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1"></a>C:\&gt;if ERRORLEVEL 5 echo 5
+<a id="__codelineno-20-2" name="__codelineno-20-2"></a>
+<a id="__codelineno-20-3" name="__codelineno-20-3"></a>C:\&gt;if ERRORLEVEL 4 echo 4
+<a id="__codelineno-20-4" name="__codelineno-20-4"></a>4
+<a id="__codelineno-20-5" name="__codelineno-20-5"></a>
+<a id="__codelineno-20-6" name="__codelineno-20-6"></a>C: &gt;if ERRORLEVEL 3 echo 3
+<a id="__codelineno-20-7" name="__codelineno-20-7"></a>3
+</code></pre></div></td></tr></table></div>
+<p>O comando DOS 1 verifica se o código de erro devolvido pelo programa é &gt;=5. Se for, exibe (echo) 5; caso contrário, nada.</p>
+<p>O comando DOS 3 verifica se o código de erro devolvido pelo programa é &gt;=4. Se for, exibe 4; caso contrário, nada.</p>
+<p>O comando DOS 5 verifica se o código de erro devolvido pelo programa é &gt;=3. Se for o caso, exibe 3; caso contrário, não exibe nada.</p>
+<p>A partir dos resultados apresentados, pode-se deduzir que o código de erro devolvido pelo programa foi 4.</p>
+<p><span id="toc535044803" name="toc535044803" class="odt-bookmark-anchor"></span>
+<span id="refheading1875932734444" name="refheading1875932734444" class="odt-bookmark-anchor"></span></p>
+<h2 id="315-ar-tabelas-de-dados-numa-variante">3.15. <span style="color: #4f81bd">ar tabelas de dados numa variante</span></h2>
+<p>xml-ph-0000@deepl.internala tabelas de dados numa variante Uma variante T pode conter uma lista de valores. Diz-se então que se trata de uma tabela. Uma tabela T possui várias propriedades:</p>
+<ul>
+  <li>Tem-se acesso ao elemento i da matriz T através da sintaxe <b>T(i), </b>em que i é um número inteiro denominado índice, compreendido entre 0 e n-1, se T tiver n elementos.
+  </li>
+  <li>É possível determinar o índice do último elemento da matriz T através da expressão <b>ubound(T)</b>. O número de elementos da matriz T é, então, ubound(T)+1. Este número é frequentemente designado por «tamanho da matriz».
+  </li>
+  <li>Uma variável T pode ser inicializada com uma matriz vazia através da sintaxe <b>T=array() </b>ou com uma sequência de elementos através da sintaxe <b>T=array(elemento0, elemento1, ...., elemento n)</b>
+  </li>
+  <li>É possível adicionar elementos a um tabuço T já criado. Para tal, utiliza-se a instrução <b>redim preserve T(N)</b>, em que N é o novo índice do último elemento do tabuço T. A operação denomina-se redimensionamento (redim). A palavra-chave <b>preserve </b>indica que, durante este redimensionamento, o conteúdo atual do tabuço deve ser preservado. Na ausência desta palavra-chave, T é redimensionado e esvaziado dos seus elementos.
+  </li>
+  <li>Um elemento T(i) da matriz T é do tipo variant e pode, portanto, conter qualquer valor e, em particular, uma matriz. Neste caso, a notação <b>T(i)(j) </b>designa o elemento j da matriz T(i).
+  </li>
+</ul>
+
+<p>Estas diversas propriedades das tabelas são ilustradas pelo programa que se segue:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000228000001575F89DF38.png" width="487" height="343" style="display:inline-block; margin:4px;width:12.878cm;height:9.075cm;" class="odt-zoomable" data-zoom-src="images/1000000000000228000001575F89DF38.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>Le tableau t1 a 5 éléments
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>t1(0)=1
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>t1(1)=-4,5
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>t1(2)=deux
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>t1(3)=Vrai
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>t1(4)=10/01/02
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>t1=1:-4,5:deux:Vrai:10/01/02
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>t1(5)=10:20:30
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>t1(5)(1)=20
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>t1=1 ~ -4,5 ~ deux
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>t1=:::
+</code></pre></div>
+</div></td></tr></table>
+
+<p>Comentários</p>
+<ul>
+  <li>Aqui utilizou-se uma função chamada <b>«join», </b>explicada mais adiante.
+  </li>
+</ul>
+
+<p><span id="toc535044804" name="toc535044804" class="odt-bookmark-anchor"></span>
+<span id="refheading1876132734444" name="refheading1876132734444" class="odt-bookmark-anchor"></span></p>
+<h2 id="316-as-variaveis-de-matriz">3.16. <span style="color: #4f81bd">as variáveis de matriz</span></h2>
+<p>No VBScript, existe outra forma de utilizar um tabuleiro: através de uma variável de tabuleiro. Ao contrário das variáveis escalares, esta variável tem de ser obrigatoriamente declarada através de uma instrução <strong>«dim</strong>». São possíveis várias declarações:</p>
+<ul>
+  <li><b>dim array(n) </b>declara um array estático com n+1 elementos numerados de 0 a n. Este tipo de array não pode ser redimensionado
+  </li>
+  <li><b>dim tabela() </b>declara uma tabela dinâmica vazia. Esta terá de ser redimensionada para ser utilizada através da instrução redim, da mesma forma que para um variante que contenha uma tabela
+  </li>
+  <li><b>dim tabela(n,m) </b>declara uma tabela bidimensional com (n+1)*(m+1) elementos. O elemento (i,j) da tabela é denotado <i>por tableau(i,j)</i>. Note-se a diferença em relação a um variant, onde o mesmo elemento teria sido denotado por <i>tableau(i)(j)</i>.
+  </li>
+</ul>
+
+<p>Por que razão existem dois tipos de matrizes que, no fim de contas, são muito semelhantes? A documentação do VBScript não aborda este assunto nem indica se um é mais eficiente do que o outro. Posteriormente, utilizaremos quase exclusivamente a matriz dentro de uma variante nos nossos exemplos. Recorde-se, no entanto, que VBscript deriva da linguagem Visual Basic, que contém dados tipados (integer, double, boolean, ...). Neste caso, se for necessário utilizar uma matriz de números reais, por exemplo, a variável «matriz» terá melhor desempenho do que a variável «variant». Deverá, então, declarar algo como <em><code>dim tabela(1000) as double</code></em> para declarar uma tabela de números reais ou simplesmente <em><code>dim tabela() as double</code></em> se a tabela for dinâmica.</p>
+<p>Eis um exemplo que ilustra a utilização de variáveis de tabela:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001E7000001FB07353B72.png" width="487" height="507" style="display:inline-block; margin:4px;width:12.885cm;height:13.414cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E7000001FB07353B72.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>Le tableau t1 a 5 éléments
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>t1(0)=1
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>t1(1)=-4,5
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>t1(2)=deux
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>t1(3)=Vrai
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>t1(4)=10/01/02
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>t1=1:-4,5:deux:Vrai:10/01/02
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>Le tableau t1 a 5 éléments
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>t2(0)=0
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>t2(1)(2)=30
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>t2=:::
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>t3(0,0)=0
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>t3(0,1)=1
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>t3(1,0)=10
+<a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>t3(1,1)=11
+</code></pre></div>
+</div></td></tr></table>
+
+<p><span id="refheading1876332734444" name="refheading1876332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044805" name="toc535044805" class="odt-bookmark-anchor"></span></p>
+<h2 id="317-l-as-funcoes-split-e-join">3.17. <span style="color: #4f81bd"><strong>L</strong> <strong>as funções split e join</strong></span></h2>
+<p>As funções split e join permitem converter uma cadeia de caracteres numa matriz e vice-versa:</p>
+<ul>
+  <li>Se <b>T </b>for um array e <b>car </b>uma cadeia de caracteres, <b>join(T,car) </b>é uma cadeia de caracteres formada pela junção de todos os elementos do array T, cada um separado do seguinte pela cadeia <b>car</b>. Assim, join(array(1,2,3),&quot;abcd&quot;) resultará na cadeia &quot;1abcd2abcd3&quot;
+  </li>
+  <li>Se <b>C </b>for uma cadeia de caracteres formada por uma sequência de campos separados pela cadeia <b>car, </b>a função <b>split(C,car) </b>é um tabuço cujos elementos são os diferentes da cadeia C. Assim, split(&quot;1abcd2abcd3&quot;, &quot;abcd&quot;) resultará no tabuço (1,2,3)
+  </li>
+</ul>
+
+<p>Eis um exemplo:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; transformação de matriz em cadeia e vice-versa</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; matriz --&gt; cadeia</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">tableau=array(&quot;un&quot;,2,&quot;trois&quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">chaine=join(tableau,&quot;,&quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo chaine</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; cadeia de caracteres → matriz</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">tableau2=split(chaine,&quot;,&quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(tableau2)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo tableau2(i)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Next</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>un,2,trois
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>un
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>2
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>trois
+</code></pre></div>
+</div></td></tr></table>
+
+<p><span id="refheading1876532734444" name="refheading1876532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044806" name="toc535044806" class="odt-bookmark-anchor"></span></p>
+<h2 id="318-os-dicionarios">3.18. <span style="color: #4f81bd">Os dicionários</span></h2>
+<p>Tem-se acesso a um elemento de uma matriz T quando se conhece o seu número i. Este é então acessível através da notação T(i). Existem matrizes cujos elementos são acedidos, não por um número, mas por uma cadeia de caracteres. O exemplo típico deste tipo de matriz é o dicionário. Quando se procura o significado de uma palavra no «Larousse» ou no «Le petit Robert», acede-se a esse significado através da palavra. Poderíamos representar este dicionário por uma matriz com duas colunas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>palavra1</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">descrição1</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>palavra2</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">descrição2</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>palavra3</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">descrição3</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>....</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Poderíamos então escrever coisas como:</p>
+<p>dicionário(&quot;palavra1&quot;) = &quot;descrição1&quot;</p>
+<p>dicionário(&quot;palavra2&quot;) = &quot;descrição2&quot;</p>
+<p>...</p>
+<p>Estamos, assim, próximos do funcionamento de um tabuleiro, com a diferença de que os índices do tabuleiro não são números inteiros, mas sim cadeias de caracteres. A este tipo de tabuleiro chama-se <strong>dicionário</strong> (ou tabuleiro associativo, hashtable) e aos índices, que são cadeias de caracteres, chamam-se <strong>chaves</strong> do dicionário (keys). A utilização de dicionários é extremamente frequente no mundo da informática. Todos nós temos um cartão da segurança social com um número. Esse número identifica-nos de forma única e dá acesso às informações que nos dizem respeito. No modelo dicionário(&quot;chave&quot;)=&quot;informações&quot;, &quot;chave&quot; seria, neste caso, o número da segurança social e &quot;informações&quot; todas as informações armazenadas sobre nós nos computadores da segurança social.</p>
+<p>No Windows, existe um objeto ActiveX denominado «Scripting.Dictionary» que permite criar e gerir dicionários. Um objeto ActiveX é um componente de software que disponibiliza uma interface utilizável por programas que podem ser escritos em diferentes linguagens, desde que respeitem a norma de utilização dos objetos ActiveX. O objeto Scripting.dictionary pode, portanto, ser utilizado pelas linguagens de programação do Windows: JavaScript, Perl, Python, C, C++, VB, VBA... e não apenas pelo VBScript.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>1</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Um objeto Scripting.Dictionary é criado por uma instrução</div><div style="margin:0 0 0.5em 0">    <b>set dico=wscript.CreateObject(&quot;Scripting.Dictionary&quot;)</b></div><div style="margin:0 0 0.5em 0">ou simplesmente</div><div style="margin:0 0 0.5em 0">    <b>set </b><b>dico=CreateObject(&quot;Scripting.Dictionary&quot;)</b></div><div style="margin:0 0 0.5em 0"><i>CreateObject </i>é um método do objeto WScript que permite criar instâncias de objetos ActiveX. A versão 2 mostra que o wscript pode ser um objeto implícito. Quando um método não pode ser «associado» a um objeto, o contentor WSH tentará associá-lo ao objeto wscript.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>2</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Depois de criado o dicionário, será possível adicionar-lhe elementos com o método add:</div><div style="margin:0 0 0.5em 0">    <b>dico.add «chave»,valor</b></div><div style="margin:0 0 0.5em 0">irá criar uma nova entrada no dicionário associada à chave «chave». O valor associado é um variant com qualquer dado.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>3</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Para recuperar o valor associado a uma determinada chave, utiliza-se o método <b>item </b>do dicionário:</div><div style="margin:0 0 0.5em 0">    <b>var=dico.item(&quot;chave&quot;)</b></div><div style="margin:0 0 0.5em 0">ou    <b>set var=dico.item(&quot;chave&quot;) </b>se o valor associado à chave for um objeto.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>4</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">O conjunto de chaves do dicionário pode ser recuperado numa matriz de variantes através do método <b>`keys`</b>:</div><div style="margin:0 0 0.5em 0">    <b>chaves=dico.keys</b></div><div style="margin:0 0 0.5em 0"><b>chaves </b>é um array cujos elementos podem ser percorridos.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>5</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">O conjunto de valores do dicionário pode ser recuperado numa matriz variável através do método <b>`items`</b>:</div><div style="margin:0 0 0.5em 0">    <b>valores = dic.items</b></div><div style="margin:0 0 0.5em 0"><b>items </b>é um array cujos elementos podem ser percorridos.</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>6</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">A existência de uma chave pode ser verificada com o método `<b>exists`</b>:</div><div style="margin:0 0 0.5em 0">    <b>dico.exists(&quot;chave&quot;) </b>é verdadeiro se a chave &quot;chave&quot; existir no dicionário</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>7</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">É possível remover uma entrada do dicionário (chave+valor) com o método <b>remove</b>:</div><div style="margin:0 0 0.5em 0">    <b>dico.remove(&quot;chave&quot;) </b>remove a entrada do dicionário associada à chave &quot;chave&quot;.     <b>dico.removeall </b>remove todas as chaves; c.a.d esvazia o dicionário.</div></td></tr></table>
+
+<p>O programa seguinte utiliza estas diversas possibilidades:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; criação e utilização de um dicionário</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">Set</span><span style="color:#000000"> dico=CreateObject(&quot;Scripting.Dictionary&quot;)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; preenchimento do dicionário</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dico.add &quot;clé1&quot;,&quot;valeur1&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dico.add &quot;clé2&quot;,&quot;valeur2&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dico.add &quot;clé3&quot;,&quot;valeur3&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; número de elementos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo &quot;Le dictionnaire a &quot; &amp; dico.count &amp; &quot; éléments&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; lista de chaves</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo &quot;liste des clés&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">cles=dico.keys</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(cles)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo cles(i)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Next</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; lista de valores</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo &quot;liste des valeurs&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">valeurs=dico.items</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(valeurs)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo valeurs(i)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Next</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; lista de chaves e valores</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo &quot;liste des clés et valeurs&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">cles=dico.keys</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(cles)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;dico(&quot; &amp; cles(i) &amp; &quot;)=&quot; &amp; dico.item(cles(i))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Next</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; pesquisa de elementos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; chave1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">If</span><span style="color:#000000"> dico.exists(&quot;clé1&quot;) </span><span style="color:#00007f">Then</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#000000">wscript.echo &quot;La clé clé1 existe dans le dictionnaire et la valeur associée est &quot; &amp; dico.item(&quot;clé1&quot;)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Else</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    wscript.echo &quot;La clé clé1  n&#x27;existe pas dans le dictionnaire&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">If</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; chave 4  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">If</span><span style="color:#000000"> dico.exists(&quot;clé4&quot;) </span><span style="color:#00007f">Then</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#000000">wscript.echo &quot;La clé clé4 existe dans le dictionnaire et la valeur associée est &quot; &amp; dico.item(&quot;clé4&quot;)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Else</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    wscript.echo &quot;La clé clé4  n&#x27;existe pas dans le dictionnaire&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">If</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; remover a chave 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dico.remove(&quot;clé1&quot;)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; lista de chaves e valores</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo &quot;liste des clés et valeurs après suppression de clé1&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">cles=dico.keys</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(cles)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;dico(&quot; &amp; cles(i) &amp; &quot;)=&quot; &amp; dico.item(cles(i))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Next</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; elimina-se tudo</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">dico.removeall</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; lista de chaves e valores</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.echo &quot;liste des clés et valeurs après suppression de tous les éléments&quot;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">cles=dico.keys</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(cles)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;dico(&quot; &amp; cles(i) &amp; &quot;)=&quot; &amp; dico.item(cles(i))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Next</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; fim</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">wscript.quit 0</span></span>
+</code></pre></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>Le dictionnaire a 3 éléments
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>liste des clés
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>clé1
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>clé2
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>clé3
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>liste des valeurs
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>valeur1
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>valeur2
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>valeur3
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>liste des clés et valeurs
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>dico(clé1)=valeur1
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a>dico(clé2)=valeur2
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a>dico(clé3)=valeur3
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a>La clé clé1 existe dans le dictionnaire et la valeur associée est valeur1
+<a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a>La clé clé4  n&#39;existe pas dans le dictionnaire
+<a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a>liste des clés et valeurs après suppression de clé1
+<a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a>dico(clé2)=valeur2
+<a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a>dico(clé3)=valeur3
+<a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a>liste des clés et valeurs après suppression de tous les éléments
+</code></pre></div>
+</div></td></tr></table>
+
+<p><span id="refheading1876732734444" name="refheading1876732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044807" name="toc535044807" class="odt-bookmark-anchor"></span></p>
+<h2 id="319-ordenar-um-array-ou-um-dicionario">3.19. <span style="color: #4f81bd">Ordenar um array ou um dicionário</span></h2>
+<p>É comum querer ordenar uma matriz ou um dicionário por ordem crescente ou decrescente dos seus valores ou, no caso de um dicionário, das suas chaves. Embora na maioria das linguagens existam funções de ordenação, parece não haver nenhuma no VBScript. Trata-se de uma lacuna.</p>
+<p><span id="refheading1876932734444" name="refheading1876932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044808" name="toc535044808" class="odt-bookmark-anchor"></span></p>
+<h2 id="320-os-argumentos-de-um-programa">3.20. <span style="color: #4f81bd">Os argumentos de um programa</span></h2>
+<p>É possível chamar um programa VBScript passando-lhe parâmetros, como no exemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>cscript prog1.vbs arg1 arg2 .... argn
+</code></pre></div>
+<p>Isto permite ao utilizador passar informações para o programa. Como é que este as recupera? Vejamos o seguinte programa:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001A90000009CBB72DF77.png" width="425" height="156" style="display:inline-block; margin:4px;width:11.245cm;height:4.128cm;" class="odt-zoomable" data-zoom-src="images/10000000000001A90000009CBB72DF77.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>C:\&gt;cscript arg1.vbs a b c
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>Il y a 3 arguments
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>a
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>b
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>c
+</code></pre></div>
+</div></td></tr></table>
+
+<p><strong>Comentários</strong></p>
+<ul>
+  <li><i>WScript.Arguments </i>é a coleção de argumentos passados ao script
+  </li>
+  <li>uma coleção C é um objeto que possui
+    <ul>
+      <li>uma propriedade <i>count </i>que corresponde ao número de elementos na coleção
+      </li>
+      <li>um método <i>C(i) </i>que devolve o elemento i da coleção
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><span id="refheading1877132734444" name="refheading1877132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044809" name="toc535044809" class="odt-bookmark-anchor"></span></p>
+<h2 id="321-uma-primeira-aplicacao-impots">3.21. <span style="color: #4f81bd">Uma primeira aplicação: IMPOTS</span></h2>
+<p>Propomos escrever um programa que permita calcular o imposto de um contribuinte. Consideramos o caso simplificado de um contribuinte que tenha apenas o seu salário para declarar:</p>
+<ul>
+  <li>calcula-se o número de quotas do trabalhador <b>nbParts = nbEnfants/2 + 1 </b>se não for casado, <b>nbEnfants/2+2 </b>se for casado, em que <i>nbEnfants </i>é o número de filhos que tem.
+  </li>
+  <li>calcula-se o seu rendimento tributável <b>R = 0,72 * S, </b>em que S é o seu salário anual
+  </li>
+  <li>calcula-se o seu coeficiente familiar <b>Q = R/N</b>
+  </li>
+</ul>
+
+<p>calcula-se o seu imposto I com base nos seguintes dados</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">12620,0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">13 190</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,05</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">631</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">15640</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,1</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">1290,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">24 740</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,15</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">2072,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">31 810</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,2</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">3309,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">39 970</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,25</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">4900</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">48 360</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">6898,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">55 790</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,35</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">9316,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">92 970</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,4</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">12106</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">127 860</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,45</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">16 754,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">151 250</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,50</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">23 147,5</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">172 040</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,55</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">30710</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">195 000</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,60</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">39312</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,65</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">49 062</div></td></tr></table>
+
+<p>Cada linha tem 3 campos. Para calcular o imposto I, procura-se a primeira linha em que <em>QF &lt;= campo1</em>. Por exemplo, se QF = 30000, encontrar-se-á a linha </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>    24740        0.15        2072.5
+</code></pre></div>
+<p>O imposto I é, então, igual a <strong>0,15*R - 2072,5*nbParts</strong>. Se QF for tal que a relação <em>QF&lt;=campo1</em> nunca for verificada, então são utilizados os coeficientes da última linha. Neste caso:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>    0                0.65        49062
+</code></pre></div>
+<p>o que resulta no imposto I = 0,65 * R - 49062 * nbParts.</p>
+<p>O programa é o seguinte:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c1">&#39; cálculo do imposto de um contribuinte</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="c1">&#39; o programa deve ser chamado com três parâmetros: casado, filhos, salário</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="c1">&#39; casado: caractere O se casado, N se solteiro</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="c1">&#39; filhos: número de filhos</span>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="c1">&#39; salário: salário anual sem os cêntimos</span>
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="c1">&#39; não é efetuada qualquer verificação da validade dos dados, mas</span>
+<a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a><span class="c1">&#39; verifica-se se existem efetivamente três</span>
+<a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a>
+<a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a><span class="c1">&#39; declaração obrigatória das variáveis</span>
+<a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a><span class="k">Option</span><span class="w"> </span><span class="k">Explicit</span>
+<a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a>
+<a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a><span class="c1">&#39; verifica-se se existem 3 argumentos</span>
+<a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">nbArguments</span>
+<a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a><span class="n">nbArguments</span><span class="o">=</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">.</span><span class="n">count</span>
+<a id="__codelineno-29-16" name="__codelineno-29-16" href="#__codelineno-29-16"></a><span class="k">If</span><span class="w"> </span><span class="n">nbArguments</span><span class="o">&lt;&gt;</span><span class="mi">3</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-29-17" name="__codelineno-29-17" href="#__codelineno-29-17"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;Syntaxe : pg marié enfants salaire&quot;</span>
+<a id="__codelineno-29-18" name="__codelineno-29-18" href="#__codelineno-29-18"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;marié : caractère O si marié, N si non marié&quot;</span>
+<a id="__codelineno-29-19" name="__codelineno-29-19" href="#__codelineno-29-19"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;enfants : nombre d&#39;enfants&quot;</span>
+<a id="__codelineno-29-20" name="__codelineno-29-20" href="#__codelineno-29-20"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;salaire : salaire annuel sans les centimes&quot;</span>
+<a id="__codelineno-29-21" name="__codelineno-29-21" href="#__codelineno-29-21"></a><span class="w">     </span><span class="c1">&#39; interrupção com código de erro 1</span>
+<a id="__codelineno-29-22" name="__codelineno-29-22" href="#__codelineno-29-22"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-29-23" name="__codelineno-29-23" href="#__codelineno-29-23"></a><span class="k">End</span><span class="w"> </span><span class="k">If</span>
+<a id="__codelineno-29-24" name="__codelineno-29-24" href="#__codelineno-29-24"></a>
+<a id="__codelineno-29-25" name="__codelineno-29-25" href="#__codelineno-29-25"></a><span class="c1">&#39; recuperam-se os argumentos sem verificar a sua validade</span>
+<a id="__codelineno-29-26" name="__codelineno-29-26" href="#__codelineno-29-26"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">marie</span><span class="p">,</span><span class="w"> </span><span class="nv">enfants</span><span class="p">,</span><span class="w"> </span><span class="nv">salaire</span>
+<a id="__codelineno-29-27" name="__codelineno-29-27" href="#__codelineno-29-27"></a><span class="k">If</span><span class="w"> </span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;O&quot;</span><span class="w"> </span><span class="ow">Or</span><span class="w"> </span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-29-28" name="__codelineno-29-28" href="#__codelineno-29-28"></a><span class="w">    </span><span class="n">marie</span><span class="o">=</span><span class="no">true</span>
+<a id="__codelineno-29-29" name="__codelineno-29-29" href="#__codelineno-29-29"></a><span class="k">Else</span>
+<a id="__codelineno-29-30" name="__codelineno-29-30" href="#__codelineno-29-30"></a><span class="w">    </span><span class="n">marie</span><span class="o">=</span><span class="no">false</span>
+<a id="__codelineno-29-31" name="__codelineno-29-31" href="#__codelineno-29-31"></a><span class="k">End</span><span class="w"> </span><span class="k">If</span>
+<a id="__codelineno-29-32" name="__codelineno-29-32" href="#__codelineno-29-32"></a><span class="c1">&#39; «children» é um número inteiro</span>
+<a id="__codelineno-29-33" name="__codelineno-29-33" href="#__codelineno-29-33"></a><span class="n">enfants</span><span class="o">=</span><span class="nb">cint</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<a id="__codelineno-29-34" name="__codelineno-29-34" href="#__codelineno-29-34"></a><span class="c1">&#39; «salário» é um inteiro longo</span>
+<a id="__codelineno-29-35" name="__codelineno-29-35" href="#__codelineno-29-35"></a><span class="n">salaire</span><span class="o">=</span><span class="nb">clng</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-29-36" name="__codelineno-29-36" href="#__codelineno-29-36"></a>
+<a id="__codelineno-29-37" name="__codelineno-29-37" href="#__codelineno-29-37"></a><span class="c1">&#39; definem-se os dados necessários para o cálculo do imposto em 3 tabelas</span>
+<a id="__codelineno-29-38" name="__codelineno-29-38" href="#__codelineno-29-38"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">limites</span><span class="p">,</span><span class="w"> </span><span class="nv">coeffn</span><span class="p">,</span><span class="w"> </span><span class="nv">coeffr</span>
+<a id="__codelineno-29-39" name="__codelineno-29-39" href="#__codelineno-29-39"></a><span class="n">limites</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">12620</span><span class="p">,</span><span class="mi">13190</span><span class="p">,</span><span class="mi">15640</span><span class="p">,</span><span class="mi">24740</span><span class="p">,</span><span class="mi">31810</span><span class="p">,</span><span class="mi">39970</span><span class="p">,</span><span class="mi">48360</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-29-40" name="__codelineno-29-40" href="#__codelineno-29-40"></a><span class="mi">55790</span><span class="p">,</span><span class="mi">92970</span><span class="p">,</span><span class="mi">127860</span><span class="p">,</span><span class="mi">151250</span><span class="p">,</span><span class="mi">172040</span><span class="p">,</span><span class="mi">195000</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-29-41" name="__codelineno-29-41" href="#__codelineno-29-41"></a><span class="n">coeffr</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mf">0.05</span><span class="p">,</span><span class="mf">0.1</span><span class="p">,</span><span class="mf">0.15</span><span class="p">,</span><span class="mf">0.2</span><span class="p">,</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.35</span><span class="p">,</span><span class="mf">0.4</span><span class="p">,</span><span class="mf">0.45</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-29-42" name="__codelineno-29-42" href="#__codelineno-29-42"></a><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.55</span><span class="p">,</span><span class="mf">0.6</span><span class="p">,</span><span class="mf">0.65</span><span class="p">)</span>
+<a id="__codelineno-29-43" name="__codelineno-29-43" href="#__codelineno-29-43"></a><span class="n">coeffn</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">631</span><span class="p">,</span><span class="mf">1290.5</span><span class="p">,</span><span class="mf">2072.5</span><span class="p">,</span><span class="mf">3309.5</span><span class="p">,</span><span class="mi">4900</span><span class="p">,</span><span class="mf">6898.5</span><span class="p">,</span><span class="mf">9316.5</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-29-44" name="__codelineno-29-44" href="#__codelineno-29-44"></a><span class="mi">12106</span><span class="p">,</span><span class="mf">16754.5</span><span class="p">,</span><span class="mf">23147.5</span><span class="p">,</span><span class="mi">30710</span><span class="p">,</span><span class="mi">39312</span><span class="p">,</span><span class="mi">49062</span><span class="p">)</span>
+<a id="__codelineno-29-45" name="__codelineno-29-45" href="#__codelineno-29-45"></a>
+<a id="__codelineno-29-46" name="__codelineno-29-46" href="#__codelineno-29-46"></a><span class="c1">&#39; calcula-se o número de quotas</span>
+<a id="__codelineno-29-47" name="__codelineno-29-47" href="#__codelineno-29-47"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">nbParts</span>
+<a id="__codelineno-29-48" name="__codelineno-29-48" href="#__codelineno-29-48"></a><span class="k">If</span><span class="w"> </span><span class="n">marie</span><span class="o">=</span><span class="no">true</span><span class="w"> </span><span class="k">Then</span>
+<a id="__codelineno-29-49" name="__codelineno-29-49" href="#__codelineno-29-49"></a><span class="w">    </span><span class="n">nbParts</span><span class="o">=</span><span class="p">(</span><span class="n">enfants</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">+</span><span class="mi">2</span>
+<a id="__codelineno-29-50" name="__codelineno-29-50" href="#__codelineno-29-50"></a><span class="k">Else</span>
+<a id="__codelineno-29-51" name="__codelineno-29-51" href="#__codelineno-29-51"></a><span class="w">    </span><span class="n">nbParts</span><span class="o">=</span><span class="p">(</span><span class="n">enfants</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
+<a id="__codelineno-29-52" name="__codelineno-29-52" href="#__codelineno-29-52"></a><span class="k">End</span><span class="w"> </span><span class="k">If</span>
+<a id="__codelineno-29-53" name="__codelineno-29-53" href="#__codelineno-29-53"></a><span class="k">If</span><span class="w"> </span><span class="n">enfants</span><span class="o">&gt;=</span><span class="mi">3</span><span class="w"> </span><span class="k">Then</span><span class="w"> </span><span class="n">nbParts</span><span class="o">=</span><span class="n">nbParts</span><span class="o">+</span><span class="mf">0.5</span>
+<a id="__codelineno-29-54" name="__codelineno-29-54" href="#__codelineno-29-54"></a>
+<a id="__codelineno-29-55" name="__codelineno-29-55" href="#__codelineno-29-55"></a><span class="c1">&#39; calcula-se o quociente familiar e o rendimento tributável</span>
+<a id="__codelineno-29-56" name="__codelineno-29-56" href="#__codelineno-29-56"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">revenu</span><span class="p">,</span><span class="w"> </span><span class="nv">qf</span>
+<a id="__codelineno-29-57" name="__codelineno-29-57" href="#__codelineno-29-57"></a><span class="n">revenu</span><span class="o">=</span><span class="mf">0.72</span><span class="o">*</span><span class="n">salaire</span>
+<a id="__codelineno-29-58" name="__codelineno-29-58" href="#__codelineno-29-58"></a><span class="n">qf</span><span class="o">=</span><span class="n">revenu</span><span class="o">/</span><span class="n">nbParts</span>
+<a id="__codelineno-29-59" name="__codelineno-29-59" href="#__codelineno-29-59"></a>
+<a id="__codelineno-29-60" name="__codelineno-29-60" href="#__codelineno-29-60"></a><span class="c1">&#39; calcula-se o imposto</span>
+<a id="__codelineno-29-61" name="__codelineno-29-61" href="#__codelineno-29-61"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">impot</span>
+<a id="__codelineno-29-62" name="__codelineno-29-62" href="#__codelineno-29-62"></a><span class="n">i</span><span class="o">=</span><span class="mi">0</span>
+<a id="__codelineno-29-63" name="__codelineno-29-63" href="#__codelineno-29-63"></a><span class="k">Do</span><span class="w"> </span><span class="k">While</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="nb">ubound</span><span class="p">(</span><span class="n">limites</span><span class="p">)</span><span class="w"> </span><span class="ow">And</span><span class="w"> </span><span class="n">qf</span><span class="o">&gt;</span><span class="n">limites</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<a id="__codelineno-29-64" name="__codelineno-29-64" href="#__codelineno-29-64"></a><span class="w">    </span><span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span>
+<a id="__codelineno-29-65" name="__codelineno-29-65" href="#__codelineno-29-65"></a><span class="k">Loop</span>
+<a id="__codelineno-29-66" name="__codelineno-29-66" href="#__codelineno-29-66"></a><span class="n">impot</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">revenu</span><span class="o">*</span><span class="n">coeffr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">-</span><span class="n">nbParts</span><span class="o">*</span><span class="n">coeffn</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+<a id="__codelineno-29-67" name="__codelineno-29-67" href="#__codelineno-29-67"></a>
+<a id="__codelineno-29-68" name="__codelineno-29-68" href="#__codelineno-29-68"></a><span class="c1">&#39; exibe-se o resultado</span>
+<a id="__codelineno-29-69" name="__codelineno-29-69" href="#__codelineno-29-69"></a><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;impôt=&quot;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">impot</span>
+<a id="__codelineno-29-70" name="__codelineno-29-70" href="#__codelineno-29-70"></a>
+<a id="__codelineno-29-71" name="__codelineno-29-71" href="#__codelineno-29-71"></a><span class="c1">&#39; sai sem erros</span>
+<a id="__codelineno-29-72" name="__codelineno-29-72" href="#__codelineno-29-72"></a><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="mi">0</span>
+</code></pre></div>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-30-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-30-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-30-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-30-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-30-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-30-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-30-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-30-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-30-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-30-10">10</a></span>
+<span class="normal"><a href="#__codelineno-30-11">11</a></span>
+<span class="normal"><a href="#__codelineno-30-12">12</a></span>
+<span class="normal"><a href="#__codelineno-30-13">13</a></span>
+<span class="normal"><a href="#__codelineno-30-14">14</a></span>
+<span class="normal"><a href="#__codelineno-30-15">15</a></span>
+<span class="normal"><a href="#__codelineno-30-16">16</a></span>
+<span class="normal"><a href="#__codelineno-30-17">17</a></span>
+<span class="normal"><a href="#__codelineno-30-18">18</a></span>
+<span class="normal"><a href="#__codelineno-30-19">19</a></span>
+<span class="normal"><a href="#__codelineno-30-20">20</a></span>
+<span class="normal"><a href="#__codelineno-30-21">21</a></span>
+<span class="normal"><a href="#__codelineno-30-22">22</a></span>
+<span class="normal"><a href="#__codelineno-30-23">23</a></span>
+<span class="normal"><a href="#__codelineno-30-24">24</a></span>
+<span class="normal"><a href="#__codelineno-30-25">25</a></span>
+<span class="normal"><a href="#__codelineno-30-26">26</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1"></a>C:\&gt;cscript impots1.vbs o 2 200000
+<a id="__codelineno-30-2" name="__codelineno-30-2"></a>
+<a id="__codelineno-30-3" name="__codelineno-30-3"></a>impôt=22504
+<a id="__codelineno-30-4" name="__codelineno-30-4"></a>
+<a id="__codelineno-30-5" name="__codelineno-30-5"></a>C:\&gt;cscript impots1.vbs o 2 20000
+<a id="__codelineno-30-6" name="__codelineno-30-6"></a>
+<a id="__codelineno-30-7" name="__codelineno-30-7"></a>impôt=0
+<a id="__codelineno-30-8" name="__codelineno-30-8"></a>
+<a id="__codelineno-30-9" name="__codelineno-30-9"></a>C:\&gt;cscript impots1.vbs o 2 2000000
+<a id="__codelineno-30-10" name="__codelineno-30-10"></a>
+<a id="__codelineno-30-11" name="__codelineno-30-11"></a>impôt=746064
+<a id="__codelineno-30-12" name="__codelineno-30-12"></a>
+<a id="__codelineno-30-13" name="__codelineno-30-13"></a>C:\&gt;cscript impots1.vbs n 2 200000
+<a id="__codelineno-30-14" name="__codelineno-30-14"></a>
+<a id="__codelineno-30-15" name="__codelineno-30-15"></a>impôt=33388
+<a id="__codelineno-30-16" name="__codelineno-30-16"></a>
+<a id="__codelineno-30-17" name="__codelineno-30-17"></a>C:\&gt;cscript impots1.vbs n 3 200000
+<a id="__codelineno-30-18" name="__codelineno-30-18"></a>
+<a id="__codelineno-30-19" name="__codelineno-30-19"></a>impôt=22504
+<a id="__codelineno-30-20" name="__codelineno-30-20"></a>
+<a id="__codelineno-30-21" name="__codelineno-30-21"></a>C:\&gt;cscript impots1.vbs
+<a id="__codelineno-30-22" name="__codelineno-30-22"></a>
+<a id="__codelineno-30-23" name="__codelineno-30-23"></a>Syntaxe : pg marié enfants salaire
+<a id="__codelineno-30-24" name="__codelineno-30-24"></a>marié : caractère O si marié, N si non marié
+<a id="__codelineno-30-25" name="__codelineno-30-25"></a>enfants : nombre d&#39;enfants
+<a id="__codelineno-30-26" name="__codelineno-30-26"></a>salaire : salaire annuel sans les centimes
+</code></pre></div></td></tr></table></div>
+</div></td></tr></table>
+
+<p><strong>Comentários:</strong></p>
+<ul>
+  <li>o programa utiliza o que foi explicado anteriormente (declaração de variáveis, argumentos, mudanças de tipos, verificações, loops, tabela num variante)
+  </li>
+  <li>não verifica a validade dos dados, o que seria anormal num programa real
+  </li>
+  <li>Apenas o ciclo while apresenta uma dificuldade. Este procura determinar o índice i da tabela «limites» para o qual se tem «limites(i)&gt;qf», e isto para i&lt;ubound(limites) (c.a.d. Aqui, i&lt;13), uma vez que o último elemento da tabela «limites» não é relevante.  Foi adicionado apenas para que o teste <span style="color: #000000">[Do While i&lt;ubound(limites) And qf&gt;limites(i)] </span>possa ser realizado para i=13. O teste é, então, 13&lt;13 e qf&gt;limites(13) e é necessário (em VBScript) que limites(13) exista. Ao sair do ciclo «while», o último valor de i calculado permite calcular o imposto: <span style="color: #000000">[impot=int(revenu*coeffr(i)-nbParts*coeffn(i))].</span>
+  </li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Este curso-tutorial escrito por <strong>Serge Tahé</strong> é disponibilizado ao público de acordo com os termos da
+        <em>Licença Creative Commons Atribuição – Sem uso comercial –
+        Partilha nas mesmas condições 3.0 não adaptada</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

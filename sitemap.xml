@@ -2,30 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://stahe.github.io/pt-vbscript-janv-2002/index.html</loc>
-         <lastmod>2026-05-08</lastmod>
+         <lastmod>2026-06-27</lastmod>
     </url>
     <url>
-         <loc>https://stahe.github.io/pt-vbscript-janv-2002/contextos-de-execucao-do-vbscript.html</loc>
-         <lastmod>2026-05-08</lastmod>
+         <loc>https://stahe.github.io/pt-vbscript-janv-2002/as-funcoes-e-procedimentos.html</loc>
+         <lastmod>2026-06-27</lastmod>
     </url>
     <url>
-         <loc>https://stahe.github.io/pt-vbscript-janv-2002/ficheiros-de-texto.html</loc>
-         <lastmod>2026-05-08</lastmod>
-    </url>
-    <url>
-         <loc>https://stahe.github.io/pt-vbscript-janv-2002/funcoes-e-procedimentos.html</loc>
-         <lastmod>2026-05-08</lastmod>
+         <loc>https://stahe.github.io/pt-vbscript-janv-2002/gestao-de-erros.html</loc>
+         <lastmod>2026-06-27</lastmod>
     </url>
     <url>
          <loc>https://stahe.github.io/pt-vbscript-janv-2002/introducao.html</loc>
-         <lastmod>2026-05-08</lastmod>
+         <lastmod>2026-06-27</lastmod>
     </url>
     <url>
-         <loc>https://stahe.github.io/pt-vbscript-janv-2002/nocoes-basicas-de-programacao-em-vbscript.html</loc>
-         <lastmod>2026-05-08</lastmod>
+         <loc>https://stahe.github.io/pt-vbscript-janv-2002/nocoes-basicas-de-programacao-vbscript.html</loc>
+         <lastmod>2026-06-27</lastmod>
     </url>
     <url>
-         <loc>https://stahe.github.io/pt-vbscript-janv-2002/tratamento-de-erros.html</loc>
-         <lastmod>2026-05-08</lastmod>
+         <loc>https://stahe.github.io/pt-vbscript-janv-2002/os-contextos-de-execucao-do-vbscript.html</loc>
+         <lastmod>2026-06-27</lastmod>
+    </url>
+    <url>
+         <loc>https://stahe.github.io/pt-vbscript-janv-2002/os-ficheiros-de-texto.html</loc>
+         <lastmod>2026-06-27</lastmod>
     </url>
 </urlset>

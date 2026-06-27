@@ -1,0 +1,886 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Introdução ao VBScript">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/pt-vbscript-janv-2002/os-contextos-de-execucao-do-vbscript.html">
+      
+      
+        <link rel="prev" href="introducao.html">
+      
+      
+        <link rel="next" href="nocoes-basicas-de-programacao-vbscript.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>2. Os contextos de execução do VBSCRIPT - Introdução ao VBScript</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Introdução ao VBScript";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-os-contextos-de-execucao-do-vbscript" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Introdução ao VBScript" class="md-header__button md-logo" aria-label="Introdução ao VBScript" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introdução ao VBScript
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. Os contextos de execução do VBSCRIPT
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Mudar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Mudar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/pt-vbscript-janv-2002" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Introdução ao VBScript" class="md-nav__button md-logo" aria-label="Introdução ao VBScript" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introdução ao VBScript
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/pt-vbscript-janv-2002" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bem-vindos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="introducao.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introdução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Os contextos de execução do VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="os-contextos-de-execucao-do-vbscript.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Os contextos de execução do VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-o-contentor-wsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. O contentor WSH
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-a-forma-de-um-script-wsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. A forma de um script WSH
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-o-objeto-wscript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. O objeto WSCRIPT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-o-conteiner-internet-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. O contêiner Internet Explorer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-a-ajuda-do-wsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. A ajuda do WSH
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nocoes-basicas-de-programacao-vbscript.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Noções básicas de programação VBSCRIPT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gestao-de-erros.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Gestão de erros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="as-funcoes-e-procedimentos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. As funções e procedimentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="os-ficheiros-de-texto.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Os ficheiros de texto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="toc523634254" name="toc523634254" class="odt-bookmark-anchor"></span>
+<span id="toc535044778" name="toc535044778" class="odt-bookmark-anchor"></span>
+<span id="refheading1870932734444" name="refheading1870932734444" class="odt-bookmark-anchor"></span></p>
+<h1 id="2-os-contextos-de-execucao-do-vbscript">2. <span style="color: #365f91">Os contextos de execução do VBSCRIPT</span></h1>
+<p><span id="refheading1871132734444" name="refheading1871132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044779" name="toc535044779" class="odt-bookmark-anchor"></span></p>
+<h2 id="21-introduction">2.1. <span style="color: #4f81bd">Introduction</span></h2>
+<p>Um programa <em>vbscript</em> não é executado diretamente no Windows, mas sim num contentor que lhe fornece um contexto de execução e um determinado número de objetos que lhe são próprios. Além disso, o programa VBScript pode utilizar objetos disponibilizados pelo sistema Windows, objetos esses denominados ActiveX.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000073E00000323F1B79BD8.png" width="605" height="262" style="display:inline-block; margin:4px;width:16.002cm;height:6.93cm;" class="odt-zoomable" data-zoom-src="images/100000000000073E00000323F1B79BD8.png" /></td></tr></table>
+
+<p>Neste documento, utilizaremos dois contentores: <em>o Windows Scripting Host,</em> comummente designado por WSH, e o navegador <em>Internet Explorer,</em> por vezes designado a seguir por IE. Existem muitos outros. Assim, as aplicações do MS-Office são contentores para um derivado do VB denominado VBA (Visual Basic for Applications). Existem, além disso, numerosas aplicações do Windows que permitem aos seus utilizadores ultrapassar os limites do sistema, permitindo-lhes desenvolver programas que se executam no seio da aplicação e que utilizam os objetos próprios da mesma.</p>
+<p>O contentor no qual o programa VBScript é executado desempenha um papel fundamental:</p>
+<ul>
+<li>Os objetos disponibilizados ao programa VBScript pelo contentor variam de um contentor para outro. Assim, o WSH disponibiliza a um programa VBS um objeto denominado <em>WScript</em> que permite aceder, por exemplo, às partilhas e impressoras de rede do computador anfitrião. Por sua vez, o IE disponibiliza ao programa VBS um objeto denominado <em>document</em>, que representa a totalidade do documento HTML que está a ser visualizado. O programa VBS poderá então atuar sobre esse documento. O Excel, por sua vez, disponibiliza a um programa VBA objetos que representam pastas de trabalho, folhas de cálculo, gráficos, etc... na verdade, todos os objetos manipulados pelo Excel.</li>
+<li>Embora os objetos de um contentor proporcionem todo o seu potencial a um programa VBScript, por vezes podem limitar certas funcionalidades. Assim, um programa VBScript executado no navegador IE não pode aceder ao disco da máquina anfitriã, por razões de segurança.</li>
+</ul>
+<p>Por isso, quando se fala de programação em VBScript, é necessário indicar em que contentor o programa é executado.</p>
+<p>No Windows, o VBScript não é a única linguagem utilizável nos contentores WSH ou IE. É possível, por exemplo, utilizar o JScript (=JavaScript), o PerlScript (=Perl), o Python, etc. Muitas destas linguagens parecem, à primeira vista, superiores ao VBScript. No entanto, este último possui vantagens significativas:</p>
+<ul>
+<li>O VB e as suas variantes VBSCRIPT e VBA são muito comuns em computadores Windows. Conhecer esta linguagem parece indispensável.</li>
+<li>É mais a quantidade de objetos que um programa pode utilizar do que a linguagem por si utilizada que determina o seu poder. Ora, muitos desses objetos são fornecidos pelos contentores e não pelas próprias linguagens.</li>
+</ul>
+<p>Uma desvantagem do VBSCRIPT é que não é portátil para um sistema que não seja o Windows, por exemplo, o Unix. Os seus concorrentes, como o JavaScript, o Perl e o Python, são-no. Se for necessário trabalhar em sistemas heterogéneos, pode ser interessante, ou mesmo indispensável, utilizar a mesma linguagem nos diferentes sistemas.</p>
+<p><span id="refheading1871332734444" name="refheading1871332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044780" name="toc535044780" class="odt-bookmark-anchor"></span></p>
+<h2 id="22-o-contentor-wsh">2.2. <span style="color: #4f81bd">O contentor WSH</span></h2>
+<p>O contentor WSH (Windows Scripting Host) permite a execução, no ambiente Windows, de programas escritos em várias linguagens: vbscript, javascript, perlscript, python, ... Existe uma norma a respeitar para que uma linguagem possa ser utilizada no WSH. Qualquer linguagem que cumpra esta norma é candidata à execução no WSH. É possível imaginar que a lista anterior de linguagens executáveis no WSH venha a aumentar. Um contentor disponibiliza aos programas que executa objetos que lhes conferem o seu verdadeiro poder. Isto tende a esbater as diferenças entre as linguagens, uma vez que todas passam a utilizar o mesmo conjunto de objetos. Utilizar uma linguagem em vez de outra pode, assim, tornar-se uma simples questão de preferência, em vez de desempenho.</p>
+<p>A execução de um programa no WSH é feita com a ajuda de dois executáveis: <em>wscript.exe</em> e <em>cscript.exe</em>. <em>O wscript.exe</em> encontra-se normalmente no diretório de instalação do Windows, geralmente denominado <em>%windir%</em>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">C:\ &gt;echo %windir%</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\WINDOWS</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\&gt;dir c:\windows\wscript.exe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">WSCRIPT  EXE       123 280  19/09/01  11:54 wscript.exe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">L&#x27;exécutable <span style="font-style:italic">cscript.exe</span> se trouve lui sous <span style="font-style:italic">%windir%\command</span> :</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\&gt;dir c:\windows\cscript.* /s</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Répertoire de C:\WINDOWS\COMMAND</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">CSCRIPT  EXE       102 450  26/06/01  17:49 cscript.exe</span></span>
+</code></pre></div>
+
+<p>O «w» de <em>wscript</em> significa <em>windows</em> e o «c» de <em>cscript</em> significa <em>console</em>. Um script pode ser executado tanto pelo wscript como pelo cscript. A diferença reside na forma como as mensagens são apresentadas no ecrã:</p>
+<ul>
+<li>o wscript apresenta-as numa janela</li>
+<li>o cscript exibe-as no ecrã</li>
+</ul>
+<p>Eis um script <em>coucou.vbs</em> que exibe <em>coucou</em> no ecrã:</p>
+<p><img src="images/10000000000000AD00000019ADCAAFD4.png" width="173" height="25" style="width:4.577cm;height:0.661cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000AD00000019ADCAAFD4.png" /></p>
+<p>Abramos uma janela DOS e executemo-lo sucessivamente com <em>wscript</em> e <em>cscript</em>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>DOS&gt;wscript coucou.vbs
+</code></pre></div>
+<p><img src="images/100000000000009C000000638302BD50.png" width="156" height="99" style="width:4.128cm;height:2.619cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000009C000000638302BD50.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>DOS&gt;cscript coucou.vbs
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Microsoft (R) Windows Script Host Version 5.6
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Copyright (C) Microsoft Corporation 1996-2001. Tous droits réservés.
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>coucou
+</code></pre></div>
+<p>Como se pode ver acima, a diferença entre os dois modos é clara. Neste documento, utilizaremos quase exclusivamente o modo de consola <em>cscript</em>. Este é o modo adequado para as aplicações denominadas «batch», ou seja, aplicações sem interação do utilizador através do teclado. É de salientar dois aspetos nos resultados anteriores:</p>
+<ol>
+<li>Partimos do princípio de que os executáveis wscript.exe e cscript.exe se encontravam ambos no diretório «PATH» da máquina, o que permite executá-los simplesmente digitando os seus nomes. Se não fosse esse o caso, teria sido necessário escrever aqui:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>DOS&gt;c:\windows\wscript coucou.vbs
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>DOS&gt;c:\windows\command\cscript coucou.vbs
+</code></pre></div>
+<ol>
+<li>Note-se que a versão do wsh utilizada neste exemplo e no resto do documento é a versão 5.6.</li>
+</ol>
+<ol start="2">
+  <li>O ficheiro fonte do script tem a extensão <i>.vbs</i>. Esta é a extensão que designa um script <i>vbscript</i>, sendo que um script <i>javascript </i>é designado pela extensão <i>.js</i>.
+  </li>
+</ol>
+
+<p>O programa <em>cscript</em> dispõe de várias opções de execução, que se obtêm ao executar <em>o cscript</em> sem argumentos:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span>
+<span class="normal"><a href="#__codelineno-3-12">12</a></span>
+<span class="normal"><a href="#__codelineno-3-13">13</a></span>
+<span class="normal"><a href="#__codelineno-3-14">14</a></span>
+<span class="normal"><a href="#__codelineno-3-15">15</a></span>
+<span class="normal"><a href="#__codelineno-3-16">16</a></span>
+<span class="normal"><a href="#__codelineno-3-17">17</a></span>
+<span class="normal"><a href="#__codelineno-3-18">18</a></span>
+<span class="normal"><a href="#__codelineno-3-19">19</a></span>
+<span class="normal"><a href="#__codelineno-3-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="n">DOS</span><span class="o">&gt;</span><span class="n">cscript</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="n">Microsoft</span> <span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="n">Windows</span> <span class="n">Script</span> <span class="n">Host</span> <span class="n">Version</span> <span class="mf">5.6</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="n">Copyright</span> <span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="n">Microsoft</span> <span class="n">Corporation</span> <span class="mi">1996</span><span class="o">-</span><span class="mf">2001.</span> <span class="n">Tous</span> <span class="n">droits</span> <span class="n">réservés</span><span class="o">.</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="n">Utilisation</span> <span class="p">:</span> <span class="n">CScript</span> <span class="n">scriptname</span><span class="o">.</span><span class="n">extension</span> <span class="p">[</span><span class="n">option</span><span class="o">...</span><span class="p">]</span> <span class="p">[</span><span class="n">arguments</span><span class="o">...</span><span class="p">]</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="n">Options</span><span class="p">:</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="o">//</span><span class="n">B</span>          <span class="n">lote</span><span class="p">:</span> <span class="n">Suprime</span> <span class="n">a</span> <span class="n">exibição</span> <span class="n">de</span> <span class="n">prompts</span> <span class="n">e</span> <span class="n">erros</span> <span class="n">de</span> <span class="n">scripts</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="o">//</span><span class="n">D</span>          <span class="n">Ativar</span> <span class="n">a</span> <span class="n">depuração</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a><span class="o">//</span><span class="n">E</span><span class="p">:</span><span class="n">engine</span>   <span class="n">Utilizar</span> <span class="n">o</span> <span class="n">motor</span> <span class="n">para</span> <span class="n">a</span> <span class="n">execução</span> <span class="n">do</span> <span class="n">script</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="o">//</span><span class="n">H</span><span class="p">:</span><span class="n">CScript</span> <span class="n">Substitui</span> <span class="n">o</span> <span class="n">ambiente</span> <span class="n">de</span> <span class="n">execução</span> <span class="n">de</span> <span class="n">scripts</span> <span class="n">predefinido</span> <span class="n">por</span> <span class="n">CScript</span><span class="o">.</span><span class="n">exe</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="o">//</span><span class="n">H</span><span class="p">:</span><span class="n">WScript</span> <span class="n">Substitui</span> <span class="n">o</span> <span class="n">ambiente</span> <span class="n">de</span> <span class="n">execução</span> <span class="n">de</span> <span class="n">scripts</span> <span class="n">predefinido</span> <span class="n">por</span> <span class="n">WScript</span><span class="o">.</span><span class="n">exe</span> <span class="p">(</span><span class="n">predefinição</span><span class="p">)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a><span class="o">//</span><span class="n">I</span>          <span class="n">Modo</span> <span class="n">interativo</span> <span class="p">(</span><span class="n">por</span> <span class="n">predefinição</span><span class="p">,</span> <span class="n">oposto</span> <span class="n">à</span>  <span class="n">opção</span> <span class="o">//</span><span class="n">B</span><span class="p">)</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a><span class="o">//</span><span class="n">Tarefa</span><span class="p">:</span><span class="n">xxx</span>   <span class="n">x</span> <span class="n">Executar</span> <span class="n">uma</span> <span class="n">tarefa</span> <span class="n">WSF</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a><span class="o">//</span><span class="n">Logót</span>     <span class="n">ipo</span> <span class="n">Mostrar</span> <span class="n">um</span> <span class="n">logótipo</span> <span class="p">(</span><span class="n">padrão</span><span class="p">)</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a><span class="o">//</span><span class="n">Nologo</span>     <span class="n">Impedir</span> <span class="n">a</span> <span class="n">exibição</span> <span class="n">de</span> <span class="n">um</span> <span class="n">logótipo</span><span class="p">:</span> <span class="n">não</span> <span class="n">é</span> <span class="n">exibido</span> <span class="n">nenhum</span> <span class="n">banner</span> <span class="n">durante</span> <span class="n">a</span> <span class="n">execução</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="o">//</span><span class="n">S</span>          <span class="n">Guardar</span> <span class="k">as</span> <span class="n">opções</span> <span class="n">atuais</span> <span class="n">da</span> <span class="n">linha</span> <span class="n">de</span> <span class="n">comando</span> <span class="n">para</span> <span class="n">este</span> <span class="n">utilizador</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a><span class="o">//</span><span class="n">T</span><span class="p">:</span><span class="n">nn</span>       <span class="n">Tempo</span> <span class="n">de</span> <span class="n">execução</span> <span class="n">em</span> <span class="n">segund</span> <span class="n">os</span><span class="p">:</span> <span class="n">Tempo</span> <span class="n">máximo</span> <span class="n">permitido</span> <span class="n">para</span> <span class="n">a</span> <span class="n">execução</span> <span class="n">de</span> <span class="n">um</span> <span class="n">script</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a><span class="o">//</span><span class="n">X</span>          <span class="n">Executar</span> <span class="n">um</span> <span class="n">script</span> <span class="n">no</span> <span class="n">depurador</span>
+</code></pre></div></td></tr></table></div>
+<p>O argumento <em>//nologo</em> suprime a exibição do banner do wsh:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>C:\&gt;cscript //nologo coucou.vbs
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>coucou
+</code></pre></div></td></tr></table></div>
+<p><span id="refheading1871532734444" name="refheading1871532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044781" name="toc535044781" class="odt-bookmark-anchor"></span></p>
+<h2 id="23-a-forma-de-um-script-wsh">2.3. <span style="color: #4f81bd">A forma de um script WSH</span></h2>
+<p>Acabámos de ver um primeiro script: <em>coucou.vbs</em></p>
+<p><img src="images/10000000000000AD00000019ADCAAFD4.png" width="173" height="25" style="width:4.577cm;height:0.661cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000AD00000019ADCAAFD4.png" /></p>
+<p>Indicámos que o sufixo <em>.vbs</em> do ficheiro designava um script <em>vbscript</em>. Não se trata de uma obrigação. Poderíamos ter colocado o script num ficheiro com o sufixo <em>.wsf</em>, na seguinte forma mais complexa:</p>
+<p><img src="images/10000000000000EC000000445ACF69C7.png" width="236" height="68" style="width:6.244cm;height:1.799cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000EC000000445ACF69C7.png" /></p>
+<p>A execução deste script resulta no seguinte:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>C:\&gt;cscript //nologo coucou2.wsf
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>coucou
+</code></pre></div></td></tr></table></div>
+<p>Um script WSH pode misturar linguagens:</p>
+<p><img src="images/1000000000000149000000C80D41B3C1.png" width="329" height="200" style="width:8.705cm;height:5.292cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000149000000C80D41B3C1.png" /></p>
+<p>A execução deste script resulta no seguinte:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span>
+<span class="normal"><a href="#__codelineno-6-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>C:\&gt;cscript //nologo coucou3.wsf
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>coucou (vbscript)
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>coucou (javascript)
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>coucou (perlscript)
+</code></pre></div></td></tr></table></div>
+<p>Retemos os seguintes pontos:</p>
+<ol>
+  <li>O contentor WSH não está associado a nenhuma linguagem. Um script wsh pode misturar linguagens num ficheiro com a extensão .wsf
+  </li>
+  <li>O script é, então, delimitado pelas balizas &lt;job id=&quot;...&quot;&gt; ... &lt;/job&gt;
+  </li>
+  <li>No interior da aplicação (=job), as linguagens utilizadas pelas diferentes partes do código são delimitadas por &lt;script language=&quot;....&quot;&gt; .... &lt;/script&gt;
+  </li>
+  <li>Esta linguagem de marcação tem um nome: XML, que significa eXtended Markup Language. A XML não define quaisquer balizas, mas sim regras de disposição das balizas. Assim, neste caso, deveríamos dizer que a linguagem de marcação utilizada num script wsh segue a norma XML.
+  </li>
+</ol>
+
+<p>Posteriormente, utilizaremos exclusivamente VBScript em ficheiros .vbs.</p>
+<p><span id="refheading1871732734444" name="refheading1871732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044782" name="toc535044782" class="odt-bookmark-anchor"></span></p>
+<h2 id="24-o-objeto-wscript">2.4. <span style="color: #4f81bd">O objeto WSCRIPT</span></h2>
+<p>O contentor WSH disponibiliza aos scripts que executa um objeto denominado <em>wscript</em>. Um objeto possui <strong>propriedades</strong> e <strong>métodos</strong>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000252000000DFD101E0DF.png" width="297" height="112" style="display:inline-block; margin:4px;width:7.858cm;height:2.951cm;" class="odt-zoomable" data-zoom-src="images/1000000000000252000000DFD101E0DF.png" /></td></tr></table>
+
+<p>Um objeto <em>Obj</em> possui propriedades <em>Pi</em> que definem o seu estado. Assim, um objeto <em>thermomètre</em> pode ter uma propriedade <em>température</em>. Esta propriedade é um dos aspetos do estado do termómetro. Outro aspeto poderia ser a temperatura máxima <em>Tmax</em> que ele consegue suportar.</p>
+<p>O objeto <em>Obj</em> pode ter métodos <em>Mj</em> que permitem que agentes externos:</p>
+<ul>
+  <li>conhecer o seu estado
+  </li>
+  <li>alterar o seu estado
+  </li>
+</ul>
+
+<p>Assim, o nosso termómetro, se for eletrónico, poderia ter um método <em>allumer</em> que o ligasse, outro <em>éteindre</em> que o desligasse e outro <em>afficher</em> que exibisse a temperatura de equilíbrio assim que esta fosse atingida. Em termos de programação, um método é uma função que pode aceitar argumentos e devolver resultados.</p>
+<p>Em VBScript, as propriedades Pi de um objeto Obj são designadas por <em>Obj.Pi</em> e os métodos Mj são designados por <em>Obj.Mj</em>. O objeto wscript de WSH é um objeto importante pelos métodos que disponibiliza aos scripts. Assim, o seu método <em>echo</em> permite exibir uma mensagem. A sintaxe deste método é a seguinte:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>wscript.echo arg1, arg2, ..., argn
+</code></pre></div>
+<p>Os valores dos argumentos <em>argi</em> são então apresentados numa janela (execução via wscript) ou no ecrã (execução via cscript no DOS).</p>
+<p><span id="refheading1871932734444" name="refheading1871932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044783" name="toc535044783" class="odt-bookmark-anchor"></span></p>
+<h2 id="25-o-conteiner-internet-explorer">2.5. <span style="color: #4f81bd">O contêiner Internet Explorer</span></h2>
+<p>Referimos anteriormente que o Internet Explorer pode funcionar como um contentor para um script VBScript. Vamos demonstrá-lo com um exemplo simples. Segue-se uma página HTML (<strong>HyperText</strong> Markup Language) denominada <em>coucou2.htm</em> que não contém nenhum script VBScript.</p>
+<p>21</p>
+<p><img src="images/100000000000014400000074F8C78C12.png" width="324" height="116" style="width:8.573cm;height:3.069cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000014400000074F8C78C12.png" /></p>
+<p>O seu carregamento direto pelo Internet Explorer (<em>Fichier/Ouvrir</em>) apresenta os seguintes resultados:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000038F00000188C838B150.png" width="456" height="196" style="display:inline-block; margin:4px;width:12.053cm;height:5.186cm;" class="odt-zoomable" data-zoom-src="images/100000000000038F00000188C838B150.png" /></td></tr></table>
+
+<p>O conteúdo do ficheiro <em>coucou2.htm</em> mostra-nos que o HTML é uma linguagem de marcação. Conhecer a linguagem HTML é conhecer estas balizas. Estas têm como principal objetivo indicar ao navegador como apresentar um documento. O HTML não segue exatamente a norma XML, mas está próximo dela.</p>
+<p>No <em>coucou2.htm</em>, há duas informações a apresentar, identificadas como 1 e 2. Também as apresentámos na visualização que foi feita. Foi a baliza <em>&lt;title&gt;...&lt;/title&gt;</em> que fez com que a informação 1 fosse colocada na barra de título do navegador e a baliza <em>&lt;body&gt;..&lt;/body&gt;</em> que fez com que a informação 2 fosse colocada na área do documento do navegador.</p>
+<p>Não aprofundaremos mais a análise da linguagem HTML. Vamos modificar o ficheiro <em>coucou2.htm</em>, introduzindo-lhe um script VBScript, e renomeá-lo agora para <em>coucou1.htm</em>:</p>
+<p><img src="images/1000000000000289000000920A3BF436.png" width="604" height="136" style="width:15.981cm;height:3.598cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000289000000920A3BF436.png" /></p>
+<p>O script VBScript foi colocado na baliza <em>&lt;head&gt;...&lt;/head&gt;</em>. Poderia ter sido colocado noutro local. Exibe «coucou» no carregamento inicial da página. Neste caso, o navegador tem de ser o Internet Explorer, pois só este navegador é, por predefinição, um contentor para scripts VBScript. A exibição obtida é então a seguinte:</p>
+<p><img src="images/10000000000000C2000000765F603384.png" width="194" height="118" style="width:5.133cm;height:3.122cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000C2000000765F603384.png" /></p>
+<p>seguido da apresentação normal da página:</p>
+<p><img src="images/10000000000001B80000009CC27983F3.png" width="440" height="156" style="width:11.642cm;height:4.128cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001B80000009CC27983F3.png" /></p>
+<p>O script executado foi o seguinte:</p>
+<p><img src="images/10000000000000D70000002DC732857C.png" width="215" height="45" style="width:5.689cm;height:1.191cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000D70000002DC732857C.png" /></p>
+<p>Enquanto o contentor WSH disponibilizava ao script um objeto denominado <em>wscript</em>, que permitia efetuar exibições com o seu método <em>echo</em>, aqui o IE disponibiliza ao script um objeto <em>window</em> que permite efetuar exibições com o método <em>alert</em>. Assim, para exibir «coucou», escreve-se <em>wscript.echo «coucou»</em> em WSH e <em>window.alert «coucou»</em> em IE. Também é possível demonstrar aqui que, na verdade, é possível utilizar várias linguagens no contentor IE. Retomamos o exemplo já apresentado em WSH no seio de uma página <em>coucou3.htm</em>:</p>
+<p><img src="images/10000000000002A40000011AA4BEDFB1.png" width="604" height="252" style="width:15.981cm;height:6.668cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002A40000011AA4BEDFB1.png" /></p>
+<p>Ao carregar esta página através do IE, são exibidas, em primeiro lugar, três janelas de informação:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000C200000077F09A77D4.png" width="194" height="119" style="display:inline-block; margin:4px;width:5.133cm;height:3.149cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C200000077F09A77D4.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000C100000076C652CBA1.png" width="193" height="118" style="display:inline-block; margin:4px;width:5.106cm;height:3.122cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C100000076C652CBA1.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000C100000075460B483D.png" width="193" height="117" style="display:inline-block; margin:4px;width:5.106cm;height:3.096cm;" class="odt-zoomable" data-zoom-src="images/10000000000000C100000075460B483D.png" /></td></tr></table>
+
+<p>antes de apresentar a página final:</p>
+<p><img src="images/10000000000001F90000005B68D2F44C.png" width="505" height="91" style="width:13.361cm;height:2.408cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001F90000005B68D2F44C.png" /></p>
+<p><span id="refheading1872132734444" name="refheading1872132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044784" name="toc535044784" class="odt-bookmark-anchor"></span></p>
+<h2 id="26-a-ajuda-do-wsh">2.6. <span style="color: #4f81bd">A ajuda do WSH</span></h2>
+<p>WSH inclui um sistema de ajuda que se encontra normalmente na pasta «C:\Program Files\Microsoft Windows Script\ScriptDocs». Para a versão 5.6 do WSH, o ficheiro de ajuda chama-se «SCRIPT56.CHM». Basta clicar duas vezes neste ficheiro para aceder à ajuda. Pode ser prático ter um atalho no ambiente de trabalho.</p>
+<p>Depois de iniciado, aparece algo semelhante ao seguinte:</p>
+<p><img src="images/10000000000000F1000000B609492925.png" width="241" height="182" style="width:6.376cm;height:4.815cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000F1000000B609492925.png" /></p>
+<p>Aqui encontra-se a ajuda do contentor WSH, mas também a ajuda para as linguagens VBScript e JavaScript. Trata-se de uma ferramenta indispensável tanto para o principiante como para o programador experiente. Existem várias formas de trabalhar com esta ajuda:</p>
+<ul>
+  <li>não sabemos bem o que procuramos. Queremos simplesmente descobrir o que está disponível. A secção <i>Sommaire </i>acima pode então ser utilizada. Podemos, por exemplo, ver o que está disponível para VBScript:
+  </li>
+</ul>
+
+<p><img src="images/10000000000001DA0000020FBC4A7ED8.png" width="474" height="527" style="width:12.541cm;height:13.944cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001DA0000020FBC4A7ED8.png" /></p>
+<p>Na ajuda do VBscript, irá descobrir muitas informações que não constam neste documento.</p>
+<ul>
+  <li>Pode procurar algo específico, por exemplo, a forma de utilizar a função <i>msgbox </i>do VBscript. Nesse caso, utilize o separador <i>Rechercher</i>:
+  </li>
+</ul>
+
+<p><img src="images/10000000000000EA00000156DCCA294C.png" width="234" height="342" style="width:6.191cm;height:9.049cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000EA00000156DCCA294C.png" /></p>
+<p>A ajuda apresenta todos os tópicos relacionados com a palavra pesquisada. Em geral, os primeiros tópicos sugeridos são os mais relevantes. É o que acontece aqui, em que o primeiro tópico sugerido é o correto. Basta clicar duas vezes nele para aceder à informação desse tópico:</p>
+<p><img src="images/10000000000002FC000000C168A18C2C.png" width="604" height="153" style="width:15.981cm;height:4.048cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002FC000000C168A18C2C.png" /></p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Este curso-tutorial escrito por <strong>Serge Tahé</strong> é disponibilizado ao público de acordo com os termos da
+        <em>Licença Creative Commons Atribuição – Sem uso comercial –
+        Partilha nas mesmas condições 3.0 não adaptada</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

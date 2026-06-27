@@ -12,13 +12,13 @@
         <meta name="author" content="Serge Tahé">
       
       
-        <link rel="canonical" href="https://stahe.github.io/pt-vbscript-janv-2002/funcoes-e-procedimentos.html">
+        <link rel="canonical" href="https://stahe.github.io/pt-vbscript-janv-2002/as-funcoes-e-procedimentos.html">
       
       
-        <link rel="prev" href="tratamento-de-erros.html">
+        <link rel="prev" href="gestao-de-erros.html">
       
       
-        <link rel="next" href="ficheiros-de-texto.html">
+        <link rel="next" href="os-ficheiros-de-texto.html">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>5. Funções e procedimentos - Introdução ao VBScript</title>
+        <title>5. As funções e procedimentos - Introdução ao VBScript</title>
       
     
     
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -92,7 +94,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#5-funcoes-e-procedimentos" class="md-skip">
+        <a href="#5-as-funcoes-e-procedimentos" class="md-skip">
           Skip to content
         </a>
       
@@ -128,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              5. Funções e procedimentos
+              5. As funções e procedimentos
             
           </span>
         </div>
@@ -330,14 +332,14 @@
   
   
     <li class="md-nav__item">
-      <a href="contextos-de-execucao-do-vbscript.html" class="md-nav__link">
+      <a href="os-contextos-de-execucao-do-vbscript.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    2. Contextos de execução do VBSCRIPT
+    2. Os contextos de execução do VBSCRIPT
   
 
     
@@ -357,14 +359,14 @@
   
   
     <li class="md-nav__item">
-      <a href="nocoes-basicas-de-programacao-em-vbscript.html" class="md-nav__link">
+      <a href="nocoes-basicas-de-programacao-vbscript.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Noções básicas de programação em VBScript
+    3. Noções básicas de programação VBSCRIPT
   
 
     
@@ -384,14 +386,14 @@
   
   
     <li class="md-nav__item">
-      <a href="tratamento-de-erros.html" class="md-nav__link">
+      <a href="gestao-de-erros.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. Tratamento de erros
+    4. Gestão de erros
   
 
     
@@ -427,7 +429,7 @@
   <span class="md-ellipsis">
     
   
-    5. Funções e procedimentos
+    5. As funções e procedimentos
   
 
     
@@ -438,14 +440,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="funcoes-e-procedimentos.html" class="md-nav__link md-nav__link--active">
+      <a href="as-funcoes-e-procedimentos.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    5. Funções e procedimentos
+    5. As funções e procedimentos
   
 
     
@@ -471,10 +473,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#51-funcoes-predefinidas-do-vbscript" class="md-nav__link">
+  <a href="#51-as-funcoes-predefinidas-do-vbscript" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.1. Funções predefinidas do VBScript
+        5.1. As funções predefinidas do VBScript
       
     </span>
   </a>
@@ -493,15 +495,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#53-funcoes-e-procedimentos-vbscript" class="md-nav__link">
+  <a href="#53-as-funcoes-e-procedimentos-do-vbscript" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.3. Funções e procedimentos VBScript
+        5.3. As funções e procedimentos do VBScript
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="5.3. Funções e procedimentos VBScript">
+    <nav class="md-nav" aria-label="5.3. As funções e procedimentos do VBScript">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -516,10 +518,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#532-modos-de-passagem-de-parametros-para-uma-funcao-ou-procedimento" class="md-nav__link">
+  <a href="#532-modos-de-passagem-de-parametros-de-uma-funcao-ou-procedimento" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.3.2. Modos de passagem de parâmetros para uma função ou procedimento
+        5.3.2. Modos de passagem de parâmetros de uma função ou procedimento
       
     </span>
   </a>
@@ -527,10 +529,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#533-sintaxe-para-chamar-funcoes-e-procedimentos" class="md-nav__link">
+  <a href="#533-sintaxe-de-chamada-de-funcoes-e-procedimentos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.3.3. Sintaxe para chamar funções e procedimentos
+        5.3.3. Sintaxe de chamada de funções e procedimentos
       
     </span>
   </a>
@@ -549,10 +551,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#535-parametro-de-saida-ou-resultado-da-funcao" class="md-nav__link">
+  <a href="#535-parametro-de-saida-ou-resultado-de-uma-funcao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.3.5. Parâmetro de saída ou resultado da função
+        5.3.5. Parâmetro de saída ou resultado de uma função
       
     </span>
   </a>
@@ -565,10 +567,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#54-o-programa-vbscript-para-ordenar-valores" class="md-nav__link">
+  <a href="#54-o-programa-vbscript-de-ordenacao-de-valores" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.4. O programa VBScript para ordenar valores
+        5.4. O programa VBScript de ordenação de valores
       
     </span>
   </a>
@@ -576,10 +578,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#55-o-programa-tax-em-formato-modular" class="md-nav__link">
+  <a href="#55-o-programa-impots-na-forma-modular" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.5. O programa TAX em formato modular
+        5.5. O programa IMPOTS na forma modular
       
     </span>
   </a>
@@ -601,14 +603,14 @@
   
   
     <li class="md-nav__item">
-      <a href="ficheiros-de-texto.html" class="md-nav__link">
+      <a href="os-ficheiros-de-texto.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    6. Ficheiros de texto
+    6. Os ficheiros de texto
   
 
     
@@ -638,42 +640,42 @@
 
 
 
-<p><a id="refheading1878332734444"></a>
-<a id="toc535044815"></a></p>
-<h1 id="5-funcoes-e-procedimentos">5. <span style="color: #365f91">Funções e procedimentos</span></h1>
-<p><a id="refheading1878532734444"></a>
-<a id="toc535044816"></a></p>
-<h2 id="51-funcoes-predefinidas-do-vbscript">5.1. <span style="color: #4f81bd">Funções predefinidas do VBScript</span></h2>
-<p>A riqueza de uma linguagem deriva em grande parte da sua biblioteca de funções, uma vez que estas funções podem ser encapsuladas em objetos sob o nome de métodos. A este respeito, o VBScript pode ser considerado bastante limitado.</p>
-<p>A tabela seguinte lista as funções do VBScript fora dos objetos. Não entraremos em detalhes sobre elas. Os seus nomes indicam geralmente a sua finalidade. Os leitores devem consultar a documentação para obter detalhes sobre uma função específica.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Abs</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Array</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Asc</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Atn</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">CBool</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">CByte</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">CCur</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">CDate</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">CDbl</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Chr</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">CInt</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">CLng</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Conversões</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Cos</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">CreateObject</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">CSng</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Date</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">DateAdd</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">DateDiff</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">DatePart</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">DataSerial</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Valor da data</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Dia</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Matemática derivada</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Avaliação</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Exp</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Filtro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Formato de moeda</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Formato de data e hora</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Formato numérico</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Formato de percentagem</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">GetLocale</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">GetObject</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">ObterReferência</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Hex</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Hora</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Caixa de Entrada</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">InStr</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">InStrRev</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Int, Fixs</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">IsArray</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">IsDate</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">IsEmpty</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">IsNull</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">É numérico</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">ÉObjeto</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Juntar</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">LBound</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">LCase</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Esquerda</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Len</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">CarregarImagem</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Log</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">LTrim; RTrim; e Trims</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Matemática</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Mid</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Minuto</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Mês</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Nome do mês</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Caixa de mensagem</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Agora</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Out</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Substituir</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">RGB</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Direita</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Rnd</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Redondo</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">ScriptEngine</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Versão da compilação do ScriptEngine</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Versão principal do ScriptEngine</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">ScriptEngineMinorVersion</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Segundo</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">SetLocale</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Sgn</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Pecado</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Espaço</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Divisão</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Sqr</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">StrComp</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">String</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Tan</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Time</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Timer</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">TimeSerial</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">TimeValue</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Nome do tipo</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">LimiteSuperior</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Maiúsculas</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">VarType</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Dia da semana</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Nome do dia da semana</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">Ano</div></td></tr></table>
+<p><span id="refheading1878332734444" name="refheading1878332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044815" name="toc535044815" class="odt-bookmark-anchor"></span></p>
+<h1 id="5-as-funcoes-e-procedimentos">5. <span style="color: #365f91">As funções e procedimentos</span></h1>
+<p><span id="refheading1878532734444" name="refheading1878532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044816" name="toc535044816" class="odt-bookmark-anchor"></span></p>
+<h2 id="51-as-funcoes-predefinidas-do-vbscript">5.1. <span style="color: #4f81bd">As funções predefinidas do VBScript</span></h2>
+<p>A riqueza de uma linguagem deriva, em grande parte, da sua biblioteca de funções, podendo estas ser encapsuladas em objetos sob o nome de métodos. Nesta perspetiva, pode considerar-se que o VBScript é bastante limitado.</p>
+<p>A tabela seguinte define as funções do VBScript fora dos objetos. Não as iremos detalhar. O seu nome é, geralmente, uma indicação da sua função. O leitor deverá consultar a documentação para obter detalhes sobre uma função específica.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Abs</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Array</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Asc</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Atn</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CBool</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CByte</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CCur</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CDate</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CDbl</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Chr</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CInt</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CLng</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Conversões</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Cos</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CreateObject</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">CSng</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Data</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">DateAdd</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">DateDiff</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">DatePart</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">DateSerial</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">DateValue</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Dia</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Matemática derivada</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Avaliação</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Exp</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Filtro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">FormatCurrency</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">FormatDateTime</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">FormatNumber</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">FormatPercent</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">GetLocale</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">GetObject</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">GetRef</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Hex</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Hora</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">InputBox</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">InStr</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">InStrRev</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Int, Fixs</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">IsArray</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">IsDate</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">IsEmpty</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">IsNull</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">IsNumeric</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">IsObject</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Juntar</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">LBound</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">LCase</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Esquerda</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Len</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">LoadPicture</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Log</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">LTrim; RTrim; e acabamentos</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Matemática</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Meio</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Minuto</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Mês</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">MonthName</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">MsgBox</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Agora</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Out</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Substituir</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">RGB</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Direita</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Rnd</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Redondo</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ScriptEngine</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ScriptEngineBuildVersion</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ScriptEngineMajorVersion</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">ScriptEngineMinorVersion</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Segundo</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">SetLocale</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Assinatura</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Sin</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Espaço</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Split</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Sqr</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">StrComp</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">String</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Castanho-claro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Time</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Temporizador</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">TimeSerial</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">TimeValue</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">TypeName</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">UBound</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">UCase</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">VarType</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Dia da semana</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">WeekdayName</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Ano</div></td></tr></table>
 
-<p><a id="refheading1878732734444"></a>
-<a id="toc535044817"></a></p>
+<p><span id="refheading1878732734444" name="refheading1878732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044817" name="toc535044817" class="odt-bookmark-anchor"></span></p>
 <h2 id="52-programacao-modular">5.2. <span style="color: #4f81bd">Programação modular</span></h2>
-<p>Descrever a solução programada para um problema significa descrever a sequência de operações básicas que podem ser executadas pelo computador e que são capazes de resolver o problema. Dependendo da linguagem de programação, estas operações básicas variam em complexidade. Exemplos incluem:</p>
+<p>Descrever a solução programada de um problema significa descrever a sequência de ações elementares que podem ser executadas pelo computador e que são capazes de resolver o problema. Dependendo das linguagens, estas operações elementares são mais ou menos sofisticadas. Encontram-se, por exemplo:</p>
 <ul>
-  <li>ler dados do teclado ou do disco         
+  <li>ler um dado proveniente do teclado ou do disco         
   </li>
-  <li>escrever dados no ecrã, numa impressora, num disco, etc.
+  <li>gravar dados no ecrã, numa impressora, num disco, etc.
   </li>
   <li>calcular expressões
   </li>
-  <li>navegar por um ficheiro
+  <li>navegar num ficheiro
   </li>
   <li>...
   </li>
 </ul>
 
-<p>Descrever um problema complexo pode exigir vários milhares destas instruções básicas ou mais. Por isso, é muito difícil para a mente humana compreender o panorama geral de um programa. Confrontados com esta dificuldade em compreender o problema como um todo, dividimo-lo em subproblemas que são mais fáceis de resolver. Considere o seguinte problema: Ordenar uma lista de valores numéricos introduzidos através do teclado e apresentar a lista ordenada no ecrã.</p>
-<p>Podemos inicialmente descrever a solução da seguinte forma:</p>
+<p>Descrever um problema complexo pode exigir vários milhares destas instruções elementares e até mais. Torna-se, então, muito difícil para a mente humana ter uma visão global de um programa. Perante esta dificuldade em compreender o problema na sua totalidade, este é então decomposto em subproblemas mais simples de resolver. Consideremos o seguinte problema: ordenar uma lista de valores numéricos introduzidos pelo teclado e apresentar a lista ordenada no ecrã.</p>
+<p>Em primeiro lugar, podemos descrever a solução da seguinte forma:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>  début
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        lire les valeurs et les mettre dans un tableau T
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        trier le tableau T
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        écrire les valeurs triées du tableau T à l&#39;écran
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  fin
 </code></pre></div>
-<p>Dividimos o problema em 3 subproblemas, que são mais fáceis de resolver. A notação algorítmica é frequentemente mais formalizada do que a anterior, e o algoritmo seria escrito da seguinte forma:</p>
+<p>O problema foi dividido em três subproblemas, mais simples de resolver. A escrita algorítmica é frequentemente mais formalizada do que a anterior e o algoritmo será escrito da seguinte forma:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>   début
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>         lire_tableau(T)
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>         trier_tableau(T)
@@ -685,38 +687,38 @@
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    . trier_tableau(T)
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    . écrire_tableau(T)
 </code></pre></div>
-<p>são operações não elementares que, por sua vez, devem ser descritas por operações elementares. Isto é feito no que se denomina módulos. Os dados T são denominados parâmetros do módulo. Trata-se de informação que o programa chamador passa para o módulo chamado (parâmetro de entrada) ou recebe do módulo chamado (parâmetro de saída). Os parâmetros de um módulo são, portanto, a informação trocada entre o programa chamador e o módulo chamado.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">módulo <i>read_array(T)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000017E0000008A7F5CD177.png" width="191" height="69" style="display:inline-block; margin:4px;width:5.054cm;height:1.826cm;" class="odt-zoomable" data-zoom-src="images/100000000000017E0000008A7F5CD177.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">módulo <i>sort_array(T)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000014F000000D8414BA015.png" width="168" height="108" style="display:inline-block; margin:4px;width:4.433cm;height:2.858cm;" class="odt-zoomable" data-zoom-src="images/100000000000014F000000D8414BA015.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">módulo <i>read_array(T)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000200000000AD49850B97.png" width="256" height="87" style="display:inline-block; margin:4px;width:6.773cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/1000000000000200000000AD49850B97.png" /></td></tr></table>
+<p>são operações não elementares que, por sua vez, têm de ser descritas por operações elementares. Isto é feito no que se denomina módulos. O dado T é designado por parâmetro do módulo. Trata-se de uma informação que o programa chamador passa ao módulo chamado (parâmetro de entrada) ou recebe do módulo chamado (parâmetro de saída). Os parâmetros de um módulo são, portanto, as informações que são trocadas entre o programa chamador e o módulo chamado.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">módulo <i>lire_tableau(T)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000017E0000008A7F5CD177.png" width="191" height="69" style="display:inline-block; margin:4px;width:5.054cm;height:1.826cm;" class="odt-zoomable" data-zoom-src="images/100000000000017E0000008A7F5CD177.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">módulo <i>trier_tableau(T)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014F000000D8414BA015.png" width="168" height="108" style="display:inline-block; margin:4px;width:4.433cm;height:2.858cm;" class="odt-zoomable" data-zoom-src="images/100000000000014F000000D8414BA015.png" /></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">módulo <i>écrire_tableau(T)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000200000000AD49850B97.png" width="256" height="87" style="display:inline-block; margin:4px;width:6.773cm;height:2.29cm;" class="odt-zoomable" data-zoom-src="images/1000000000000200000000AD49850B97.png" /></td></tr></table>
 
-<p>O módulo <em>read_array(T)</em> pode ser descrito da seguinte forma:</p>
+<p>O módulo <em>lire_tableau(T)</em> poderia ser descrito da seguinte forma:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">début</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    écrire &quot;Tapez la suite de valeurs à trier sous la forme val1 val2 ... : &quot;</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    lire </span><span style="font-style:italic">valeurs</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    construire tableau </span><span style="font-style:italic">T</span><span style="color:#000000"> à partir de la chaîne </span><span style="font-style:italic">valeurs</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    lire <span style="font-style:italic">valeurs</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    construire tableau <span style="font-style:italic">T</span> à partir de la chaîne <span style="font-style:italic">valeurs</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">fin</span></span>
 </code></pre></div>
 
-<p>Aqui, descrevemos de forma exaustiva o módulo <em>read_array</em>. De facto, as três ações necessárias têm uma tradução imediata para VBScript. A última exigirá a utilização da função Split. Se o VBScript não dispusesse desta função, a ação 3 teria, por sua vez, de ser dividida em ações elementares com um equivalente imediato em VBScript.</p>
-<p>O módulo <em>write_array(T)</em> poderia ser descrito da seguinte forma:</p>
+<p>Aqui, descrevemos de forma exaustiva o módulo <em>lire_tableau</em>. Com efeito, as três ações necessárias têm uma tradução imediata para VBScript. A última exigirá a utilização da função split. Se o VBScript não dispusesse desta função, a ação 3 teria, por sua vez, de ser decomposta em ações elementares com um equivalente imediato em VBScript.</p>
+<p>O módulo écrire_tableau<em>(T)</em> poderia ser descrito da seguinte forma:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">début</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    construire chaîne </span><span style="font-style:italic">texte</span><span style="color:#000000"> &quot;valeur1,valeur2,....&quot; à partir du tableau </span><span style="font-style:italic">T</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    écrire </span><span style="font-style:italic">texte</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    construire chaîne <span style="font-style:italic">texte</span> &quot;valeur1,valeur2,....&quot; à partir du tableau <span style="font-style:italic">T</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    écrire <span style="font-style:italic">texte</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">fin</span></span>
 </code></pre></div>
 
-<p>O módulo <em>write_array(T)</em> poderia ser descrito da seguinte forma (assumindo que os índices dos elementos de T começam em 0):</p>
+<p>O módulo écrire_tableau<em>(T)</em> poderia ser descrito da seguinte forma (supondo que os índices dos elementos de T começam em 0):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>début
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>      N&lt;-- indice dernier élément du tableau T
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>      pour IFIN variant de N à 1
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>      faire
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>          //on recherche l&#39;indice IMAX du plus gd élément de T
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>          // IFIN est l&#39;indice du dernier élément de T
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>           //procura-se o índice IMAX do maior elemento de T
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>           // IFIN é o índice do último elemento de T
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>          chercher_max(T, IFIN, IMAX) 
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>          // on échange l&#39;élément le plus grand de T avec le dernier élément de T
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>           // troca-se o maior elemento de T pelo último elemento de T
 <a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
 <a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>          échanger (T, IMAX, IFIN)
 <a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
@@ -725,214 +727,212 @@
 </code></pre></div>
 <p>Aqui, o algoritmo volta a utilizar ações não elementares:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000"> . </span><span style="font-style:italic">chercher_max(T, IFIN, IMAX)</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000"> . </span><span style="font-style:italic">échanger(T, IMAX, IFIN)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> . <span style="font-style:italic">chercher_max(T, IFIN, IMAX)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"> . <span style="font-style:italic">échanger(T, IMAX, IFIN)</span></span></span>
 </code></pre></div>
 
-<p><em>find_max(T, IFIN, IMAX)</em> devolve o índice IMAX do maior elemento da matriz T cujo último elemento tem o índice IFIN.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000011B000000CB24BEC5B9.png" width="142" height="102" style="display:inline-block; margin:4px;width:3.745cm;height:2.686cm;" class="odt-zoomable" data-zoom-src="images/100000000000011B000000CB24BEC5B9.png" /></td></tr></table>
+<p><em>chercher_max(T, IFIN, IMAX)</em> define o índice IMAX do elemento maior da tabela T, cujo índice do último elemento é  IFIN.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000011B000000CB24BEC5B9.png" width="142" height="102" style="display:inline-block; margin:4px;width:3.745cm;height:2.686cm;" class="odt-zoomable" data-zoom-src="images/100000000000011B000000CB24BEC5B9.png" /></td></tr></table>
 
-<p><em>swap(T, IMAX, IFIN)</em> troca dois elementos da matriz T, os que se encontram nos índices IMAX e IFIN.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000001B9000000C5DC6E1A6D.png" width="221" height="99" style="display:inline-block; margin:4px;width:5.835cm;height:2.607cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B9000000C5DC6E1A6D.png" /></td></tr></table>
+<p><em>trocar(T, IMAX, IFIN)</em> troca dois elementos da matriz T, os de índice IMAX e IFIN.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001B9000000C5DC6E1A6D.png" width="221" height="99" style="display:inline-block; margin:4px;width:5.835cm;height:2.607cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B9000000C5DC6E1A6D.png" /></td></tr></table>
 
-<p>Devemos, portanto, descrever as novas operações não elementares.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">módulo <i>find_max(A, IFIN, IMAX)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>   começar
+<p>É, portanto, necessário descrever as novas operações não elementares.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">módulo <i>chercher_max(A, IFIN, IMAX)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>   début
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>        IMAX&lt;--0
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        para i variando de 1 a IFIN
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        fazer
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>           se T[i] &gt; T[IMAX], então
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>             iniciar
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        pour i variant de 1 à IFIN
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        faire
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>           si T[i]&gt;T[IMAX] alors 
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>             début
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>                IMAX&lt;--i
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>             fim
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        fim
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    fim
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>             fin
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        finfaire
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    fin
 </code></pre></div>
-</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">módulo <i>de troca(T IMAX, IFIN)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>  início
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">módulo <i>de troca (T IMAX, IFIN)</i></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>  début
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>       temp&lt;----T[IMAX]
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>       T[IMAX]&lt;---T[IFIN]
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>       T[IFIN]&lt;---temp
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  fim
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  fin
 </code></pre></div>
 </div></td></tr></table>
 
-<p>O problema inicial foi descrito na íntegra utilizando operações básicas do VBScript e pode, portanto, ser agora traduzido para esta linguagem. Note-se que as operações básicas podem diferir de uma linguagem para outra e, por isso, a análise de um problema deve, em algum momento, ter em conta a linguagem de programação utilizada. Um objeto que existe numa linguagem pode não existir noutra, alterando assim o algoritmo utilizado. Assim, se uma linguagem tivesse uma função de ordenação, seria absurdo não a utilizar aqui.</p>
-<p>O princípio aqui aplicado é conhecido como análise top-down. Se delinearmos a estrutura da solução, temos o seguinte:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003410000012DD84E7EB3.png" width="417" height="151" style="display:inline-block; margin:4px;width:11.021cm;height:3.983cm;" class="odt-zoomable" data-zoom-src="images/10000000000003410000012DD84E7EB3.png" /></td></tr></table>
+<p>O problema inicial foi descrito na íntegra utilizando operações elementares do VBScript, podendo agora ser traduzido para esta linguagem. Note-se que as ações elementares podem diferir de uma linguagem para outra e que, por isso, a análise de um problema deve, a certa altura, ter em conta a linguagem de programação utilizada. Um objeto que existe numa linguagem pode não existir noutra, o que altera o algoritmo utilizado. Assim, se uma linguagem tivesse uma função de ordenação, seria absurdo não a utilizar neste caso.</p>
+<p>O princípio aqui aplicado é o chamado  da análise descendente. Se representarmos a estrutura da solução, temos o seguinte:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003410000012DD84E7EB3.png" width="417" height="151" style="display:inline-block; margin:4px;width:11.021cm;height:3.983cm;" class="odt-zoomable" data-zoom-src="images/10000000000003410000012DD84E7EB3.png" /></td></tr></table>
 
 <p>Temos uma estrutura em árvore.</p>
-<p><a id="refheading1878932734444"></a>
-<a id="toc535044818"></a></p>
-<h2 id="53-funcoes-e-procedimentos-vbscript">5.3. <span style="color: #4f81bd">Funções e procedimentos VBScript</span></h2>
-<p>Depois de realizada a análise modular, o programador pode traduzir os módulos do seu algoritmo em <em>funções</em> ou <em>procedimentos</em> VBScript. Tanto <em>as funções</em> como <em>os procedimentos</em> aceitam parâmetros de entrada/saída, mas uma <em>função</em> devolve um resultado que permite a sua utilização em expressões, ao passo que um <em>procedimento</em> não o faz.</p>
-<p><a id="refheading1879132734444"></a>
-<a id="toc535044819"></a></p>
+<p><span id="refheading1878932734444" name="refheading1878932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044818" name="toc535044818" class="odt-bookmark-anchor"></span></p>
+<h2 id="53-as-funcoes-e-procedimentos-do-vbscript">5.3. <span style="color: #4f81bd">As funções e procedimentos do VBScript</span></h2>
+<p>Uma vez realizada a análise modular, o programador pode traduzir os módulos do seu algoritmo para VBScript, como <em>fonctions</em> ou <em>procédures</em>. Tanto o <em>fonctions</em> como o <em>procédures</em> aceitam parâmetros de entrada/saída, mas o <em>fonction</em> devolve um resultado que permite a sua utilização em expressões, enquanto o <em>procédure</em> não o faz.</p>
+<p><span id="refheading1879132734444" name="refheading1879132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044819" name="toc535044819" class="odt-bookmark-anchor"></span></p>
 <h3 id="531-declaracao-de-funcoes-e-procedimentos-vbscript">5.3.1. <span style="color: #4f81bd">Declaração de funções e procedimentos VBScript</span></h3>
 <p>A declaração de um procedimento VBScript é a seguinte </p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">sub</span><span class="w"> </span><span class="nf">nomProc</span><span class="err">édure([Byref/Byval] param1, [Byref/Byval] param2, ...)</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">instructions</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">end</span><span class="w"> </span><span class="k">sub</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sub nomProcédure([Byref/Byval] param1, [Byref/Byval] param2, ...)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    instructions
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>end sub
 </code></pre></div>
-<p>e o de uma função </p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">function</span><span class="w"> </span><span class="nf">nomFonction</span><span class="p">(</span><span class="err">[Byref/Byval] param1, [Byref/Byval] param2, ...)</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">instructions</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">end</span><span class="w"> </span><span class="k">sub</span>
+<p>e a de uma função </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">nomFonction</span><span class="p">([</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">param1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">param2</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="nx">instructions</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nx">end</span><span class="w"> </span><span class="nx">sub</span>
 </code></pre></div>
-<p>Para devolver o seu resultado, a função deve incluir uma instrução de atribuição que atribua o resultado a uma variável com o mesmo nome que a função:</p>
-<div class="highlight"><pre><span></span><code>nomeDaFunção=resultado
-</code></pre></div>
+<p>Para devolver o seu resultado, a função deve incluir uma instrução de atribuição do resultado a uma variável com o nome da função:</p>
+<p>nomeDaFunção=resultado</p>
 <p>A execução de uma função ou procedimento termina de duas formas:</p>
 <ol>
-  <li>ao encontrar a instrução end function ou end sub
+  <li>ao encontrar a instrução de fim de função (end function) ou fim de procedimento (end sub)
   </li>
-  <li>ao encontrar a instrução exit function ou exit sub
+  <li>ao encontrar a instrução de saída da função (exit function) ou do procedimento (exit sub)
   </li>
 </ol>
 
-<p>No caso de uma função, note que o resultado deve ter sido atribuído a uma variável com o nome da função antes de a função terminar com uma instrução end function ou exit function.</p>
-<p><a id="refheading1879332734444"></a>
-<a id="toc535044820"></a></p>
-<h3 id="532-modos-de-passagem-de-parametros-para-uma-funcao-ou-procedimento">5.3.2. <span style="color: #4f81bd">Modos de passagem de parâmetros para uma função ou procedimento</span></h3>
-<p>Na declaração dos parâmetros de entrada-saída de uma função ou procedimento, é especificado o modo (<strong>byRef, byVal</strong>) de passagem de parâmetros do programa chamador para o programa chamado:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">sub</span><span class="w"> </span><span class="nf">nomProc</span><span class="err">édure([Byref/Byval] param1, [Byref/Byval] param2, ...)</span>
+<p>No caso da função, é importante lembrar que o resultado deve ter sido atribuído a uma variável com o nome da função antes de esta terminar com um «end function» ou «exit function».</p>
+<p><span id="refheading1879332734444" name="refheading1879332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044820" name="toc535044820" class="odt-bookmark-anchor"></span></p>
+<h3 id="532-modos-de-passagem-de-parametros-de-uma-funcao-ou-procedimento">5.3.2. <span style="color: #4f81bd">Modos de passagem de parâmetros de uma função ou procedimento</span></h3>
+<p>Na declaração dos parâmetros de entrada e saída de uma função ou procedimento, especifica-se o modo (<strong>byRef, byVal</strong>) de transmissão do parâmetro do programa chamador para o programa chamado:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nx">sub</span><span class="w"> </span><span class="nx">nomProcédure</span><span class="p">([</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">param1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">param2</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kd">function</span><span class="w"> </span><span class="nf">nomFonction</span><span class="p">(</span><span class="err">[Byref/Byval] param1, [Byref/Byval] param2, ...)</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kd">function</span><span class="w"> </span><span class="nx">nomFonction</span><span class="p">([</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">param1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">param2</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
 </code></pre></div>
-<p>Quando o modo <em>byRef</em> ou <em>byVal</em> não é especificado, é utilizado o modo <em>byRef</em>.</p>
-<p><u><strong>Parâmetros reais, parâmetros formais</strong></u></p>
-<p>Considere uma função VBScript definida como</p>
+<p>Quando o modo de transmissão <em>byRef</em> ou <em>byVal</em> não é especificado, é utilizado o modo <em>byRef</em>.</p>
+<p><u><strong>Parâmetros efetivos, parâmetros formais</strong></u></p>
+<p>Seja uma função VBScript definida por</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">nomFonction</span><span class="p">([</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">paramForm1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">Byref</span><span class="o">/</span><span class="nx">Byval</span><span class="p">]</span><span class="w"> </span><span class="nx">paramForm2</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="p">...</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nx">end</span><span class="w"> </span><span class="kd">function</span>
 </code></pre></div>
-<p>Os parâmetros <em>paramForm1</em> utilizados na definição da função ou procedimento são denominados <strong>parâmetros formais</strong>. A função anterior pode ser chamada a partir do programa principal ou de outro módulo utilizando uma instrução como:</p>
+<p>Os parâmetros <em>parmamFormi</em> utilizados na definição da função ou do procedimento são designados por <strong>parâmetros formais</strong>. A função anterior poderá ser utilizada a partir do programa principal ou de outro módulo através de uma instrução do tipo:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>résultat=nomFonction(paramEff1, paramEff2, ...)
 </code></pre></div>
-<p>Os parâmetros <em>paramEffi</em> utilizados na chamada à função ou ao procedimento são designados por <strong>parâmetros reais</strong>. Quando a execução da função <em>functionName</em> tem início, os parâmetros formais recebem os valores dos parâmetros reais correspondentes. As palavras-chave <em>byRef</em> e <em>byVal</em> determinam o modo de transmissão desses valores.</p>
-<p><u><strong>Modo de passagem por valor (byVal)</strong></u></p>
-<p>Quando um parâmetro formal especifica este modo de passagem, o parâmetro formal e o parâmetro real são duas variáveis diferentes. O valor do parâmetro real é copiado para o parâmetro formal antes da função ou procedimento ser executado. Se a função ou procedimento modificar o valor do parâmetro formal durante a execução, isso não afeta o valor do parâmetro real correspondente. Este método de passagem é adequado para os parâmetros de entrada de uma função ou procedimento.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003AE0000015201B9BF3A.png" width="471" height="169" style="display:inline-block; margin:4px;width:12.462cm;height:4.471cm;" class="odt-zoomable" data-zoom-src="images/10000000000003AE0000015201B9BF3A.png" /></td></tr></table>
+<p>Os parâmetros <em>parmamEffi</em> utilizados na chamada à função ou ao procedimento são denominados <strong>parâmetros efetivos</strong>. Quando a execução da função <em>nomFonction</em> começa, os parâmetros formais recebem os valores dos parâmetros efetivos correspondentes. As palavras-chave <em>byRef</em> e <em>byVal</em> definem o modo de transmissão desses valores.</p>
+<p><u><strong>Modo de transmissão por valor (byVal)</strong></u></p>
+<p>Quando um parâmetro formal especifica este modo de transmissão, o parâmetro formal e o parâmetro efetivo são, então, duas variáveis diferentes. O valor do parâmetro efetivo é copiado para o parâmetro formal antes da execução da função ou procedimento. Se esta alterar o valor do parâmetro formal durante a sua execução, tal não altera de forma alguma o valor do parâmetro efetivo correspondente. Este modo de transmissão é adequado para os parâmetros de entrada da função ou procedimento.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003AE0000015201B9BF3A.png" width="471" height="169" style="display:inline-block; margin:4px;width:12.462cm;height:4.471cm;" class="odt-zoomable" data-zoom-src="images/10000000000003AE0000015201B9BF3A.png" /></td></tr></table>
 
-<p><u><strong>Modo de passagem por referência (byRef)</strong></u></p>
-<p>Este modo de passagem é o padrão se nenhum modo de passagem de parâmetros for especificado. Quando um parâmetro formal especifica este modo de passagem, o parâmetro formal e o parâmetro real correspondente <strong>são a mesma variável</strong>. Assim, se a função modificar o parâmetro formal, o parâmetro real também é modificado. Este modo de passagem é adequado para:</p>
+<p><u><strong>Modo de transmissão por referência (byRef)</strong></u></p>
+<p>Este modo de transmissão é o modo predefinido caso não seja indicado qualquer modo de transmissão do parâmetro. Quando um parâmetro formal especifica este modo de transmissão, o parâmetro formal e o parâmetro efetivo correspondente <strong>são uma única e mesma variável</strong>. Assim, se a função alterar o parâmetro formal, o parâmetro efetivo é igualmente alterado. Este modo de transmissão é adequado para:</p>
 <ul>
-  <li>parâmetros de saída, uma vez que os seus valores têm de ser devolvidos ao programa de chamada
+  <li>aos parâmetros de saída, uma vez que o valor destes deve ser transmitido ao programa chamador
   </li>
-  <li>parâmetros de entrada cuja cópia é dispendiosa, tais como matrizes
+  <li>aos parâmetros de entrada cuja cópia é dispendiosa, como as tabelas
   </li>
 </ul>
 
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003BF0000013E151932EA.png" width="480" height="159" style="display:inline-block; margin:4px;width:12.688cm;height:4.207cm;" class="odt-zoomable" data-zoom-src="images/10000000000003BF0000013E151932EA.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003BF0000013E151932EA.png" width="480" height="159" style="display:inline-block; margin:4px;width:12.688cm;height:4.207cm;" class="odt-zoomable" data-zoom-src="images/10000000000003BF0000013E151932EA.png" /></td></tr></table>
 
-<p>O programa a seguir mostra exemplos de passagem de parâmetros:</p>
-<p><strong>Programa</strong></p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<p>O programa seguinte apresenta exemplos de passagem de parâmetros:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-python">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">Sub</span><span style="color:#000000"> proc1(byval i, </span><span style="color:#00007f">ByRef</span><span style="color:#000000"> j, k)</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; i is passed by value (byval) - the effective parameter and the formal parameter are then different</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; j is passed by value (byref) - the effective parameter and the formal parameter are then identical</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; the k passage mode is not specified. The default is by reference</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  i=i+1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; i é passado por valor (byval) — o parâmetro efetivo e o parâmetro formal são, então, diferentes</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; j é passado por valor (byref) — o parâmetro efetivo e o parâmetro formal são, nesse caso, idênticos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; o modo de passagem de k não está especificado. Por predefinição, é por referência</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">i=i+1</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  j=j+1</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  k=k+1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">k=k+1</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  affiche &quot;dans proc1&quot;,i,j,k</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Sub</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000"> </span><span style="color:#00007f">Sub</span><span style="color:#000000"> affiche(byval msg, </span><span style="color:#00007f">ByVal</span><span style="color:#000000"> i, </span><span style="color:#00007f">ByVal</span><span style="color:#000000"> j, </span><span style="color:#00007f">ByVal</span><span style="color:#000000"> k)</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; displays the values of i and j and k</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo msg &amp; &quot; i=&quot; &amp; i &amp; &quot; j=&quot; &amp; j &amp; &quot; k=&quot; &amp; k</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; exibe os valores de i, j e k</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">wscript.echo msg &amp; &quot; i=&quot; &amp; i &amp; &quot; j=&quot; &amp; j &amp; &quot; k=&quot; &amp; k</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Sub</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">&#x27; ------------- calls to functions and procedures</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">&#x27; init i and j</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  i=4:j=5 : k=6</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">&#x27; check</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; ------------- chamadas a funções e procedimentos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; inicializa i e j</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">i=4:j=5 : k=6</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; verificação</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  affiche &quot;dans programme principal, avant l&#x27;appel à proc1 :&quot;,i,j,k</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">&#x27; call proc1 procedure</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  proc1 i,j,k</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">&#x27; check</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; chamada à função proc1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">proc1 i,j,k</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; verificação</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  affiche &quot;dans programme principal, après l&#x27;appel à proc1 :&quot;,i,j,k</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">&#x27; end</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; fim</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  wscript.quit 0</span></span>
-</code></pre></div>
-
-<p><strong><span style="color: #00007f">Resultados</span></strong></p>
+</code></pre></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b><span style="color: #00007f">Resultados</span></b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>dans programme principal, avant l&#39;appel à proc1 : i=4 j=5 k=6
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>dans proc1 i=5 j=6 k=7
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>dans programme principal, après l&#39;appel à proc1 : i=4 j=6 k=7
 </code></pre></div>
+</div></td></tr></table>
+
 <p><strong>Comentários</strong></p>
 <ul>
-  <li>Num script VBScript, não existe um local específico para funções e procedimentos. Podem estar em qualquer parte do código-fonte. Geralmente, são agrupados no início ou no final, e o programa principal é estruturado como um bloco contínuo.
+  <li>Num script VBScript, não existe um local específico para as funções e os procedimentos. Podem estar em qualquer parte do texto-fonte. Em geral, agrupam-se no início ou no final e procura-se que o programa principal constitua um bloco contínuo.
   </li>
 </ul>
-<p><a id="refheading1879532734444"></a>
-<a id="toc535044821"></a></p>
-<h3 id="533-sintaxe-para-chamar-funcoes-e-procedimentos">5.3.3. <span style="color: #4f81bd"><strong>Sintaxe para chamar funções e procedimentos</strong></span></h3>
-<p>Seja p um procedimento que aceita parâmetros formais pf1, pf2, ...</p>
+
+<p><span id="refheading1879532734444" name="refheading1879532734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044821" name="toc535044821" class="odt-bookmark-anchor"></span></p>
+<h3 id="533-sintaxe-de-chamada-de-funcoes-e-procedimentos">5.3.3. <span style="color: #4f81bd">Sintaxe de chamada de funções e procedimentos</span></h3>
+<p>Seja um procedimento p que aceita parâmetros formais pf1, pf2, ...</p>
 <ul>
-  <li>a chamada ao procedimento p assume a forma
+  <li>a chamada ao procedimento p é feita da seguinte forma
   </li>
 </ul>
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>p pe1, pe2, ...
 </code></pre></div>
-<p>sem parênteses em torno dos parâmetros</p>
+<p>sem parênteses à volta dos parâmetros</p>
 <ul>
-  <li>se o procedimento p não aceitar parâmetros, pode-se usar tanto a chamada p como p() e a declaração <i>sub p </i>ou sub p<i>()</i>
+  <li>se o procedimento p não aceitar nenhum parâmetro, pode-se utilizar indistintamente a chamada p ou p() e a declaração <i>sub p </i>ou sub <i>p()</i>
   </li>
 </ul>
 
-<p>Seja f uma função que aceita parâmetros formais pf1, pf2, ...</p>
+<p>Seja uma função f que admite parâmetros formais pf1, pf2, ...</p>
 <ul>
-  <li>A função f é chamada na forma
+  <li>a chamada à função f é feita na forma
   </li>
 </ul>
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>résultat=f(pe1, pe2, ...)
 </code></pre></div>
-<p>Os parênteses em torno dos parâmetros são obrigatórios. Se a função f não aceitar parâmetros, pode-se usar tanto a chamada <em>f</em> como <em>f()</em> e a declaração <em>function f</em> ou <em>function f()</em>.</p>
+<p>Os parênteses em torno dos parâmetros são obrigatórios. Se a função f não aceitar nenhum parâmetro, pode-se utilizar indistintamente a chamada <em>f</em> ou <em>f()</em> e a declaração <em>function f</em> ou <em>function f()</em>.</p>
 <ul>
-  <li>O resultado da função f pode ser ignorado pelo programa de chamada. A função f é então considerada um procedimento e segue as regras para a chamada de procedimentos. Escrevemos então f pe1, pe2, ... (sem parênteses) para chamar a função f.
+  <li>O resultado da função f pode ser ignorado pelo programa chamador. A função f é então considerada um procedimento e segue as regras de chamada dos procedimentos. Escreve-se então f pe1, pe2, ... (sem parênteses) para chamar a função f.
   </li>
 </ul>
 
-<p>Se a função ou o procedimento for um método de objeto, as regras parecem ser um pouco diferentes e inconsistentes.</p>
+<p>Se a função ou procedimento for um método de objeto, parece que as regras são um pouco diferentes e não homogéneas.</p>
 <ul>
-  <li>Assim, podemos escrever <span style="color: #000000">MyFile.WriteLine &quot;Isto é um teste.&quot; ou MyFile.WriteLine(&quot;Isto é um teste.&quot;) </span>
+  <li>Assim, pode escrever-se <span style="color: #000000">MyFile.WriteLine «Isto é um teste.» ou MyFile.WriteLine(«Isto é um teste.») </span>
   </li>
-  <li>mas, embora possamos escrever wscript.echo 4, não podemos escrever wscript.echo(4).
+  <li>mas, embora se possa escrever wscript.echo 4, não se pode escrever wscript.echo(4).
   </li>
 </ul>
 
 <p>Seguiremos as seguintes regras:</p>
 <ul>
-  <li>sem parênteses em torno dos parâmetros de um procedimento ou função utilizada como procedimento
+  <li>não utilizar parênteses em torno dos parâmetros de um procedimento ou de uma função utilizada como procedimento
   </li>
   <li>parênteses em torno dos parâmetros de uma função
   </li>
 </ul>
 
-<p><a id="refheading1879732734444"></a>
-<a id="toc535044822"></a></p>
+<p><span id="refheading1879732734444" name="refheading1879732734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044822" name="toc535044822" class="odt-bookmark-anchor"></span></p>
 <h3 id="534-alguns-exemplos-de-funcoes">5.3.4. <span style="color: #4f81bd">Alguns exemplos de funções</span></h3>
-<p>Seguem-se alguns exemplos de definições e utilizações de funções:</p>
-<p><strong>Programa</strong></p>
-<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
+<p>A seguir, apresentam-se alguns exemplos de definições e utilizações de funções:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-vbscript">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000"> </span><span style="color:#00007f">Function</span><span style="color:#000000"> plusgrandque(byval i, </span><span style="color:#00007f">ByVal</span><span style="color:#000000"> j)</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; returns boolean true if i&gt;j, boolean false otherwise</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; data verification</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; retorna o valor booleano verdadeiro se i &gt; j; caso contrário, retorna falso</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; verificação dos dados</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">If</span><span style="color:#000000"> isnumeric(i) </span><span style="color:#00007f">And</span><span style="color:#000000"> isnumeric(j) </span><span style="color:#00007f">Then</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#00007f">If</span><span style="color:#000000"> i&gt;j </span><span style="color:#00007f">Then</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">      plusgrandque=true</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#000000">plusgrandque=true</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#00007f">Else</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">      plusgrandque=false</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">If</span></span></span>
@@ -942,11 +942,11 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">If</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Exit</span><span style="color:#000000"> </span><span style="color:#00007f">Function</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Function</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000"> </span><span style="color:#00007f">Function</span><span style="color:#000000"> rendUnTableau(byval n)</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; makes an array of n elements</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; retorna um array com n elementos</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  tableau=array()</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; check validity of parameter n</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; verificação da validade do parâmetro n</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">If</span><span style="color:#000000"> isnumeric(n) </span><span style="color:#00007f">And</span><span style="color:#000000"> n&gt;=1 </span><span style="color:#00007f">Then</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#00007f">ReDim</span><span style="color:#000000"> </span><span style="color:#00007f">Preserve</span><span style="color:#000000"> tableau(n)</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#00007f">For</span><span style="color:#000000"> i= 0 </span><span style="color:#00007f">To</span><span style="color:#000000"> n-1</span></span></span>
@@ -955,39 +955,39 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Else</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    wscript.echo &quot;Argument [&quot; &amp; n &amp; &quot;] erroné&quot;</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">If</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; we return the result</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; retorna o resultado</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  rendUnTableau=tableau</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Function</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000"> </span><span style="color:#00007f">Function</span><span style="color:#000000"> argumentsVariables(byref arguments)</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; arguments is an array of numbers whose sum is returned</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  somme=0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; os argumentos são um tabuleiro de números cuja soma é devolvida</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">somme=0</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(arguments)</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    somme=somme+arguments(i)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#000000">somme=somme+arguments(i)</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Next</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  argumentsVariables=somme</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Function</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; two parameter-free functions declared in 2 different ways</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  &#x27; duas funções sem parâmetros declaradas de duas formas diferentes</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Function</span><span style="color:#000000"> sansParametres1</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    sansParametres=4</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Function</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Function</span><span style="color:#000000"> sansParametres2()</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    sansParametres=4</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">End</span><span style="color:#000000"> </span><span style="color:#00007f">Function</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000"></span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">&#x27; ------------- calls to functions and procedures</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">&#x27; calls function plusgrandque</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; ------------- chamadas a funções e procedimentos</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; chamadas à função «maiorQue»</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;plusgrandque(10,6)=&quot; &amp; plusgrandque(10,6)</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;plusgrandque(6,10)=&quot; &amp; plusgrandque(6,10)</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;plusgrandque(6,6)=&quot; &amp; plusgrandque(6,6)</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;plusgrandque(6,&#x27;a&#x27;)=&quot; &amp; plusgrandque(6,&quot;a&quot;)</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">&#x27; calls to the rendUnTableau function</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  monTableau=rendUnTableau(10)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; chamadas à função rendUnTableau</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#000000">monTableau=rendUnTableau(10)</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(monTableau)</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    wscript.echo monTableau(i)</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Next</span></span></span>
@@ -995,27 +995,25 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">For</span><span style="color:#000000"> i=0 </span><span style="color:#00007f">To</span><span style="color:#000000"> ubound(monTableau)</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    wscript.echo monTableau(i)</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#00007f">Next</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">&#x27; calls to the argumentsVariables function</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; chamadas à função argumentsVariables</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;somme=&quot; &amp; argumentsVariables(array(-1,2,7,8))</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  wscript.echo &quot;somme=&quot; &amp; argumentsVariables(array(-1,10,12))</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">&#x27; function calls without parameters</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; chamadas às funções sem parâmetros</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  res=sansParametres1</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  res=sansParametres1()</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  sansParametres1</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  sansParametres1()</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  res=sansParametres2</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  res=sansParametres2()</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  sansParametres2</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  sansParametres2()</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">&#x27; end</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">&#x27; fim</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  wscript.quit 0</span></span>
-</code></pre></div>
-
-<p><strong>Resultados</strong></p>
+</code></pre></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>plusgrandque(10,6)=Vrai
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>plusgrandque(6,10)=Faux
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>plusgrandque(6,6)=Faux
@@ -1037,146 +1035,152 @@
 <a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>somme=21
 <a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>somme=10
 </code></pre></div>
+</div></td></tr></table>
+
 <p><strong>Comentários</strong></p>
 <ul>
-  <li>A função<i> `rendUnTableau` </i>demonstra que uma função pode devolver vários resultados em vez de apenas um. Basta colocá-los numa variante de matriz e devolver essa variante como resultado.
+  <li>A função <i>rendUnTableau </i>demonstra que uma função pode devolver vários resultados e não apenas um. Basta que os coloque numa variável de tipo tabela e que devolva essa variável como resultado.
   </li>
-  <li>Por outro lado, a função <i>`argumentsVariables` </i>demonstra que é possível escrever uma função que aceite um número variável de argumentos. Aqui, também, basta colocá-los numa variante de matriz e tornar essa variante um parâmetro da função.
-  </li>
-</ul>
-<p><a id="refheading1879932734444"></a>
-<a id="toc535044823"></a></p>
-<h3 id="535-parametro-de-saida-ou-resultado-da-funcao">5.3.5. <span style="color: #4f81bd">Parâmetro de saída ou resultado da função</span></h3>
-<p>Suponha que a análise de uma aplicação tenha demonstrado a necessidade de um módulo M com parâmetros de entrada Ei e parâmetros de saída Sj. Recorde-se que os parâmetros de entrada são informações que o programa chamador fornece ao programa chamado e, inversamente, os parâmetros de saída são informações que o programa chamado fornece ao programa chamador. No VBScript, existem várias soluções para os parâmetros de saída:</p>
-<ul>
-  <li>Se houver apenas um parâmetro de saída, este pode ser definido como o resultado de uma função. Nesse caso, deixa de existir um parâmetro de saída, passando a ser simplesmente um resultado da função.
-  </li>
-  <li>Se houver n parâmetros de saída, um deles pode servir como resultado da função, com os restantes n-1 a atuarem como parâmetros de saída. Em alternativa, em vez de uma função, pode-se utilizar um procedimento com n parâmetros de saída. Também se pode utilizar uma função que devolva uma matriz contendo os n valores a devolver ao programa chamador. Recorde-se que o programa chamado devolve os seus resultados ao programa chamador por valor. Esta cópia é evitada quando os parâmetros de saída são passados por referência. Esta última solução poupa, portanto, tempo.
+  <li>Por outro lado, a função <i>argumentsVariables </i>mostra que é possível escrever uma função que aceite um número variável de argumentos. Basta, também neste caso, colocá-los numa variante de tabela e definir essa variante como um parâmetro da função.
   </li>
 </ul>
 
-<p><a id="refheading1880132734444"></a>
-<a id="toc535044824"></a></p>
-<h2 id="54-o-programa-vbscript-para-ordenar-valores">5.4. <span style="color: #4f81bd">O programa VBScript para ordenar valores</span></h2>
-<p>Começámos a nossa discussão sobre programação modular com um estudo algorítmico da ordenação de valores numéricos introduzidos através do teclado. Aqui está a implementação em VBScript que poderia ser utilizada:</p>
-<p><strong>Programa</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1">&#39; main program</span>
+<p><span id="refheading1879932734444" name="refheading1879932734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044823" name="toc535044823" class="odt-bookmark-anchor"></span></p>
+<h3 id="535-parametro-de-saida-ou-resultado-de-uma-funcao">5.3.5. <span style="color: #4f81bd">Parâmetro de saída ou resultado de uma função</span></h3>
+<p>Suponhamos que a análise de uma aplicação tenha revelado a necessidade de um módulo M com parâmetros de entrada Ei e parâmetros de saída Sj. Recorde-se que os parâmetros de entrada são informações que o programa chamador fornece ao programa chamado e que, inversamente, os parâmetros de saída são informações que o programa chamado fornece ao programa chamador. Em VBScript, existem várias soluções para os parâmetros de saída:</p>
+<ul>
+  <li>se houver apenas um parâmetro de saída, pode-se torná-lo o resultado de uma função. Nesse caso, deixa de haver um parâmetro de saída, passando a ser simplesmente um resultado de função.
+  </li>
+  <li>Se houver n parâmetros de saída, um deles pode servir como resultado de uma função, sendo que os n-1 restantes continuam a ser parâmetros de saída. Também é possível não utilizar uma função, mas sim um procedimento com n parâmetros de saída. Além disso, pode-se utilizar uma função que devolva um array no qual tenham sido colocados os n valores a devolver ao programa chamador. Recorde-se que o programa chamado devolve os seus resultados ao programa chamador por cópia de valores. Esta cópia é evitada no caso de parâmetros de saída passados por referência. Existe, portanto, nesta última solução, uma poupança de tempo.
+  </li>
+</ul>
+
+<p><span id="refheading1880132734444" name="refheading1880132734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044824" name="toc535044824" class="odt-bookmark-anchor"></span></p>
+<h2 id="54-o-programa-vbscript-de-ordenacao-de-valores">5.4. <span style="color: #4f81bd">O programa VBScript de ordenação de valores</span></h2>
+<p>Começámos a discussão sobre a programação modular com o estudo algorítmico de uma ordenação de valores numéricos introduzidos pelo teclado. Eis a tradução VBScript que poderia ser feita:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1">&#39; programa principal</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">Option</span><span class="w"> </span><span class="k">Explicit</span>
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">T</span><span class="w">        </span><span class="c1">&#39; the table of values to be sorted</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">T</span><span class="w">        </span><span class="c1">&#39; le tableau de valeurs à trier</span>
 <a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="c1">&#39; reading values</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="c1">&#39; leitura dos valores</span>
 <a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="n">T</span><span class="o">=</span><span class="n">lire_tableau</span>
 <a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
-<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="c1">&#39; value sorting</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="c1">&#39; ordenação dos valores</span>
 <a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="n">trier_tableau</span><span class="w"> </span><span class="n">T</span>
 <a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>
-<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="c1">&#39; display of sorted values</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="c1">&#39; exibição dos valores ordenados</span>
 <a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="n">ecrire_tableau</span><span class="w"> </span><span class="n">T</span>
 <a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>
-<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="c1">&#39; end</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="c1">&#39; fim</span>
 <a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="mi">0</span>
 <a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>
-<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="c1">&#39; ---------- functions &amp; procedures</span>
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="c1">&#39; ---------- funções e procedimentos</span>
 <a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a>
 <a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a><span class="c1">&#39; -------- lire_tableau</span>
 <a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a><span class="kd">Function</span><span class="w"> </span><span class="nf">lire_tableau</span>
-<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a><span class="w">    </span><span class="c1">&#39; values are requested</span>
+<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a><span class="w">    </span><span class="c1">&#39; solicita-se os valores</span>
 <a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">stdout</span><span class="p">.</span><span class="n">write</span><span class="w"> </span><span class="s2">&quot;Tapez les valeurs à trier sous la forme val1 val2  ... valn : &quot;</span>
-<a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a><span class="w">    </span><span class="c1">&#39; we read them</span>
+<a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a><span class="w">    </span><span class="c1">&#39; leem-se</span>
 <a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">valeurs</span>
 <a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a><span class="w">    </span><span class="n">valeurs</span><span class="o">=</span><span class="n">wscript</span><span class="p">.</span><span class="n">stdin</span><span class="p">.</span><span class="n">readLine</span>
-<a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a><span class="w">    </span><span class="c1">&#39; we put them in a table</span>
+<a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a><span class="w">    </span><span class="c1">&#39; colocam-se numa tabela</span>
 <a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a><span class="w">    </span><span class="n">lire_tableau</span><span class="o">=</span><span class="nb">split</span><span class="p">(</span><span class="n">valeurs</span><span class="p">,</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
 <a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
 <a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a>
 <a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a><span class="c1">&#39; -------- ecrire_tableau</span>
 <a id="__codelineno-15-32" name="__codelineno-15-32" href="#__codelineno-15-32"></a><span class="kd">Sub</span><span class="w"> </span><span class="nf">ecrire_tableau</span><span class="p">(</span><span class="k">byref</span><span class="w"> </span><span class="n">T</span><span class="p">)</span>
-<a id="__codelineno-15-33" name="__codelineno-15-33" href="#__codelineno-15-33"></a><span class="w">    </span><span class="c1">&#39; displays the contents of table T</span>
+<a id="__codelineno-15-33" name="__codelineno-15-33" href="#__codelineno-15-33"></a><span class="w">    </span><span class="c1">&#39; exibe o conteúdo da tabela T</span>
 <a id="__codelineno-15-34" name="__codelineno-15-34" href="#__codelineno-15-34"></a><span class="w">    </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="nb">join</span><span class="p">(</span><span class="n">T</span><span class="p">,</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
 <a id="__codelineno-15-35" name="__codelineno-15-35" href="#__codelineno-15-35"></a><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-15-36" name="__codelineno-15-36" href="#__codelineno-15-36"></a>
 <a id="__codelineno-15-37" name="__codelineno-15-37" href="#__codelineno-15-37"></a><span class="c1">&#39; -------- trier_tableau</span>
 <a id="__codelineno-15-38" name="__codelineno-15-38" href="#__codelineno-15-38"></a><span class="kd">Sub</span><span class="w"> </span><span class="nf">trier_tableau</span><span class="w"> </span><span class="p">(</span><span class="k">byref</span><span class="w"> </span><span class="n">T</span><span class="p">)</span>
-<a id="__codelineno-15-39" name="__codelineno-15-39" href="#__codelineno-15-39"></a><span class="w">    </span><span class="c1">&#39; sorts array T in ascending order</span>
+<a id="__codelineno-15-39" name="__codelineno-15-39" href="#__codelineno-15-39"></a><span class="w">    </span><span class="c1">&#39; ordena a tabela T por ordem crescente</span>
 <a id="__codelineno-15-40" name="__codelineno-15-40" href="#__codelineno-15-40"></a>
-<a id="__codelineno-15-41" name="__codelineno-15-41" href="#__codelineno-15-41"></a><span class="w">    </span><span class="c1">&#39; find the imax index of the T[0..ifin] array</span>
-<a id="__codelineno-15-42" name="__codelineno-15-42" href="#__codelineno-15-42"></a><span class="w">    </span><span class="c1">&#39; to exchange T[imax] with the last element of array T[0..ifin]</span>
-<a id="__codelineno-15-43" name="__codelineno-15-43" href="#__codelineno-15-43"></a><span class="w">    </span><span class="c1">&#39; then start again with an array with 1 fewer element</span>
+<a id="__codelineno-15-41" name="__codelineno-15-41" href="#__codelineno-15-41"></a><span class="w">    </span><span class="c1">&#39; procura-se o índice imax da tabela T[0..ifin]</span>
+<a id="__codelineno-15-42" name="__codelineno-15-42" href="#__codelineno-15-42"></a><span class="w">    </span><span class="c1">&#39; para trocar T[imax] pelo último elemento da tabela T[0..ifin]</span>
+<a id="__codelineno-15-43" name="__codelineno-15-43" href="#__codelineno-15-43"></a><span class="w">    </span><span class="c1">&#39; depois, recomeçamos com uma matriz com menos um elemento</span>
 <a id="__codelineno-15-44" name="__codelineno-15-44" href="#__codelineno-15-44"></a>
 <a id="__codelineno-15-45" name="__codelineno-15-45" href="#__codelineno-15-45"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">ifin</span><span class="p">,</span><span class="w"> </span><span class="nv">imax</span><span class="p">,</span><span class="w"> </span><span class="nv">temp</span>
 <a id="__codelineno-15-46" name="__codelineno-15-46" href="#__codelineno-15-46"></a><span class="w">    </span><span class="k">For</span><span class="w"> </span><span class="n">ifin</span><span class="o">=</span><span class="nb">ubound</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="n">To</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">Step</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
-<a id="__codelineno-15-47" name="__codelineno-15-47" href="#__codelineno-15-47"></a><span class="w">        </span><span class="c1">&#39; find the imax index of the T[0..ifin] array</span>
+<a id="__codelineno-15-47" name="__codelineno-15-47" href="#__codelineno-15-47"></a><span class="w">        </span><span class="c1">&#39; procura-se o índice imax da matriz T[0..ifin]</span>
 <a id="__codelineno-15-48" name="__codelineno-15-48" href="#__codelineno-15-48"></a><span class="w">        </span><span class="n">imax</span><span class="o">=</span><span class="n">chercher_max</span><span class="p">(</span><span class="n">T</span><span class="p">,</span><span class="n">ifin</span><span class="p">)</span>
-<a id="__codelineno-15-49" name="__codelineno-15-49" href="#__codelineno-15-49"></a><span class="w">        </span><span class="c1">&#39; we exchange the max with the last element of array T[0..ifin]</span>
+<a id="__codelineno-15-49" name="__codelineno-15-49" href="#__codelineno-15-49"></a><span class="w">        </span><span class="c1">&#39; trocamos o valor máximo pelo último elemento da matriz T[0..ifin]</span>
 <a id="__codelineno-15-50" name="__codelineno-15-50" href="#__codelineno-15-50"></a><span class="w">        </span><span class="n">temp</span><span class="o">=</span><span class="n">T</span><span class="p">(</span><span class="n">ifin</span><span class="p">):</span><span class="n">T</span><span class="p">(</span><span class="n">ifin</span><span class="p">)</span><span class="o">=</span><span class="n">T</span><span class="p">(</span><span class="n">imax</span><span class="p">):</span><span class="n">T</span><span class="p">(</span><span class="n">imax</span><span class="p">)</span><span class="o">=</span><span class="n">temp</span>
 <a id="__codelineno-15-51" name="__codelineno-15-51" href="#__codelineno-15-51"></a><span class="w">    </span><span class="k">Next</span>
 <a id="__codelineno-15-52" name="__codelineno-15-52" href="#__codelineno-15-52"></a><span class="k">End</span><span class="w"> </span><span class="k">Sub</span>
 <a id="__codelineno-15-53" name="__codelineno-15-53" href="#__codelineno-15-53"></a>
 <a id="__codelineno-15-54" name="__codelineno-15-54" href="#__codelineno-15-54"></a><span class="c1">&#39; -------- chercher_max</span>
 <a id="__codelineno-15-55" name="__codelineno-15-55" href="#__codelineno-15-55"></a><span class="kd">Function</span><span class="w"> </span><span class="nf">chercher_max</span><span class="p">(</span><span class="k">byRef</span><span class="w"> </span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="k">ByVal</span><span class="w"> </span><span class="n">ifin</span><span class="p">)</span>
-<a id="__codelineno-15-56" name="__codelineno-15-56" href="#__codelineno-15-56"></a><span class="w">    </span><span class="c1">&#39; find the imax index of the T[0..ifin] array</span>
+<a id="__codelineno-15-56" name="__codelineno-15-56" href="#__codelineno-15-56"></a><span class="w">    </span><span class="c1">&#39; procura-se o índice imax da matriz T[0..ifin]</span>
 <a id="__codelineno-15-57" name="__codelineno-15-57" href="#__codelineno-15-57"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">imax</span>
 <a id="__codelineno-15-58" name="__codelineno-15-58" href="#__codelineno-15-58"></a><span class="w">    </span><span class="n">imax</span><span class="o">=</span><span class="mi">0</span>
 <a id="__codelineno-15-59" name="__codelineno-15-59" href="#__codelineno-15-59"></a><span class="w">    </span><span class="k">For</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="w"> </span><span class="n">To</span><span class="w"> </span><span class="n">ifin</span>
 <a id="__codelineno-15-60" name="__codelineno-15-60" href="#__codelineno-15-60"></a><span class="w">        </span><span class="k">If</span><span class="w"> </span><span class="nb">cdbl</span><span class="p">(</span><span class="n">T</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="o">&gt;</span><span class="nb">cdbl</span><span class="p">(</span><span class="n">T</span><span class="p">(</span><span class="n">imax</span><span class="p">))</span><span class="w"> </span><span class="k">Then</span><span class="w"> </span><span class="n">imax</span><span class="o">=</span><span class="n">i</span>
 <a id="__codelineno-15-61" name="__codelineno-15-61" href="#__codelineno-15-61"></a><span class="w">    </span><span class="k">Next</span>
 <a id="__codelineno-15-62" name="__codelineno-15-62" href="#__codelineno-15-62"></a>
-<a id="__codelineno-15-63" name="__codelineno-15-63" href="#__codelineno-15-63"></a><span class="w">    </span><span class="c1">&#39; We return the result</span>
-<a id="__codelineno-15-64" name="__codelineno-15-64" href="#__codelineno-15-64"></a><span class="w">    </span><span class="n">chercher_max</span><span class="o">=</span><span class="n">imax</span>
+<a id="__codelineno-15-63" name="__codelineno-15-63" href="#__codelineno-15-63"></a><span class="w">    </span><span class="c1">&#39; Retorna-se o resultado</span>
+<a id="__codelineno-15-64" name="__codelineno-15-64" href="#__codelineno-15-64"></a><span class="w">    </span><span class="n">chercher_max</span><span class="o">=</span><span class="n">imax</span><span class="w">    </span>
 <a id="__codelineno-15-65" name="__codelineno-15-65" href="#__codelineno-15-65"></a><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
 </code></pre></div>
-<p><strong>Resultados</strong></p>
+</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Resultados</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Tapez les valeurs à trier sous la forme val1 val2  ... valn : 10 9 8 7 6 1
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>1 6 7 8 9 10
 </code></pre></div>
+</div></td></tr></table>
+
 <p>Comentários:</p>
 <ul>
-  <li>O módulo <i>de permuta </i>identificado no algoritmo inicial não foi implementado aqui como um módulo VBScript, pois foi considerado demasiado simples para justificar um módulo separado.
+  <li>o módulo <i>échanger, </i>que tinha sido identificado no algoritmo inicial, não foi aqui objeto de um módulo em VBScript, pois foi considerado demasiado simples para ser objeto de um módulo específico.
   </li>
 </ul>
-<p><a id="refheading1880332734444"></a>
-<a id="toc535044825"></a></p>
-<h2 id="55-o-programa-tax-em-formato-modular">5.5. <span style="color: #4f81bd">O programa TAX em formato modular</span></h2>
-<p>Revisamos o programa de cálculo de impostos, desta vez escrito em formato modular</p>
-<p><strong>Programa</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1">&#39; calculating a taxpayer&#39;s tax liability</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c1">&#39; the program must be called with three parameters: married children salary</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1">&#39; married: character Y if married, N if unmarried</span>
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="c1">&#39; children: number of children</span>
-<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1">&#39; salary: annual salary without cents</span>
+
+<p><span id="refheading1880332734444" name="refheading1880332734444" class="odt-bookmark-anchor"></span>
+<span id="toc535044825" name="toc535044825" class="odt-bookmark-anchor"></span></p>
+<h2 id="55-o-programa-impots-na-forma-modular">5.5. <span style="color: #4f81bd">O programa IMPOTS na forma modular</span></h2>
+<p>Retomamos o programa de cálculo do imposto, desta vez escrito em formato modular</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Programa</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1">&#39; cálculo do imposto de um contribuinte</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c1">&#39; O programa deve ser chamado com três parâmetros: casado, filhos, salário</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="c1">&#39; casado: caractere O se casado, N se solteiro</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="c1">&#39; filhos: número de filhos</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="c1">&#39; salário: salário anual sem os cêntimos</span>
 <a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
-<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="c1">&#39; mandatory variable declaration</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="c1">&#39; declaração obrigatória das variáveis</span>
 <a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="k">Option</span><span class="w"> </span><span class="k">Explicit</span>
 <a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">erreur</span>
 <a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>
-<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="c1">&#39; retrieve arguments and check their validity</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="c1">&#39; recuperam-se os argumentos verificando a sua validade</span>
 <a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">marie</span><span class="p">,</span><span class="w"> </span><span class="nv">enfants</span><span class="p">,</span><span class="w"> </span><span class="nv">salaire</span>
 <a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="n">erreur</span><span class="o">=</span><span class="n">getArguments</span><span class="p">(</span><span class="n">marie</span><span class="p">,</span><span class="n">enfants</span><span class="p">,</span><span class="n">salaire</span><span class="p">)</span>
-<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="c1">&#39; mistake?</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="c1">&#39; erro?</span>
 <a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="k">If</span><span class="w"> </span><span class="n">erreur</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">&lt;&gt;</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span><span class="w"> </span><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="n">erreur</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="n">erreur</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>
-<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="c1">&#39; retrieve the data needed to calculate taxes</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="c1">&#39; recuperam-se os dados necessários para o cálculo do imposto</span>
 <a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a><span class="kd">Dim</span><span class="w"> </span><span class="nv">limites</span><span class="p">,</span><span class="w"> </span><span class="nv">coeffR</span><span class="p">,</span><span class="w"> </span><span class="nv">coeffN</span>
 <a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a><span class="n">getData</span><span class="w"> </span><span class="n">limites</span><span class="p">,</span><span class="n">coeffR</span><span class="p">,</span><span class="n">coeffN</span>
 <a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>
-<a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a><span class="c1">&#39; the result is displayed</span>
+<a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a><span class="c1">&#39; exibe-se o resultado</span>
 <a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a><span class="n">wscript</span><span class="p">.</span><span class="n">echo</span><span class="w"> </span><span class="s2">&quot;impôt=&quot;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">calculerImpot</span><span class="p">(</span><span class="n">marie</span><span class="p">,</span><span class="n">enfants</span><span class="p">,</span><span class="n">salaire</span><span class="p">,</span><span class="n">limites</span><span class="p">,</span><span class="n">coeffR</span><span class="p">,</span><span class="n">coeffN</span><span class="p">)</span>
 <a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a>
-<a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a><span class="c1">&#39; leave without error</span>
+<a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a><span class="c1">&#39; encerra-se sem erros</span>
 <a id="__codelineno-17-25" name="__codelineno-17-25" href="#__codelineno-17-25"></a><span class="n">wscript</span><span class="p">.</span><span class="n">quit</span><span class="w"> </span><span class="mi">0</span>
 <a id="__codelineno-17-26" name="__codelineno-17-26" href="#__codelineno-17-26"></a>
-<a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a><span class="c1">&#39; ------------ functions and procedures</span>
+<a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a><span class="c1">&#39; ------------ funções e procedimentos</span>
 <a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a>
 <a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a><span class="c1">&#39; ----------- getArguments</span>
 <a id="__codelineno-17-30" name="__codelineno-17-30" href="#__codelineno-17-30"></a><span class="kd">Function</span><span class="w"> </span><span class="nf">getArguments</span><span class="p">(</span><span class="k">byref</span><span class="w"> </span><span class="n">marie</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">enfants</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">salaire</span><span class="p">)</span>
-<a id="__codelineno-17-31" name="__codelineno-17-31" href="#__codelineno-17-31"></a><span class="w">    </span><span class="c1">&#39; must retrieve three values passed as arguments to the main program</span>
-<a id="__codelineno-17-32" name="__codelineno-17-32" href="#__codelineno-17-32"></a><span class="w">    </span><span class="c1">&#39; an argument is passed to the program without spaces in front and behind it</span>
-<a id="__codelineno-17-33" name="__codelineno-17-33" href="#__codelineno-17-33"></a><span class="w">    </span><span class="c1">&#39; use regular expressions to check data validity</span>
+<a id="__codelineno-17-31" name="__codelineno-17-31" href="#__codelineno-17-31"></a><span class="w">    </span><span class="c1">&#39; deve recuperar três valores passados como argumentos ao programa principal</span>
+<a id="__codelineno-17-32" name="__codelineno-17-32" href="#__codelineno-17-32"></a><span class="w">    </span><span class="c1">&#39; um argumento é transmitido ao programa sem espaços à frente nem atrás</span>
+<a id="__codelineno-17-33" name="__codelineno-17-33" href="#__codelineno-17-33"></a><span class="w">    </span><span class="c1">&#39; serão utilizadas expressões regulares para verificar a validade dos dados</span>
 <a id="__codelineno-17-34" name="__codelineno-17-34" href="#__codelineno-17-34"></a>
-<a id="__codelineno-17-35" name="__codelineno-17-35" href="#__codelineno-17-35"></a><span class="w">    </span><span class="c1">&#39; returns an error array variant with 2 values</span>
-<a id="__codelineno-17-36" name="__codelineno-17-36" href="#__codelineno-17-36"></a><span class="w">    </span><span class="c1">&#39; error(0): error code, 0 if no error</span>
-<a id="__codelineno-17-37" name="__codelineno-17-37" href="#__codelineno-17-37"></a><span class="w">    </span><span class="c1">&#39; error(1): error message if error otherwise empty string</span>
+<a id="__codelineno-17-35" name="__codelineno-17-35" href="#__codelineno-17-35"></a><span class="w">    </span><span class="c1">&#39; retorna uma variante de tipo «tabela de erros» com 2 valores</span>
+<a id="__codelineno-17-36" name="__codelineno-17-36" href="#__codelineno-17-36"></a><span class="w">    </span><span class="c1">&#39; erro(0): código de erro, 0 se não houver erro</span>
+<a id="__codelineno-17-37" name="__codelineno-17-37" href="#__codelineno-17-37"></a><span class="w">    </span><span class="c1">&#39; erro(1): mensagem de erro, caso haja erro; caso contrário, a cadeia de caracteres fica vazia</span>
 <a id="__codelineno-17-38" name="__codelineno-17-38" href="#__codelineno-17-38"></a>
 <a id="__codelineno-17-39" name="__codelineno-17-39" href="#__codelineno-17-39"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">syntaxe</span>
 <a id="__codelineno-17-40" name="__codelineno-17-40" href="#__codelineno-17-40"></a><span class="w">    </span><span class="n">syntaxe</span><span class="o">=</span><span class="w"> </span><span class="n">_</span>
@@ -1185,66 +1189,66 @@
 <a id="__codelineno-17-43" name="__codelineno-17-43" href="#__codelineno-17-43"></a><span class="w">    </span><span class="s2">&quot;enfants : nombre d&#39;enfants (entier &gt;=0)&quot;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">_</span>
 <a id="__codelineno-17-44" name="__codelineno-17-44" href="#__codelineno-17-44"></a><span class="w">    </span><span class="s2">&quot;salaire : salaire annuel sans les centimes (entier &gt;=0)&quot;</span>
 <a id="__codelineno-17-45" name="__codelineno-17-45" href="#__codelineno-17-45"></a>
-<a id="__codelineno-17-46" name="__codelineno-17-46" href="#__codelineno-17-46"></a><span class="w">    </span><span class="c1">&#39; we check that there are 3 arguments</span>
+<a id="__codelineno-17-46" name="__codelineno-17-46" href="#__codelineno-17-46"></a><span class="w">    </span><span class="c1">&#39; verifica-se se existem 3 argumentos</span>
 <a id="__codelineno-17-47" name="__codelineno-17-47" href="#__codelineno-17-47"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">nbArguments</span>
 <a id="__codelineno-17-48" name="__codelineno-17-48" href="#__codelineno-17-48"></a><span class="w">    </span><span class="n">nbArguments</span><span class="o">=</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">.</span><span class="n">count</span>
 <a id="__codelineno-17-49" name="__codelineno-17-49" href="#__codelineno-17-49"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">nbArguments</span><span class="o">&lt;&gt;</span><span class="mi">3</span><span class="w"> </span><span class="k">Then</span>
-<a id="__codelineno-17-50" name="__codelineno-17-50" href="#__codelineno-17-50"></a><span class="w">        </span><span class="c1">&#39; error msg</span>
+<a id="__codelineno-17-50" name="__codelineno-17-50" href="#__codelineno-17-50"></a><span class="w">        </span><span class="c1">&#39; mensagem de erro</span>
 <a id="__codelineno-17-51" name="__codelineno-17-51" href="#__codelineno-17-51"></a><span class="w">        </span><span class="n">getArguments</span><span class="o">=</span><span class="w"> </span><span class="nb">array</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">syntaxe</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;erreur : nombre d&#39;arguments incorrect&quot;</span><span class="p">)</span>
-<a id="__codelineno-17-52" name="__codelineno-17-52" href="#__codelineno-17-52"></a><span class="w">        </span><span class="c1">&#39; end</span>
+<a id="__codelineno-17-52" name="__codelineno-17-52" href="#__codelineno-17-52"></a><span class="w">        </span><span class="c1">&#39; fim</span>
 <a id="__codelineno-17-53" name="__codelineno-17-53" href="#__codelineno-17-53"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
 <a id="__codelineno-17-54" name="__codelineno-17-54" href="#__codelineno-17-54"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
 <a id="__codelineno-17-55" name="__codelineno-17-55" href="#__codelineno-17-55"></a>
 <a id="__codelineno-17-56" name="__codelineno-17-56" href="#__codelineno-17-56"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">modele</span><span class="p">,</span><span class="w"> </span><span class="nv">correspondances</span>
 <a id="__codelineno-17-57" name="__codelineno-17-57" href="#__codelineno-17-57"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">modele</span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="nb">regexp</span>
 <a id="__codelineno-17-58" name="__codelineno-17-58" href="#__codelineno-17-58"></a>
-<a id="__codelineno-17-59" name="__codelineno-17-59" href="#__codelineno-17-59"></a><span class="w">    </span><span class="c1">&#39; marital status must be among the characters oOnN</span>
+<a id="__codelineno-17-59" name="__codelineno-17-59" href="#__codelineno-17-59"></a><span class="w">    </span><span class="c1">&#39; o estado civil deve estar entre os caracteres oOnN</span>
 <a id="__codelineno-17-60" name="__codelineno-17-60" href="#__codelineno-17-60"></a><span class="w">    </span><span class="n">modele</span><span class="p">.</span><span class="n">pattern</span><span class="o">=</span><span class="s2">&quot;^[oOnN]$&quot;</span>
 <a id="__codelineno-17-61" name="__codelineno-17-61" href="#__codelineno-17-61"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">correspondances</span><span class="o">=</span><span class="n">modele</span><span class="p">.</span><span class="k">execute</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
 <a id="__codelineno-17-62" name="__codelineno-17-62" href="#__codelineno-17-62"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">correspondances</span><span class="p">.</span><span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
-<a id="__codelineno-17-63" name="__codelineno-17-63" href="#__codelineno-17-63"></a><span class="w">        </span><span class="c1">&#39; error msg</span>
+<a id="__codelineno-17-63" name="__codelineno-17-63" href="#__codelineno-17-63"></a><span class="w">        </span><span class="c1">&#39; mensagem de erro</span>
 <a id="__codelineno-17-64" name="__codelineno-17-64" href="#__codelineno-17-64"></a><span class="w">        </span><span class="n">getArguments</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">syntaxe</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;erreur : argument marie incorrect&quot;</span><span class="p">)</span>
-<a id="__codelineno-17-65" name="__codelineno-17-65" href="#__codelineno-17-65"></a><span class="w">        </span><span class="c1">&#39; we leave</span>
+<a id="__codelineno-17-65" name="__codelineno-17-65" href="#__codelineno-17-65"></a><span class="w">        </span><span class="c1">&#39; sair</span>
 <a id="__codelineno-17-66" name="__codelineno-17-66" href="#__codelineno-17-66"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
 <a id="__codelineno-17-67" name="__codelineno-17-67" href="#__codelineno-17-67"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
-<a id="__codelineno-17-68" name="__codelineno-17-68" href="#__codelineno-17-68"></a><span class="w">    </span><span class="c1">&#39; the value</span>
+<a id="__codelineno-17-68" name="__codelineno-17-68" href="#__codelineno-17-68"></a><span class="w">    </span><span class="c1">&#39; recuperar o valor</span>
 <a id="__codelineno-17-69" name="__codelineno-17-69" href="#__codelineno-17-69"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="nb">lcase</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;o&quot;</span><span class="k">Then</span>
 <a id="__codelineno-17-70" name="__codelineno-17-70" href="#__codelineno-17-70"></a><span class="w">        </span><span class="n">marie</span><span class="o">=</span><span class="no">true</span>
 <a id="__codelineno-17-71" name="__codelineno-17-71" href="#__codelineno-17-71"></a><span class="w">    </span><span class="k">Else</span>
 <a id="__codelineno-17-72" name="__codelineno-17-72" href="#__codelineno-17-72"></a><span class="w">        </span><span class="n">marie</span><span class="o">=</span><span class="no">false</span>
 <a id="__codelineno-17-73" name="__codelineno-17-73" href="#__codelineno-17-73"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">If</span>
 <a id="__codelineno-17-74" name="__codelineno-17-74" href="#__codelineno-17-74"></a>
-<a id="__codelineno-17-75" name="__codelineno-17-75" href="#__codelineno-17-75"></a><span class="w">    </span><span class="c1">&#39; children must be an integer &gt;=0</span>
+<a id="__codelineno-17-75" name="__codelineno-17-75" href="#__codelineno-17-75"></a><span class="w">    </span><span class="c1">&#39; «filhos» deve ser um número inteiro &gt;=0</span>
 <a id="__codelineno-17-76" name="__codelineno-17-76" href="#__codelineno-17-76"></a><span class="w">    </span><span class="n">modele</span><span class="p">.</span><span class="n">pattern</span><span class="o">=</span><span class="s2">&quot;^\d{1,2}$&quot;</span>
 <a id="__codelineno-17-77" name="__codelineno-17-77" href="#__codelineno-17-77"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">correspondances</span><span class="o">=</span><span class="n">modele</span><span class="p">.</span><span class="k">execute</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 <a id="__codelineno-17-78" name="__codelineno-17-78" href="#__codelineno-17-78"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">correspondances</span><span class="p">.</span><span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
-<a id="__codelineno-17-79" name="__codelineno-17-79" href="#__codelineno-17-79"></a><span class="w">        </span><span class="c1">&#39; error</span>
+<a id="__codelineno-17-79" name="__codelineno-17-79" href="#__codelineno-17-79"></a><span class="w">        </span><span class="c1">&#39; erro</span>
 <a id="__codelineno-17-80" name="__codelineno-17-80" href="#__codelineno-17-80"></a><span class="w">        </span><span class="n">getArguments</span><span class="o">=</span><span class="w"> </span><span class="nb">array</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="n">syntaxe</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;erreur : argument enfants incorrect&quot;</span><span class="p">)</span>
-<a id="__codelineno-17-81" name="__codelineno-17-81" href="#__codelineno-17-81"></a><span class="w">        </span><span class="c1">&#39; we leave</span>
+<a id="__codelineno-17-81" name="__codelineno-17-81" href="#__codelineno-17-81"></a><span class="w">        </span><span class="c1">&#39; sair</span>
 <a id="__codelineno-17-82" name="__codelineno-17-82" href="#__codelineno-17-82"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
 <a id="__codelineno-17-83" name="__codelineno-17-83" href="#__codelineno-17-83"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
-<a id="__codelineno-17-84" name="__codelineno-17-84" href="#__codelineno-17-84"></a><span class="w">    </span><span class="c1">&#39; the value</span>
+<a id="__codelineno-17-84" name="__codelineno-17-84" href="#__codelineno-17-84"></a><span class="w">    </span><span class="c1">&#39; recuperar o valor</span>
 <a id="__codelineno-17-85" name="__codelineno-17-85" href="#__codelineno-17-85"></a><span class="w">    </span><span class="n">enfants</span><span class="o">=</span><span class="nb">cint</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 <a id="__codelineno-17-86" name="__codelineno-17-86" href="#__codelineno-17-86"></a>
-<a id="__codelineno-17-87" name="__codelineno-17-87" href="#__codelineno-17-87"></a><span class="w">    </span><span class="c1">&#39; salary must be an integer &gt;=0</span>
+<a id="__codelineno-17-87" name="__codelineno-17-87" href="#__codelineno-17-87"></a><span class="w">    </span><span class="c1">&#39; o salário deve ser um número inteiro &gt;=0</span>
 <a id="__codelineno-17-88" name="__codelineno-17-88" href="#__codelineno-17-88"></a><span class="w">    </span><span class="n">modele</span><span class="p">.</span><span class="n">pattern</span><span class="o">=</span><span class="s2">&quot;^\d{1,9}$&quot;</span>
 <a id="__codelineno-17-89" name="__codelineno-17-89" href="#__codelineno-17-89"></a><span class="w">    </span><span class="k">Set</span><span class="w"> </span><span class="n">correspondances</span><span class="o">=</span><span class="n">modele</span><span class="p">.</span><span class="k">execute</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
 <a id="__codelineno-17-90" name="__codelineno-17-90" href="#__codelineno-17-90"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">correspondances</span><span class="p">.</span><span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="k">Then</span>
-<a id="__codelineno-17-91" name="__codelineno-17-91" href="#__codelineno-17-91"></a><span class="w">        </span><span class="c1">&#39; error</span>
+<a id="__codelineno-17-91" name="__codelineno-17-91" href="#__codelineno-17-91"></a><span class="w">        </span><span class="c1">&#39; erro</span>
 <a id="__codelineno-17-92" name="__codelineno-17-92" href="#__codelineno-17-92"></a><span class="w">        </span><span class="n">getArguments</span><span class="o">=</span><span class="w"> </span><span class="nb">array</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="n">syntaxe</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="no">vbCRLF</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="s2">&quot;erreur : argument salaire incorrect&quot;</span><span class="p">)</span>
-<a id="__codelineno-17-93" name="__codelineno-17-93" href="#__codelineno-17-93"></a><span class="w">        </span><span class="c1">&#39; we leave</span>
+<a id="__codelineno-17-93" name="__codelineno-17-93" href="#__codelineno-17-93"></a><span class="w">        </span><span class="c1">&#39; sair</span>
 <a id="__codelineno-17-94" name="__codelineno-17-94" href="#__codelineno-17-94"></a><span class="w">        </span><span class="k">Exit</span><span class="w"> </span><span class="kd">Function</span>
 <a id="__codelineno-17-95" name="__codelineno-17-95" href="#__codelineno-17-95"></a><span class="w">    </span><span class="nf">End</span><span class="w"> </span><span class="k">If</span>
-<a id="__codelineno-17-96" name="__codelineno-17-96" href="#__codelineno-17-96"></a><span class="w">    </span><span class="c1">&#39; the value</span>
+<a id="__codelineno-17-96" name="__codelineno-17-96" href="#__codelineno-17-96"></a><span class="w">    </span><span class="c1">&#39; recuperar o valor</span>
 <a id="__codelineno-17-97" name="__codelineno-17-97" href="#__codelineno-17-97"></a><span class="w">    </span><span class="n">salaire</span><span class="o">=</span><span class="nb">clng</span><span class="p">(</span><span class="n">wscript</span><span class="p">.</span><span class="n">arguments</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
 <a id="__codelineno-17-98" name="__codelineno-17-98" href="#__codelineno-17-98"></a>
-<a id="__codelineno-17-99" name="__codelineno-17-99" href="#__codelineno-17-99"></a><span class="w">    </span><span class="c1">&#39; finished without error</span>
+<a id="__codelineno-17-99" name="__codelineno-17-99" href="#__codelineno-17-99"></a><span class="w">    </span><span class="c1">&#39; concluído sem erros</span>
 <a id="__codelineno-17-100" name="__codelineno-17-100" href="#__codelineno-17-100"></a><span class="w">    </span><span class="n">getArguments</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
 <a id="__codelineno-17-101" name="__codelineno-17-101" href="#__codelineno-17-101"></a><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
 <a id="__codelineno-17-102" name="__codelineno-17-102" href="#__codelineno-17-102"></a>
 <a id="__codelineno-17-103" name="__codelineno-17-103" href="#__codelineno-17-103"></a><span class="c1">&#39; ----------- getData</span>
-<a id="__codelineno-17-104" name="__codelineno-17-104" href="#__codelineno-17-104"></a><span class="kd">Sub</span><span class="w"> </span><span class="nf">getData</span><span class="p">(</span><span class="k">byref</span><span class="w"> </span><span class="n">limites</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffR</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffN</span><span class="p">)</span>
-<a id="__codelineno-17-105" name="__codelineno-17-105" href="#__codelineno-17-105"></a><span class="w">    </span><span class="c1">&#39; we define the data needed to calculate the tax in 3 tables</span>
+<a id="__codelineno-17-104" name="__codelineno-17-104" href="#__codelineno-17-104"></a><span class="kd">Sub</span><span class="w"> </span><span class="nf">getData</span><span class="p">(</span><span class="k">byref</span><span class="w"> </span><span class="n">limites</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffR</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffN</span><span class="p">)</span><span class="w">  </span>
+<a id="__codelineno-17-105" name="__codelineno-17-105" href="#__codelineno-17-105"></a><span class="w">    </span><span class="c1">&#39; definimos os dados necessários para o cálculo do imposto em 3 tabelas</span>
 <a id="__codelineno-17-106" name="__codelineno-17-106" href="#__codelineno-17-106"></a><span class="w">    </span><span class="n">limites</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">12620</span><span class="p">,</span><span class="mi">13190</span><span class="p">,</span><span class="mi">15640</span><span class="p">,</span><span class="mi">24740</span><span class="p">,</span><span class="mi">31810</span><span class="p">,</span><span class="mi">39970</span><span class="p">,</span><span class="mi">48360</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
 <a id="__codelineno-17-107" name="__codelineno-17-107" href="#__codelineno-17-107"></a><span class="w">    </span><span class="mi">55790</span><span class="p">,</span><span class="mi">92970</span><span class="p">,</span><span class="mi">127860</span><span class="p">,</span><span class="mi">151250</span><span class="p">,</span><span class="mi">172040</span><span class="p">,</span><span class="mi">195000</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
 <a id="__codelineno-17-108" name="__codelineno-17-108" href="#__codelineno-17-108"></a><span class="w">    </span><span class="n">coeffr</span><span class="o">=</span><span class="nb">array</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mf">0.05</span><span class="p">,</span><span class="mf">0.1</span><span class="p">,</span><span class="mf">0.15</span><span class="p">,</span><span class="mf">0.2</span><span class="p">,</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.35</span><span class="p">,</span><span class="mf">0.4</span><span class="p">,</span><span class="mf">0.45</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
@@ -1256,7 +1260,7 @@
 <a id="__codelineno-17-114" name="__codelineno-17-114" href="#__codelineno-17-114"></a><span class="c1">&#39; ----------- calculerImpot</span>
 <a id="__codelineno-17-115" name="__codelineno-17-115" href="#__codelineno-17-115"></a><span class="kd">Function</span><span class="w"> </span><span class="nf">calculerImpot</span><span class="p">(</span><span class="k">byval</span><span class="w"> </span><span class="n">marie</span><span class="p">,</span><span class="k">ByVal</span><span class="w"> </span><span class="n">enfants</span><span class="p">,</span><span class="k">ByVal</span><span class="w"> </span><span class="n">salaire</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">limites</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffR</span><span class="p">,</span><span class="w"> </span><span class="k">ByRef</span><span class="w"> </span><span class="n">coeffN</span><span class="p">)</span>
 <a id="__codelineno-17-116" name="__codelineno-17-116" href="#__codelineno-17-116"></a>
-<a id="__codelineno-17-117" name="__codelineno-17-117" href="#__codelineno-17-117"></a><span class="w">    </span><span class="c1">&#39; the number of shares is calculated</span>
+<a id="__codelineno-17-117" name="__codelineno-17-117" href="#__codelineno-17-117"></a><span class="w">    </span><span class="c1">&#39; calcula-se o número de quotas</span>
 <a id="__codelineno-17-118" name="__codelineno-17-118" href="#__codelineno-17-118"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">nbParts</span>
 <a id="__codelineno-17-119" name="__codelineno-17-119" href="#__codelineno-17-119"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">marie</span><span class="o">=</span><span class="no">true</span><span class="w"> </span><span class="k">Then</span>
 <a id="__codelineno-17-120" name="__codelineno-17-120" href="#__codelineno-17-120"></a><span class="w">        </span><span class="n">nbParts</span><span class="o">=</span><span class="p">(</span><span class="n">enfants</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">+</span><span class="mi">2</span>
@@ -1265,12 +1269,12 @@
 <a id="__codelineno-17-123" name="__codelineno-17-123" href="#__codelineno-17-123"></a><span class="w">    </span><span class="k">End</span><span class="w"> </span><span class="k">If</span>
 <a id="__codelineno-17-124" name="__codelineno-17-124" href="#__codelineno-17-124"></a><span class="w">    </span><span class="k">If</span><span class="w"> </span><span class="n">enfants</span><span class="o">&gt;=</span><span class="mi">3</span><span class="w"> </span><span class="k">Then</span><span class="w"> </span><span class="n">nbParts</span><span class="o">=</span><span class="n">nbParts</span><span class="o">+</span><span class="mf">0.5</span>
 <a id="__codelineno-17-125" name="__codelineno-17-125" href="#__codelineno-17-125"></a>
-<a id="__codelineno-17-126" name="__codelineno-17-126" href="#__codelineno-17-126"></a><span class="w">    </span><span class="c1">&#39; we calculate the family quotient and taxable income</span>
+<a id="__codelineno-17-126" name="__codelineno-17-126" href="#__codelineno-17-126"></a><span class="w">    </span><span class="c1">&#39; calcula-se o quociente familiar e o rendimento tributável</span>
 <a id="__codelineno-17-127" name="__codelineno-17-127" href="#__codelineno-17-127"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">revenu</span><span class="p">,</span><span class="w"> </span><span class="nv">qf</span>
 <a id="__codelineno-17-128" name="__codelineno-17-128" href="#__codelineno-17-128"></a><span class="w">    </span><span class="n">revenu</span><span class="o">=</span><span class="mf">0.72</span><span class="o">*</span><span class="n">salaire</span>
 <a id="__codelineno-17-129" name="__codelineno-17-129" href="#__codelineno-17-129"></a><span class="w">    </span><span class="n">qf</span><span class="o">=</span><span class="n">revenu</span><span class="o">/</span><span class="n">nbParts</span>
 <a id="__codelineno-17-130" name="__codelineno-17-130" href="#__codelineno-17-130"></a>
-<a id="__codelineno-17-131" name="__codelineno-17-131" href="#__codelineno-17-131"></a><span class="w">    </span><span class="c1">&#39; tax calculation</span>
+<a id="__codelineno-17-131" name="__codelineno-17-131" href="#__codelineno-17-131"></a><span class="w">    </span><span class="c1">&#39; calcula-se o imposto</span>
 <a id="__codelineno-17-132" name="__codelineno-17-132" href="#__codelineno-17-132"></a><span class="w">    </span><span class="kd">Dim</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">impot</span>
 <a id="__codelineno-17-133" name="__codelineno-17-133" href="#__codelineno-17-133"></a><span class="w">    </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span>
 <a id="__codelineno-17-134" name="__codelineno-17-134" href="#__codelineno-17-134"></a><span class="w">    </span><span class="k">Do</span><span class="w"> </span><span class="k">While</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="nb">ubound</span><span class="p">(</span><span class="n">limites</span><span class="p">)</span><span class="w"> </span><span class="ow">And</span><span class="w"> </span><span class="n">qf</span><span class="o">&gt;</span><span class="n">limites</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
@@ -1279,19 +1283,21 @@
 <a id="__codelineno-17-137" name="__codelineno-17-137" href="#__codelineno-17-137"></a><span class="w">    </span><span class="n">calculerImpot</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">revenu</span><span class="o">*</span><span class="n">coeffr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">-</span><span class="n">nbParts</span><span class="o">*</span><span class="n">coeffn</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
 <a id="__codelineno-17-138" name="__codelineno-17-138" href="#__codelineno-17-138"></a><span class="k">End</span><span class="w"> </span><span class="k">Function</span>
 </code></pre></div>
+</div></td></tr></table>
+
 <p><strong>Comentários</strong></p>
 <ul>
-  <li>A função <b>getArguments </b>recupera as informações do contribuinte (cônjuge, filhos, salário). Aqui, elas são passadas como argumentos para o programa VBScript. Se isso fosse alterado — por exemplo, se esses argumentos viessem de uma interface gráfica de utilizador —, apenas o procedimento <i>getArguments </i>precisaria de ser reescrito, e não os outros.
+  <li>A função <b>getArguments </b>permite recuperar as informações (cônjuge, filhos, salário) do contribuinte. Aqui, essas informações são passadas como argumentos para o programa VBScript. Se isso viesse a mudar, por exemplo, se esses argumentos proviessem de uma interface gráfica, apenas o procedimento <i>getArguments </i>teria de ser reescrito e não os outros.
   </li>
-  <li>A função <i>getArguments </i>consegue detetar erros nos argumentos. Quando isso acontece, poderia ter-se optado por interromper a execução do programa dentro da função getArguments utilizando uma instrução<i> wscript.quit</i>. Isto nunca deve ser feito dentro de uma função ou procedimento. Se uma função ou procedimento detetar um erro, deve sinalizar isso de alguma forma ao programa de chamada. Cabe ao programa de chamada decidir se interrompe a execução ou não, e não ao procedimento. No nosso exemplo, o programa de chamada pode decidir pedir ao utilizador para voltar a introduzir os dados incorretos através do teclado, em vez de interromper a execução.
+  <li>A função <i>getArguments </i>consegue detetar erros nos argumentos. Quando isso acontece, poderia ter-se decidido interromper a execução do programa na função getArguments através de uma instrução <i>wscript.quit</i>. Isto nunca deve ser feito numa função ou procedimento. Se uma função ou procedimento detetar um erro, deve comunicá-lo de alguma forma ao programa chamador. Cabe a este último decidir se interrompe ou não a execução, e não ao procedimento. No nosso exemplo, o programa chamador poderia decidir pedir novamente ao utilizador que voltasse a introduzir o dado errado através do teclado, em vez de interromper a execução.
   </li>
-  <li>Aqui, a função <i>getArguments </i>devolve uma variante de matriz em que o primeiro elemento é um código de erro (0 se não houver erro) e o segundo é uma mensagem de erro, caso tenha ocorrido um erro. Ao verificar o resultado devolvido, o programa de chamada pode determinar se ocorreu ou não um erro.
+  <li>Aqui, a função <i>getArguments </i>devolve uma variante de tipo tabela, em que o primeiro elemento é um código de erro (0 se não houver erro) e o segundo é uma mensagem de erro, caso tenha ocorrido algum erro. Ao testar o resultado obtido, o programa chamador pode saber se ocorreu ou não um erro.
   </li>
-  <li>O procedimento <b>getData </b>recupera os dados necessários para calcular o imposto. Aqui, estes dados são definidos diretamente dentro do procedimento getData. Se estes dados viessem de outra fonte — como um ficheiro ou uma base de dados —, apenas o procedimento getData precisaria de ser reescrito, e não os outros.
+  <li>O procedimento <b>getData </b>permite obter os dados necessários para o cálculo do imposto. Aqui, esses dados são definidos diretamente no procedimento getData. Se esses dados tivessem de provir de outra fonte, como um ficheiro ou uma base de dados, por exemplo, apenas o procedimento getData teria de ser reescrito, e não os outros.
   </li>
-  <li>A função `<b>calculerImpot` </b>calcula o imposto assim que todos os dados forem obtidos, independentemente da forma como foram obtidos.
+  <li>A função <b>calculerImpot </b>permite calcular o imposto assim que todos os dados tiverem sido obtidos, independentemente da forma como foram obtidos.
   </li>
-  <li>Note, portanto, que a codificação modular permite a (re)utilização de determinados módulos em diferentes contextos. Este conceito tem sido amplamente desenvolvido nos últimos vinte anos no âmbito do conceito de objetos.
+  <li>Note-se, portanto, que uma programação modular permite a (re)utilização de determinados módulos em diferentes contextos. Este conceito foi fortemente desenvolvido nos últimos vinte anos no âmbito da programação orientada a objetos.
   </li>
 </ul>
 
